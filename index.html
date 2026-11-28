@@ -114,7 +114,7 @@ body{max-width:1120px}
 <div id="tick" class="tick"></div>
 <h2 id="runH">⚽ চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs"></div>
-<div class="slider" id="slider"></div>
+<div class="slider" id="slider"></div><p class="hint" id="ptRule"></p>
 <h2>🏆 চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
 <p class="hint" id="hint">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>
 <div class="br" id="br"></div>
@@ -126,12 +126,12 @@ body{max-width:1120px}
 <div id="mb" class="adm" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:18;overflow:auto;padding:14px;max-width:720px;margin:auto"></div>
 <div id="pk" class="adm" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:22;overflow:auto;padding:14px;max-width:720px;margin:auto"></div>
 <div id="pin" style="display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center"><div class="card" style="width:min(320px,90%);text-align:center"><b id="pinT"></b><input id="pinI" type="password" style="width:100%;margin:12px 0;padding:10px;border-radius:10px;background:#0a1b0f;border:1px solid var(--line);color:var(--t);font:inherit;text-align:center"><div id="pinE" style="color:#ff6b6b;font-size:13px;min-height:18px"></div><div style="display:flex;gap:8px;justify-content:center;margin-top:6px"><button class="btn" onclick="pinGo()">ঠিক আছে</button><button class="btn" style="background:#ddd" onclick="$('pin').style.display='none'">বাতিল</button></div></div></div>
-<div id="pc" style="display:none;position:fixed;inset:0;background:#000e;z-index:20;overflow:auto;padding:14px;text-align:center"><div style="color:var(--m);font-size:13px;margin-bottom:8px">ছবি চেপে ধরে সেভ করুন</div><img id="pcImg" alt="" style="width:100%;max-width:520px;border-radius:12px"><div style="display:flex;gap:10px;justify-content:center;margin:12px 0"><button class="btn" onclick="pcSave()">⬇️ ডাউনলোড</button><button class="btn" onclick="pcShare()">শেয়ার</button><button class="btn" style="background:#ddd" onclick="$('pc').style.display='none'">বন্ধ</button></div></div>
+<div id="pc" style="display:none;position:fixed;inset:0;background:#000e;z-index:20;overflow:auto;padding:14px;text-align:center"><div style="color:var(--m);font-size:13px;margin-bottom:8px">ছবি চেপে ধরে সেভ করুন</div><img id="pcImg" alt="" style="width:100%;max-width:520px;border-radius:12px"><div id="pcDs"></div><div style="display:flex;gap:10px;justify-content:center;margin:12px 0"><button class="btn" onclick="pcSave()">⬇️ ডাউনলোড</button><button class="btn" onclick="pcShare()">শেয়ার</button><button class="btn" style="background:#ddd" onclick="$('pc').style.display='none'">বন্ধ</button></div></div>
 <div id="ps" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:18;overflow:auto;padding:14px;max-width:560px;margin:auto"></div>
 <div id="dr" style="display:none;position:fixed;inset:0;background:#000f;z-index:25;overflow:auto;padding:14px;max-width:560px;margin:auto"><div style="text-align:center;color:var(--g);font-weight:800;font-size:18px">🎲 গ্রুপ ড্র</div><div id="drCur" style="text-align:center;font-size:26px;font-weight:800;min-height:80px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div id="drGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><div style="text-align:center;margin:14px 0"><button class="btn" id="drBtn" onclick="drClick()">স্কিপ</button></div></div>
 <div id="adm" class="adm"><div class="row"><b style="flex:1;font-size:18px">অ্যাডমিন প্যানেল</b><button class="btn" onclick="closeAdm()">✓ বন্ধ</button></div>
 <div class="hint" style="margin:0 0 8px">টিমের নাম ও লোগো দিন, গ্রুপ ম্যাচের স্কোর দিন। নকআউটে চার্টে দলের ওপর ট্যাপ করলে বিজয়ী নির্ধারিত হবে ও অটো পরের ধাপে যাবে।</div>
-<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><div id="rhAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
+<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><div id="rhAdm"></div><div id="ptAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
 
 <script>
 const ALL="ABCDEFGHIJKL".split(""),PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]],RNA=["রাউন্ড ৩২","রাউন্ড ১৬","কোয়ার্টার","সেমি","ফাইনাল"];
@@ -146,7 +146,7 @@ const $=id=>document.getElementById(id);
 const lg=t=>t.l?`<img class="lg" src="${t.l}">`:`<span class="lg">${(t.n||"?")[0]}</span>`;
 function table(g){const r=[0,1,2,3].map(i=>({i,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}));let done=0;
  PAIRS.forEach((p,m)=>{const s=S.sc[g+m];if(!s||s[0]===""||s[1]==="")return;done++;const a=r[p[0]],b=r[p[1]],x=+s[0],y=+s[1];
- a.p++;b.p++;a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;if(x>y){a.w++;a.pt+=3;b.l++}else if(x<y){b.w++;b.pt+=3;a.l++}else{a.d++;b.d++;a.pt++;b.pt++}});
+ a.p++;b.p++;a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;if(x>y){a.w++;a.pt+=PTW();b.l++}else if(x<y){b.w++;b.pt+=PTW();a.l++}else{a.d++;b.d++;a.pt+=PTD();b.pt+=PTD()}});
  r.sort((a,b)=>b.pt-a.pt||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.i-b.i);return{r,done:done==6}}
 const tms=g=>S.t.slice(g*4,g*4+4);
 function slot(r,i,s){ // returns team obj or label
@@ -163,10 +163,10 @@ function koRow(r,i){const a=slot(r,i,0),b=slot(r,i,1),ok=!a.ph&&!b.ph,s=(S.ks&&S
 function koAll(){let h="";for(let r=0;r<R;r++){h+=`<h2 style="margin-left:0">${RN[r]}</h2>`;for(let i=0;i<(M0>>r);i++)h+=koRow(r,i)}$("koBody").innerHTML=h}
 function koSync(){for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const el=$("ko"+r+"-"+i);if(!el)return koAll();const a=slot(r,i,0),b=slot(r,i,1);if(el.dataset.sig!=a.n+"|"+b.n+"|"+(!a.ph&&!b.ph))el.outerHTML=koRow(r,i)}}
 function ksSet(r,i,s,v){S.ks=S.ks||{};const k=r+"-"+i,bf=winOf(r,i);S.ks[k]=S.ks[k]||["",""];S.ks[k][s]=v;if(winOf(r,i)!==bf){let rr=r+1,ii=i>>1;while(rr<R){delete S.w[rr+"-"+ii];delete S.ks[rr+"-"+ii];rr++;ii>>=1}}save();render()}
-function render(){setup();spRender();hdRender();upRender();adRender();tickRender();ftRender();rhRender();setTimeout(()=>{if(S.admin)koSync()});
+function render(){setup();spRender();hdRender();upRender();adRender();tickRender();ftRender();rhRender();ptRender();setTimeout(()=>{if(S.admin)koSync()});
  $("tabs").innerHTML=G.map((g,i)=>`<button class="tab" onclick="go(${i})" id="tb${i}">${g}</button>`).join("");
- $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
- T.r.map((x,k)=>`<tr class="${T.done&&k<2?"q":""}"><td>${k+1}</td><td><span class="tm">${lg(S.t[gi*4+x.i])}${S.t[gi*4+x.i].n}</span></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf-x.ga}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table></div></div>`}).join("");
+ $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
+ T.r.map((x,k)=>`<tr class="${T.done&&k<2?"q":""}"><td>${k+1}</td><td><span class="tm">${lg(S.t[gi*4+x.i])}${S.t[gi*4+x.i].n}</span></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table></div></div>`}).join("");
  const B=[];for(let r=0;r<R;r++){const n=M0>>r;let h=`<div class="col"><h4>${RN[r]}</h4>`;
   for(let i=0;i<n;i++){const w=winOf(r,i);h+=`<div class="m">`+[0,1].map(s=>{const t=slot(r,i,s);return`<button class="s ${w===s?"w":w!==null?"l":""}" onclick="tcOpen(${r},${i},${s})">${t.ph?'<span class="lg">?</span>':lg(t)}${t.n}<span style="margin-left:auto">${t.ph?"":((S.ks&&S.ks[r+"-"+i])||[])[s]??""}</span></button>`}).join("")+`</div>`}
   B.push(h+`</div>`)}
@@ -214,7 +214,7 @@ function pinGo(){const v=$("pinI").value;let p=null;try{p=localStorage.getItem("
 function pcBar(){$("pcBar").innerHTML=G.map((g,i)=>`<button class="btn" onclick="card(${i})">${g}</button>`).join("")}
 const ldImg=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 let _pcc=null;
-async function card(gi){if(!S.admin)return;const g=G[gi],T=table(g),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F="system-ui,'Noto Sans Bengali',sans-serif";
+async function card(gi){if(!S.admin)return;const g=G[gi],T=table(g),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif";
  const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#2a2000");gr.addColorStop(.5,"#000");gr.addColorStop(1,"#1a1400");x.fillStyle=gr;x.fillRect(0,0,W,H);
  x.textAlign="center";x.fillStyle="#ffd400";x.font="900 52px "+F;x.fillText("E TOURNAMENT COUNCIL",W/2,100);
  x.fillStyle="#fff";x.font="italic 900 110px "+F;x.fillText("GROUP "+g,W/2,235);x.fillStyle="#ffd400";x.fillRect(W/2-120,265,240,6);
@@ -230,7 +230,7 @@ async function card(gi){if(!S.admin)return;const g=G[gi],T=table(g),W=1080,H=135
   x.fillStyle="#ffd400";x.font="900 54px "+F;x.fillText(r.pt,1010,y+104)});
  x.textAlign="center";x.fillStyle="#9a8a40";x.font="600 30px "+F;x.fillText("Top 2 qualify for the knockout stage",W/2,1235);
  x.fillStyle="#ffd400";x.font="900 44px "+F;x.fillText("E Football Tournament 2.1",W/2,1300);
- _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block"}
+ _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
 async function pcShare(){try{const b=await new Promise(r=>_pcc.toBlob(r,"image/png")),f=new File([b],"group.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else toast("ছবিটি চেপে ধরে সেভ করুন")}catch(e){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));let drSkip=false,drRun=false;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -251,17 +251,17 @@ async function drawStart(){const names=$("bulk").value.split("\n").map(s=>s.trim
  S.t=slots.flat().map(n=>{const m=(S.mb||[]).find(x=>x.n==n);return{n,l:old[n]||"",mid:m?m.id:undefined}}).concat(S.t.slice(S.n));S.sc={};S.w={};S.ks={};save();
  drRun=false;$("drCur").textContent="✅ ড্র সম্পন্ন!";$("drBtn").textContent="বন্ধ";admBody();render()}
 function saveAll(){if(document.activeElement)document.activeElement.blur();setTimeout(()=>{save();render();const b=$("svBtn");b.textContent="✓ সংরক্ষিত হয়েছে";setTimeout(()=>{b.textContent="💾 সংরক্ষণ করুন"},1800)},60)}
-async function card(gi){if(!S.admin)return;
- const g=G[gi],T=table(g),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F="system-ui,'Noto Sans Bengali',sans-serif";
+async function card(gi){if(!S.admin)return;_pcFinal=false;_pcRe=()=>{const a=S.admin;S.admin=true;card(gi).then(()=>{S.admin=a})};
+ const g=G[gi],T=table(g),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif";
  const gold=(x0,y0,x1,y1)=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,"#e3ff9a");q.addColorStop(.5,"#a6ff2e");q.addColorStop(1,"#5fb30a");return q};
- const cut=(px,py,w,h,k)=>{x.beginPath();x.moveTo(px+k,py);x.lineTo(px+w,py);x.lineTo(px+w,py+h-k);x.lineTo(px+w-k,py+h);x.lineTo(px,py+h);x.lineTo(px,py+k);x.closePath()};
+ const cut=(px,py,w,h,k)=>dsShape(x,px,py,w,h,k);
  const sp=n=>{try{x.letterSpacing=n+"px"}catch(e){}};
  const mark=(cx,cy,R)=>{x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();x.fillStyle=gold(cx-R,cy-R,cx+R,cy+R);x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle="#0a0800";x.beginPath();x.arc(cx,cy,R*.62,0,7);x.fill();x.fillStyle=gold(cx-R,cy-R,cx+R,cy+R);x.fillRect(cx-R,cy-R*.17,2*R,R*.34);x.fillStyle="#0a0800";x.fillRect(cx-R,cy-R*.32,2*R,R*.15);x.fillRect(cx-R,cy+R*.17,2*R,R*.15);x.restore()};
  x.fillStyle="#050505";x.fillRect(0,0,W,H);
  let rg=x.createRadialGradient(540,0,0,540,0,820);rg.addColorStop(0,"rgba(166,255,46,.34)");rg.addColorStop(1,"rgba(166,255,46,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
  rg=x.createRadialGradient(540,H,0,540,H,700);rg.addColorStop(0,"rgba(120,220,40,.2)");rg.addColorStop(1,"rgba(120,220,40,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
  x.save();x.strokeStyle="rgba(166,255,46,.05)";x.lineWidth=36;for(let i=-H;i<W+H;i+=110){x.beginPath();x.moveTo(i,H);x.lineTo(i+H,0);x.stroke()}x.restore();
- cut(28,28,W-56,H-56,50);x.strokeStyle=gold(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle="rgba(166,255,46,.25)";x.lineWidth=2;x.stroke();
+ cut(28,28,W-56,H-56,50);x.strokeStyle=gold(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle="rgba(166,255,46,.25)";x.lineWidth=2;x.stroke();dsSkin(x,W,H,"#a6ff2e",true,PS.d);
  mark(540,128,54);x.textAlign="center";
  sp(7);x.fillStyle="#fff";x.font="italic 900 40px "+F;x.fillText("E TOURNAMENT",540,236);
  sp(18);x.fillStyle=gold(400,250,700,290);x.font="italic 800 24px "+F;x.fillText("COUNCIL",549,274);
@@ -285,7 +285,7 @@ async function card(gi){if(!S.admin)return;
   x.beginPath();x.roundRect(940,yc-34,70,68,18);x.fillStyle=gold(940,yc-34,1010,yc+34);x.fill();x.fillStyle="#000";x.font="900 44px "+F;x.fillText(r.pt,975,yc+15)});
  sp(3);x.fillStyle="#8fb36a";x.font="700 22px "+F;x.textAlign="center";x.fillText("TOP 2 QUALIFY FOR THE KNOCKOUT STAGE",540,1212);
  cut(60,1236,960,48,18);x.fillStyle=gold(60,0,1020,0);x.fill();sp(4);x.fillStyle="#000";x.font="800 22px "+F;x.fillText(`ENTRY 20 TAKA  ·  ${S.n} TEAMS  ·  ${NG} GROUPS`,540,1268);sp(0);
- _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block"}
+ _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
 (function(){let t=null;try{t=localStorage.getItem("ett")}catch(e){}document.documentElement.dataset.theme=t||"light"})();
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("ett",t)}catch(e){}hero()}
 let loggedIn=false;try{loggedIn=sessionStorage.getItem("etl")=="1"}catch(e){}
@@ -312,7 +312,7 @@ function live(){if(!window.IntersectionObserver)return;const io=new Intersection
  const on=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;pr.style.width=(m>0?y/m*100:0)+"%";hd.classList.toggle("sc",y>8);navSpy();$("hero").style.setProperty("--py",Math.min(18,y*.08)+"px")};
  addEventListener("scroll",on,{passive:true});on()}
 live();
-const PS={k:"fix",c:"#a6ff2e",bg:"d",a:0,b:1,id:"",date:"",time:"",st:"GROUP STAGE",ga:"",gb:"",note:""};
+const PS={d:0,k:"fix",c:"#a6ff2e",bg:"d",a:0,b:1,id:"",date:"",time:"",st:"GROUP STAGE",ga:"",gb:"",note:""};
 const STG=["GROUP STAGE","ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","3RD PLACE","FINAL"],COL=["#a6ff2e","#2ea8ff","#ff4d4d","#b46bff","#ff8a2e","#19d3c5"],MN=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const inpS="width:100%;background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit";
 function mStudio(){closeMenu();if(!loggedIn){pinWant="studio";openAdm();return}psOpen()}
@@ -321,26 +321,26 @@ function psGrp(i){const a=S.admin;S.admin=true;card(i).then(()=>{S.admin=a})}
 function psTab(k){PS.k=k;const st=$("ps").scrollTop,tm=key=>`<select style="${inpS}" onchange="PS.${key}=+this.value">${S.t.slice(0,S.n).map((t,i)=>`<option value="${i}"${i==PS[key]?" selected":""}>${esc(t.n)}</option>`).join("")}</select>`,
  f=(l,h)=>`<div style="margin:8px 0"><div class="hint" style="margin:0 0 3px">${l}</div>${h}</div>`,
  tx=(key,type,ph)=>`<input type="${type}" value="${esc(PS[key])}" placeholder="${ph||""}" style="${inpS}" oninput="PS.${key}=this.value">`,
- sg=`<select style="${inpS}" onchange="PS.st=this.value">${STG.map(s=>`<option${s==PS.st?" selected":""}>${s}</option>`).join("")}</select>`,
+ sg=`<select style="${inpS}" onchange="PS.st=this.value;psTab(PS.k)">${STG.map(s=>`<option${s==PS.st?" selected":""}>${s}</option>`).join("")}</select>`,
  tabs=[["fix","⚽ খেলার আপডেট"],["res","🏁 খেলার ফলাফল"],["grp","📊 গ্রুপ টেবিল"]].map(a=>`<button class="btn" style="flex:1;padding:10px 4px;font-size:13px;${PS.k==a[0]?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="psTab('${a[0]}')">${a[1]}</button>`).join("");
  let b="";
  if(k=="fix")b=f("প্রথম দল",tm("a"))+f("দ্বিতীয় দল",tm("b"))+f("ম্যাচ আইডি নম্বর",tx("id","text","M-01"))+f("তারিখ",tx("date","date"))+f("সময়",tx("time","time"))+f("পর্ব",sg);
  else if(k=="res")b=f("প্রথম দল",tm("a"))+f("দ্বিতীয় দল",tm("b"))+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${f("প্রথম দলের গোল",tx("ga","number","0"))}${f("দ্বিতীয় দলের গোল",tx("gb","number","0"))}</div>`+f("পর্ব",sg)+f("ম্যাচ আইডি নম্বর",tx("id","text","M-01"))+f("নোট (যেমন Penalties 4-3)",tx("note","text",""));
  else b=`<div class="hint" style="margin:12px 0 6px">গ্রুপ বেছে নিন</div><div style="display:flex;flex-wrap:wrap;gap:8px">${G.map((g,i)=>`<button class="btn" onclick="psGrp(${i})">${g}</button>`).join("")}</div>`;
- if(k!="grp")b+=`<div class="hint" style="margin:14px 0 6px">কার্ডের রং বেছে নিন</div><div style="display:flex;gap:10px;flex-wrap:wrap">${COL.map(c=>`<button onclick="PS.c='${c}';psTab(PS.k)" aria-label="${c}" style="width:38px;height:38px;border-radius:50%;background:${c};border:${PS.c==c?"4px solid var(--t)":"2px solid var(--line)"}"></button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1;${PS.bg=="d"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='d';psTab(PS.k)">🌙 ডার্ক</button><button class="btn" style="flex:1;${PS.bg=="l"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='l';psTab(PS.k)">☀️ হোয়াইট</button></div><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="psMake()">📸 কার্ড বানান</button>`;
+ b+=dsRow();if(k!="grp")b+=`<div class="hint" style="margin:14px 0 6px">কার্ডের রং বেছে নিন</div><div style="display:flex;gap:10px;flex-wrap:wrap">${COL.map(c=>`<button onclick="PS.c='${c}';psTab(PS.k)" aria-label="${c}" style="width:38px;height:38px;border-radius:50%;background:${c};border:${PS.c==c?"4px solid var(--t)":"2px solid var(--line)"}"></button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1;${PS.bg=="d"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='d';psTab(PS.k)">🌙 ডার্ক</button><button class="btn" style="flex:1;${PS.bg=="l"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='l';psTab(PS.k)">☀️ হোয়াইট</button></div><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="psMake()">📸 কার্ড বানান</button>`;
  $("ps").innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:18px">📸 ফটোকার্ড স্টুডিও</b><button class="btn" onclick="$('ps').style.display='none'">✕</button></div><div style="display:flex;gap:6px">${tabs}</div>${b}<div style="height:30px"></div>`;$("ps").style.display="block";$("ps").scrollTop=st}
-async function psMake(){if(PS.a==PS.b){toast("দুইটি আলাদা দল বেছে নিন");return}if(PS.st=="FINAL"&&(PS.k=="fix"||PS.k=="res")){return finalMatch()}
- const dk=PS.bg=="d",C=PS.c,W=1080,H=1350,res=PS.k=="res",c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"};
+async function psMake(){_pcRe=psMake;_pcFinal=false;if(PS.a==PS.b){toast("দুইটি আলাদা দল বেছে নিন");return}if(PS.st=="FINAL"&&(PS.k=="fix"||PS.k=="res")){return finalMatch()}
+ const dk=PS.bg=="d",C=PS.c,W=1080,H=1350,res=PS.k=="res",c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"};
  const sh=(h,p)=>{const n=parseInt(h.slice(1),16),t=p<0?0:255,q=Math.abs(p);return "#"+[n>>16,n>>8&255,n&255].map(v=>Math.round((t-v)*q+v).toString(16).padStart(2,"0")).join("")},hA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
  const gd=(x0,y0,x1,y1)=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,sh(C,.55));q.addColorStop(.5,C);q.addColorStop(1,sh(C,-.35));return q};
  const fg=dk?"#fff":"#111",mu=dk?"#9a9a9a":"#666",bgc=dk?"#050505":"#f3f3ee",pn=dk?"#121212":"#fff",sp=n=>{try{x.letterSpacing=n+"px"}catch(e){}};
- const cut=(px,py,w,h,k)=>{x.beginPath();x.moveTo(px+k,py);x.lineTo(px+w,py);x.lineTo(px+w,py+h-k);x.lineTo(px+w-k,py+h);x.lineTo(px,py+h);x.lineTo(px,py+k);x.closePath()};
+ const cut=(px,py,w,h,k)=>dsShape(x,px,py,w,h,k);
  const A=S.t[PS.a],B=S.t[PS.b],[ia,ib]=await Promise.all([ldImg(A.l),ldImg(B.l)]);
  x.fillStyle=bgc;x.fillRect(0,0,W,H);
  let rg=x.createRadialGradient(540,0,0,540,0,820);rg.addColorStop(0,hA(C,dk?.34:.25));rg.addColorStop(1,hA(C,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  rg=x.createRadialGradient(540,H,0,540,H,700);rg.addColorStop(0,hA(C,dk?.2:.15));rg.addColorStop(1,hA(C,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  x.save();x.strokeStyle=hA(C,.06);x.lineWidth=36;for(let i=-H;i<W+H;i+=110){x.beginPath();x.moveTo(i,H);x.lineTo(i+H,0);x.stroke()}x.restore();
- cut(28,28,W-56,H-56,50);x.strokeStyle=gd(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle=hA(C,.25);x.lineWidth=2;x.stroke();
+ cut(28,28,W-56,H-56,50);x.strokeStyle=gd(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle=hA(C,.25);x.lineWidth=2;x.stroke();dsSkin(x,W,H,C,dk,PS.d);
  {const cx=540,cy=128,R=54;x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();x.fillStyle=gd(cx-R,cy-R,cx+R,cy+R);x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle=bgc;x.beginPath();x.arc(cx,cy,R*.62,0,7);x.fill();x.fillStyle=gd(cx-R,cy-R,cx+R,cy+R);x.fillRect(cx-R,cy-R*.17,2*R,R*.34);x.fillStyle=bgc;x.fillRect(cx-R,cy-R*.32,2*R,R*.15);x.fillRect(cx-R,cy+R*.17,2*R,R*.15);x.restore()}
  x.textAlign="center";sp(7);x.fillStyle=fg;x.font="italic 900 40px "+F;x.fillText(cf.n1,540,236,800);
  sp(18);x.fillStyle=gd(400,250,700,290);x.font="italic 800 24px "+F;x.fillText(cf.n2||"",549,274);
@@ -359,7 +359,7 @@ async function psMake(){if(PS.a==PS.b){toast("দুইটি আলাদা �
  const cells=res?[["MATCH ID",PS.id||"-"],["WINNER",wa?A.n:wb?B.n:"DRAW"],["NOTE",PS.note||"FULL TIME"]]:[["MATCH ID",PS.id||"-"],["DATE",fd(PS.date)],["TIME",ft(PS.time)]];
  cells.forEach((cl,i)=>{const px=60+i*330;cut(px,1030,300,150,24);x.fillStyle=pn;x.fill();x.strokeStyle=hA(C,.7);x.lineWidth=3;x.stroke();sp(4);x.fillStyle=mu;x.font="700 22px "+F;x.fillText(cl[0],px+150,1080);sp(0);x.fillStyle=fg;x.font="900 42px "+F;x.fillText(cl[1],px+150,1140,260)});
  cut(60,1236,960,48,18);x.fillStyle=gd(60,0,1020,0);x.fill();sp(4);x.fillStyle="#000";x.font="800 22px "+F;x.fillText("E FOOTBALL TOURNAMENT 2.1",540,1268);sp(0);
- _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block"}
+ _pcc=c;_pcn=null;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
 function nv(i){if(i==0)scrollTo({top:0,behavior:"smooth"});else if(i==1)goTo("#runH");else if(i==2)goTo("#upH");else if(i==3)goTo("#adH");else goTo(".contact")}
 function navSpy(){const hh=document.querySelector("header").offsetHeight;document.documentElement.style.setProperty("--hh",hh+"px");const T=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().top:1e9},lim=hh+120;let a=0;if(T("#runH")<=lim)a=1;if(T("#upH")<=lim)a=2;if(T("#adH")<=lim)a=3;if(T(".contact")<=innerHeight*.65)a=4;document.querySelectorAll("#nav button").forEach((b,i)=>b.classList.toggle("on",i==a))}
 function upRender(){const a=S.up||[];$("upl").innerHTML=a.length?a.map(x=>`<div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:10px;border-radius:18px"><div style="width:52px;height:52px;flex:none;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:24px">🏆</div><div style="flex:1;min-width:0"><b>${esc(x.n)||"নতুন টুর্নামেন্ট"}</b><div class="hint" style="margin:3px 0 0">📅 ${esc(x.d)||"তারিখ শীঘ্রই"}</div>${x.i?`<div class="hint" style="margin:3px 0 0">${esc(x.i)}</div>`:""}</div></div>`).join(""):'<div class="card hint" style="margin:0">নতুন টুর্নামেন্টের খবর শীঘ্রই আসছে।</div>'}
@@ -396,7 +396,7 @@ function pick(r,i,s){const k=r+"-"+i;S.w[k]=S.w[k]===s?undefined:s;if(S.w[k]===u
  let rr=r+1,ii=i>>1;while(rr<R){delete S.w[rr+"-"+ii];if(S.ks)delete S.ks[rr+"-"+ii];rr++;ii>>=1}save();render()}
 function openAdm2(){S.admin=true;$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");$("nsel").value=S.n;$("adm").style.display="block";admBody();render()}
 function closeAdm(){S.admin=false;$("adm").style.display="none";save();render()}
-function admBody(){koAll();spAdm();pcBar();cfgAdm();rhAdm();upAdm();adAdm();nwAdm();abAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}</div>`}).join("")+
+function admBody(){koAll();spAdm();pcBar();cfgAdm();rhAdm();ptAdm();upAdm();adAdm();nwAdm();abAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}</div>`}).join("")+
  PAIRS.map((p,m)=>{const s=S.sc[g+m]||["",""],T=tms(gi);return`<div class="sc"><span>${T[p[0]].n}</span><span><input type="number" min="0" value="${s[0]}" onchange="sc('${g}',${m},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="sc('${g}',${m},1,this.value)"></span><span style="text-align:right">${T[p[1]].n}</span></div>`}).join("")).join("")}
 function sc(g,m,s,v){const k=g+m;S.sc[k]=S.sc[k]||["",""];S.sc[k][s]=v;save();render()}
 function logo(i,el){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=384;const x=c.getContext("2d"),z=Math.min(im.width,im.height);x.drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,384,384);S.t[i].l=c.toDataURL("image/jpeg",.8);save();admBody();render()};im.src=URL.createObjectURL(f)}
@@ -427,7 +427,7 @@ function tcOpen(r,i,s){const t=slot(r,i,s);let idx=-1,prov=false;
  else idx=S.t.indexOf(t);
  if(idx<0||idx>=S.n){toast("দল পাওয়া যায়নি");return}
  tcMake(idx,prov,t.ph?undefined:r)}
-async function tcMake(idx,prov,rt){const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g),k=T.r.findIndex(x=>x.i==idx%4),row=T.r[k],ENGR=["ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"].slice(5-R);
+async function tcMake(idx,prov,rt){_pcRe=()=>tcMake(idx,prov,rt);_pcFinal=false;const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g),k=T.r.findIndex(x=>x.i==idx%4),row=T.r[k],ENGR=["ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"].slice(5-R);
  let reach=-1,rs=null;const hist=[];
  for(let rr=0;rr<(rt===undefined?R:rt+1);rr++)for(let ii=0;ii<(M0>>rr);ii++)for(let ss=0;ss<2;ss++){if(slot(rr,ii,ss)===t){reach=rr;const w=winOf(rr,ii),o=slot(rr,ii,1-ss),sc=(S.ks&&S.ks[rr+"-"+ii])||["",""],has=sc[0]!==""&&sc[1]!=="";rs=w===null?null:w==ss;
   hist.push(ENGR[rr]+" · "+(w===null?"UPCOMING":w==ss?"WON":"LOST")+(has?" "+sc[ss]+"-"+sc[1-ss]:"")+" · vs "+(o.ph?"TBD":o.n))}}
@@ -436,15 +436,15 @@ async function tcMake(idx,prov,rt){const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g)
  else if(reach==R-1){if(rs===true){st="CHAMPION";acc="#ffd400"}else if(rs===false){st="RUNNERS-UP";acc="#ff9f43"}else{st="FINALIST";acc="#ff9f43"}}
  else{st={"ROUND OF 32":"ROUND OF 32","ROUND OF 16":"ROUND OF 16","QUARTER FINAL":"QUARTER FINALIST","SEMI FINAL":"SEMI FINALIST"}[nm];acc={"ROUND OF 32":"#a6ff2e","ROUND OF 16":"#19d3c5","QUARTER FINAL":"#2ea8ff","SEMI FINAL":"#b46bff"}[nm]}
  if(reach==R-1){return finalTeam(t,g,k,row,rs,hist,prov)}
- const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},C=acc,im=await ldImg(t.l);
+ const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},C=acc,im=await ldImg(t.l);
  const sh=(h,p)=>{const n=parseInt(h.slice(1),16),tt=p<0?0:255,q=Math.abs(p);return "#"+[n>>16,n>>8&255,n&255].map(v=>Math.round((tt-v)*q+v).toString(16).padStart(2,"0")).join("")},hA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
  const gd=(x0,y0,x1,y1)=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,sh(C,.55));q.addColorStop(.5,C);q.addColorStop(1,sh(C,-.35));return q};
- const sp=n=>{try{x.letterSpacing=n+"px"}catch(e){}},cut=(px,py,w,h,kk)=>{x.beginPath();x.moveTo(px+kk,py);x.lineTo(px+w,py);x.lineTo(px+w,py+h-kk);x.lineTo(px+w-kk,py+h);x.lineTo(px,py+h);x.lineTo(px,py+kk);x.closePath()};
+ const sp=n=>{try{x.letterSpacing=n+"px"}catch(e){}},cut=(px,py,w,h,kk)=>dsShape(x,px,py,w,h,kk);
  x.fillStyle="#050505";x.fillRect(0,0,W,H);
  let rg=x.createRadialGradient(540,520,0,540,520,760);rg.addColorStop(0,hA(C,.36));rg.addColorStop(1,hA(C,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  rg=x.createRadialGradient(540,H,0,540,H,600);rg.addColorStop(0,hA(C,.18));rg.addColorStop(1,hA(C,0));x.fillStyle=rg;x.fillRect(0,0,W,H);
  x.save();x.strokeStyle=hA(C,.06);x.lineWidth=36;for(let i=-H;i<W+H;i+=110){x.beginPath();x.moveTo(i,H);x.lineTo(i+H,0);x.stroke()}x.restore();
- cut(28,28,W-56,H-56,50);x.strokeStyle=gd(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle=hA(C,.25);x.lineWidth=2;x.stroke();
+ cut(28,28,W-56,H-56,50);x.strokeStyle=gd(0,0,W,H);x.lineWidth=5;x.stroke();cut(46,46,W-92,H-92,40);x.strokeStyle=hA(C,.25);x.lineWidth=2;x.stroke();dsSkin(x,W,H,C,true,PS.d);
  {const cx=540,cy=118,R0=46;x.save();x.beginPath();x.arc(cx,cy,R0,0,7);x.clip();x.fillStyle=gd(cx-R0,cy-R0,cx+R0,cy+R0);x.fillRect(cx-R0,cy-R0,2*R0,2*R0);x.fillStyle="#050505";x.beginPath();x.arc(cx,cy,R0*.62,0,7);x.fill();x.fillStyle=gd(cx-R0,cy-R0,cx+R0,cy+R0);x.fillRect(cx-R0,cy-R0*.17,2*R0,R0*.34);x.fillStyle="#050505";x.fillRect(cx-R0,cy-R0*.32,2*R0,R0*.15);x.fillRect(cx-R0,cy+R0*.17,2*R0,R0*.15);x.restore()}
  x.textAlign="center";sp(7);x.fillStyle="#fff";x.font="italic 900 36px "+F;x.fillText(cf.n1,540,210,800);sp(16);x.fillStyle=gd(400,225,700,260);x.font="italic 800 22px "+F;x.fillText(cf.n2||"",548,246);sp(4);x.fillStyle="#9a9a9a";x.font="700 22px "+F;x.fillText("E FOOTBALL TOURNAMENT 2.1",540,290);sp(0);
  const cx=540,cy=555,rr=185;
@@ -458,7 +458,7 @@ async function tcMake(idx,prov,rt){const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g)
  const lines=hist.length?hist.slice(-3):["GOALS "+row.gf+" SCORED · "+row.ga+" CONCEDED"];
  x.fillStyle="#bdbdbd";x.font="600 25px "+F;lines.forEach((l,i)=>x.fillText(l,540,1138+i*34,940));
  cut(60,1236,960,48,18);x.fillStyle=gd(60,0,1020,0);x.fill();sp(4);x.fillStyle="#000";x.font="800 22px "+F;x.fillText("PLAY FAIR · WIN GLORY",540,1268);sp(0);
- _pcc=c;$("pcImg").src=c.toDataURL("image/png");_pcn="E-Tournament-"+String(t.n).replace(/[^\w\u0980-\u09FF-]+/g,"_")+".png";$("pc").style.display="block"}
+ _pcc=c;$("pcImg").src=c.toDataURL("image/png");_pcn="E-Tournament-"+String(t.n).replace(/[^\w\u0980-\u09FF-]+/g,"_")+".png";$("pc").style.display="block";pcDs()}
 function koRow(r,i){const a=slot(r,i,0),b=slot(r,i,1),ok=!a.ph&&!b.ph,k=r+"-"+i,s=(S.ks&&S.ks[k])||["",""],tie=ok&&s[0]!==""&&s[1]!==""&&+s[0]==+s[1],w=S.w[k];
  return `<div class="sc" id="ko${r}-${i}" data-sig="${a.n}|${b.n}|${ok}|${tie}|${w}"><span>${a.n}</span>${ok?`<span><input type="number" min="0" value="${s[0]}" onchange="ksSet(${r},${i},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="ksSet(${r},${i},1,this.value)"></span>`:'<span>-</span>'}<span style="text-align:right">${b.n}</span>${tie?`<div style="grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px"><span>ড্র · পেনাল্টি বিজয়ী:</span><button class="btn" style="padding:5px 10px;font-size:12px;${w===0?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="pick(${r},${i},0)">${esc(a.n)}</button><button class="btn" style="padding:5px 10px;font-size:12px;${w===1?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="pick(${r},${i},1)">${esc(b.n)}</button></div>`:""}</div>`}
 const SERIF="Georgia,'Times New Roman',serif",F2="system-ui,'Noto Sans Bengali',sans-serif";
@@ -472,7 +472,7 @@ function trophy(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);const g=x.cr
 function laurel(x,cx,cy,r){for(const sd of [-1,1])for(let i=0;i<12;i++){const a=Math.PI*(.5+.84*i/11);for(const [rr,w,h] of [[r,25,9],[r+20,18,7]]){const px=cx+sd*rr*Math.cos(a)*-1*-1,py=cy+rr*Math.sin(a);x.save();x.translate(cx+sd*(cx-(cx+rr*Math.cos(a)))*-1*-1,0);x.restore();
   const X=cx-sd*rr*Math.cos(a)*-1,Y=cy+rr*Math.sin(a);x.save();x.translate(cx+(sd==-1?1:-1)*rr*Math.cos(a)*-1*-1,Y);x.restore();
   const PX=sd==-1?cx+rr*Math.cos(a):cx-rr*Math.cos(a),rot=sd==-1?a+Math.PI/2:Math.PI/2-a;x.save();x.translate(PX,Y);x.rotate(rot);x.fillStyle=(i+(rr>r?1:0))%2?"#ffd400":"#e0a500";x.beginPath();x.ellipse(0,0,w,h,0,0,7);x.fill();x.restore()}}}
-function finalBase(x){const W=1080,H=1350;x.fillStyle="#070400";x.fillRect(0,0,W,H);
+function finalBase0(x){const W=1080,H=1350;x.fillStyle="#070400";x.fillRect(0,0,W,H);
  let rg=x.createRadialGradient(540,340,0,540,340,860);rg.addColorStop(0,"rgba(255,200,40,.5)");rg.addColorStop(.5,"rgba(255,170,0,.12)");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
  x.save();x.translate(540,360);for(let i=0;i<28;i++){x.rotate(Math.PI*2/28);if(i%2){x.beginPath();x.moveTo(0,0);x.lineTo(-40,-1300);x.lineTo(40,-1300);x.closePath();x.fillStyle="rgba(255,210,60,.08)";x.fill()}}x.restore();
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -483,7 +483,7 @@ function finalBase(x){const W=1080,H=1350;x.fillStyle="#070400";x.fillRect(0,0,W
 function finalHead(x,cf,title,ty){x.textAlign="center";spc(x,8);x.fillStyle=GFN(x,300,0,780,0);x.font="800 24px "+F2;x.fillText((cf.n1+" "+(cf.n2||"")).trim(),544,84,860);spc(x,0);
  trophy(x,540,ty,1.05);spc(x,6);x.fillStyle=GFN(x,300,300,780,360);x.font="italic 800 58px "+SERIF;x.fillText(title,546,ty+148,900);spc(x,0);x.fillStyle="#ffd400";x.font="30px "+F2;x.fillText("★  ★  ★  ★  ★",540,ty+192)}
 function finalFoot(x,txt){x.beginPath();x.moveTo(78,1244);x.lineTo(1002,1244);x.lineTo(978,1290);x.lineTo(102,1290);x.closePath();x.fillStyle=GFN(x,60,0,1020,0);x.fill();spc(x,4);x.fillStyle="#2a1a00";x.font="800 22px "+F2;x.textAlign="center";x.fillText(txt,540,1274,860);spc(x,0)}
-function finalShow(c,name){_pcc=c;_pcn=name;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block"}
+function finalShow(c,name){_pcRe=null;_pcc=c;_pcn=name;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
 async function finalTeam(t,g,k,row,rs,hist,prov){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},im=await ldImg(t.l),go=(a,b,cc,d)=>GFN(x,a,b,cc,d);
  const st=rs===true?"CHAMPION":rs===false?"RUNNERS-UP":"FINALIST";
  finalBase(x);finalHead(x,cf,"THE GRAND FINAL",190);
@@ -564,5 +564,97 @@ async function loadRemote(){if(S.admin||S._dirty)return;try{const r=await fetch(
  try{localStorage.setItem("et",JSON.stringify(S))}catch(e){}render();hero()}catch(e){}}
 loadRemote();setInterval(loadRemote,60000);
 function schedPub(){const c=ghCfg();if(!c.r||!c.t||c.a==='0'||!loggedIn)return;clearTimeout(_pt);_pt=setTimeout(()=>pubGo(true),4000)}
+const DSN=["ক্লাসিক","মডার্ন","স্পোর্টি","মিনিমাল"];
+let _pcRe=null;const dsCache={};
+function dsShape(x,px,py,w,h,k,d){if(d===undefined)d=PS.d;x.beginPath();
+ if(d==1){x.roundRect(px,py,w,h,Math.min(k*1.4,h/2))}
+ else if(d==2){const s=Math.min(k,h*.4);x.moveTo(px+s,py);x.lineTo(px+w,py);x.lineTo(px+w-s,py+h);x.lineTo(px,py+h);x.closePath()}
+ else if(d==3){x.rect(px,py,w,h)}
+ else{x.moveTo(px+k,py);x.lineTo(px+w,py);x.lineTo(px+w,py+h-k);x.lineTo(px+w-k,py+h);x.lineTo(px,py+h);x.lineTo(px,py+k);x.closePath()}}
+function dsCtx(x){return new Proxy(x,{get:(t,k)=>{const v=t[k];return typeof v=="function"?v.bind(t):v},set:(t,k,v)=>{if(k=="font"&&typeof v=="string")v=v.replace("italic ","");t[k]=v;return true}})}
+function dsSkin(x,W,H,C,dk,d){if(d===undefined)d=PS.d;if(!d)return;const q=hx(C),A=a=>`rgba(${q[0]},${q[1]},${q[2]},${a})`;
+ if(d==1){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,dk?"#10162a":"#ffffff");g.addColorStop(1,dk?"#05070d":"#e8ecf4");x.fillStyle=g;x.fillRect(0,0,W,H);
+  let r=x.createRadialGradient(150,200,0,150,200,640);r.addColorStop(0,A(dk?.5:.35));r.addColorStop(1,A(0));x.fillStyle=r;x.fillRect(0,0,W,H);
+  r=x.createRadialGradient(W-100,H-150,0,W-100,H-150,660);r.addColorStop(0,A(dk?.4:.3));r.addColorStop(1,A(0));x.fillStyle=r;x.fillRect(0,0,W,H);
+  x.beginPath();x.roundRect(30,30,W-60,H-60,60);x.strokeStyle=A(.55);x.lineWidth=3;x.stroke();x.beginPath();x.roundRect(46,46,W-92,H-92,48);x.strokeStyle=dk?"rgba(255,255,255,.08)":"rgba(0,0,0,.08)";x.lineWidth=2;x.stroke()}
+ else if(d==2){x.fillStyle=dk?"#0a0a0a":"#f2f2ee";x.fillRect(0,0,W,H);
+  x.beginPath();x.moveTo(0,H*.62);x.lineTo(W,H*.30);x.lineTo(W,H*.30+260);x.lineTo(0,H*.62+260);x.closePath();x.fillStyle=A(dk?.2:.16);x.fill();
+  x.beginPath();x.moveTo(0,H*.62);x.lineTo(W,H*.30);x.lineTo(W,H*.30+14);x.lineTo(0,H*.62+14);x.closePath();x.fillStyle=A(.8);x.fill();
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++){x.beginPath();x.arc(W-70-i*34,80+j*34,Math.max(1,9-(i+j)*.5),0,7);x.fillStyle=A(.24);x.fill()}
+  x.fillStyle=C;x.fillRect(0,0,W,16);x.fillRect(0,H-16,W,16);
+  x.beginPath();x.moveTo(0,16);x.lineTo(170,16);x.lineTo(115,76);x.lineTo(0,76);x.closePath();x.fill();x.beginPath();x.moveTo(W,H-16);x.lineTo(W-170,H-16);x.lineTo(W-115,H-76);x.lineTo(W,H-76);x.closePath();x.fill()}
+ else if(d==3){x.fillStyle=dk?"#08090a":"#fafaf7";x.fillRect(0,0,W,H);x.strokeStyle=A(.75);x.lineWidth=2;x.strokeRect(40,40,W-80,H-80);x.strokeStyle=A(.25);x.strokeRect(58,58,W-116,H-116);x.fillStyle=C;[[40,40],[W-40,40],[40,H-40],[W-40,H-40]].forEach(p=>x.fillRect(p[0]-9,p[1]-9,18,18));x.fillRect(W/2-60,36,120,8);x.fillRect(W/2-60,H-44,120,8)}}
+function dsThumb(i){const C=PS.c||"#a6ff2e",key=i+C+(PS.bg||"");if(dsCache[key])return dsCache[key];const c=document.createElement("canvas");c.width=160;c.height=200;const x=c.getContext("2d"),dk=PS.bg!="l";x.scale(160/1080,200/1350);
+ if(i==0){x.fillStyle=dk?"#050505":"#f3f3ee";x.fillRect(0,0,1080,1350);const r=x.createRadialGradient(540,0,0,540,0,820),q=hx(C);r.addColorStop(0,`rgba(${q[0]},${q[1]},${q[2]},.35)`);r.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=r;x.fillRect(0,0,1080,1350);x.strokeStyle=C;x.lineWidth=8;dsShape(x,28,28,1024,1294,50,0);x.stroke()}
+ else dsSkin(x,1080,1350,C,dk,i);
+ x.fillStyle=C;dsShape(x,230,300,620,90,22,i);x.fill();x.fillStyle=dk?"#fff":"#111";x.beginPath();x.arc(540,560,120,0,7);x.fill();
+ for(let k=0;k<3;k++){dsShape(x,90,760+k*170,900,130,30,i);x.fillStyle=dk?"rgba(255,255,255,.14)":"rgba(0,0,0,.1)";x.fill();x.strokeStyle=C;x.lineWidth=7;x.stroke()}
+ return dsCache[key]=c.toDataURL()}
+function dsRow0(){return `<div class="hint" style="margin:14px 0 6px">ডিজাইন বাছুন</div><div style="display:flex;gap:8px">${DSN.map((n,i)=>`<button onclick="PS.d=${i};psTab(PS.k)" style="flex:1;border:${(PS.d||0)==i?"3px solid var(--g)":"2px solid var(--line)"};border-radius:12px;background:var(--card);padding:4px 4px 2px"><img src="${dsThumb(i)}" alt="" style="width:100%;border-radius:8px;display:block"><div style="font-size:12px;margin-top:3px;color:var(--t)">${n}</div></button>`).join("")}</div>`}
+function pcDs0(){const el=$("pcDs");if(!el)return;if(!_pcRe){el.innerHTML="";return}el.innerHTML=`<div style="font-size:12px;color:var(--m);margin:8px 0 6px">ডিজাইন বাছুন</div><div style="display:flex;gap:8px;justify-content:center">${DSN.map((n,i)=>`<button onclick="PS.d=${i};pcRe()" style="border:${(PS.d||0)==i?"3px solid var(--g)":"2px solid var(--line)"};border-radius:12px;background:var(--card);padding:4px 4px 2px;width:78px"><img src="${dsThumb(i)}" alt="" style="width:100%;border-radius:8px;display:block"><div style="font-size:11px;margin-top:3px;color:var(--t)">${n}</div></button>`).join("")}</div>`}
+function pcRe(){if(_pcRe)_pcRe()}
+const PTW=()=>{const v=S.pt&&S.pt.w;return v===undefined||v===""||isNaN(+v)?3:+v},PTD=()=>{const v=S.pt&&S.pt.d;return v===undefined||v===""||isNaN(+v)?1:+v};
+const bd=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function ptRender(){const e=$("ptRule");if(e)e.textContent="পয়েন্ট: জয় = "+bd(PTW())+" · ড্র = "+bd(PTD())+" · হার = ০ | পয়েন্ট সমান হলে গোল ব্যবধান দেখা হয়"}
+function ptAdm(){const p=S.pt=S.pt||{w:3,d:1};$("ptAdm").innerHTML=`<div class="hint" style="margin:10px 0 3px">গ্রুপ পর্বের পয়েন্ট</div><div class="row"><input type="number" min="0" value="${PTW()}" placeholder="জয়" style="${inpS}" onchange="S.pt.w=this.value;save();render()"><input type="number" min="0" value="${PTD()}" placeholder="ড্র" style="${inpS}" onchange="S.pt.d=this.value;save();render()"></div><div class="hint" style="margin:0 0 6px">বাঁয়ে জয়, ডানে ড্র (ফুটবলের নিয়মে জয় ৩, ড্র ১, হার ০)</div>`}
+const FDN=["রয়্যাল","স্পটলাইট","ডায়মন্ড","ক্লিন"];var _pcFinal=false;PS.fd=PS.fd||0;
+function finalBase(x,d){d=d||0;if(d==0)return finalBase0(x);const W=1080,H=1350,G=()=>GFN(x,0,0,W,H);
+ const fr=(i,w,a)=>{x.beginPath();x.moveTo(i+54,i);x.lineTo(W-i-54,i);x.lineTo(W-i,i+54);x.lineTo(W-i,H-i-54);x.lineTo(W-i-54,H-i);x.lineTo(i+54,H-i);x.lineTo(i,H-i-54);x.lineTo(i,i+54);x.closePath();x.lineWidth=w;x.strokeStyle=a;x.stroke()};
+ let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ if(d==1){x.fillStyle="#050403";x.fillRect(0,0,W,H);
+  [[270,420],[540,540],[810,660]].forEach(a=>{const g=x.createLinearGradient(0,0,0,1100);g.addColorStop(0,"rgba(255,214,90,.42)");g.addColorStop(1,"rgba(255,214,90,0)");x.fillStyle=g;x.beginPath();x.moveTo(a[0]-10,-20);x.lineTo(a[0]+10,-20);x.lineTo(a[1]+190,1120);x.lineTo(a[1]-190,1120);x.closePath();x.fill()});
+  x.save();x.translate(540,1150);x.scale(1,.22);const fg=x.createRadialGradient(0,0,0,0,0,560);fg.addColorStop(0,"rgba(255,200,60,.55)");fg.addColorStop(1,"rgba(255,200,60,0)");x.fillStyle=fg;x.beginPath();x.arc(0,0,560,0,7);x.fill();x.restore();
+  for(let i=0;i<46;i++){const px=rnd()*W,py=rnd()*H,r=8+rnd()*46,g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,"rgba(255,220,120,"+(.12+rnd()*.3)+")");g.addColorStop(1,"rgba(255,220,120,0)");x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+  fr(26,6,G());fr(44,2,"rgba(255,212,0,.4)")}
+ else if(d==2){x.fillStyle="#0a0602";x.fillRect(0,0,W,H);x.strokeStyle="rgba(255,200,40,.1)";x.lineWidth=2;for(let k=-H;k<W+H;k+=96){x.beginPath();x.moveTo(k,0);x.lineTo(k+H,H);x.stroke();x.beginPath();x.moveTo(k,0);x.lineTo(k-H,H);x.stroke()}
+  const rg=x.createRadialGradient(540,520,0,540,520,780);rg.addColorStop(0,"rgba(255,190,40,.38)");rg.addColorStop(1,"rgba(255,190,40,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle=G();x.lineWidth=8;x.strokeRect(34,34,W-68,H-68);x.strokeStyle="rgba(255,212,0,.45)";x.lineWidth=2;x.strokeRect(56,56,W-112,H-112);
+  [[34,34],[W-34,34],[34,H-34],[W-34,H-34],[W/2,34],[W/2,H-34],[34,H/2],[W-34,H/2]].forEach(p=>{x.save();x.translate(p[0],p[1]);x.rotate(Math.PI/4);x.fillStyle="#ffd400";x.fillRect(-13,-13,26,26);x.restore()})}
+ else{x.fillStyle="#040404";x.fillRect(0,0,W,H);const rg=x.createRadialGradient(540,300,0,540,300,700);rg.addColorStop(0,"rgba(255,200,40,.2)");rg.addColorStop(1,"rgba(255,200,40,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+  x.strokeStyle=G();x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);x.fillStyle=G();x.fillRect(40,300,14,760);x.fillRect(W-54,300,14,760);x.fillRect(W/2-90,36,180,10);x.fillRect(W/2-90,H-46,180,10)}}
+function finalPhoto(x,im,t,cx,cy,rr,d,glow){d=d||0;const go=(a,b,c,e)=>GFN(x,a,b,c,e),path=(k)=>{x.beginPath();if(d==2){for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;x.lineTo(cx+rr*1.1*k*Math.cos(a),cy+rr*1.1*k*Math.sin(a))}x.closePath()}else if(d==3){x.roundRect(cx-rr*k,cy-rr*k,2*rr*k,2*rr*k,44*k)}else x.arc(cx,cy,rr*k,0,7)};
+ x.save();path(1);x.fillStyle="#1a1405";x.fill();x.clip();if(im)x.drawImage(im,cx-rr,cy-rr,2*rr,2*rr);else{x.fillStyle="#ffd400";x.font="900 "+Math.round(rr*1.1)+"px "+SERIF;x.textAlign="center";x.fillText((t.n||"?")[0],cx,cy+rr*.38)}x.restore();
+ path(1);x.strokeStyle=go(cx-rr,cy-rr,cx+rr,cy+rr);x.lineWidth=16;if(glow){x.shadowColor="#ffb300";x.shadowBlur=50}x.stroke();x.shadowBlur=0;
+ if(d==0){x.beginPath();x.arc(cx,cy,rr+14,0,7);x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=2;x.stroke()}
+ else if(d==1){x.strokeStyle="rgba(255,214,90,.85)";x.lineWidth=4;for(let i=0;i<48;i++){const a=Math.PI*2*i/48,r1=rr+22,r2=rr+(i%4?34:50);x.beginPath();x.moveTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));x.lineTo(cx+r2*Math.cos(a),cy+r2*Math.sin(a));x.stroke()}}
+ else if(d==2){path(1.16);x.strokeStyle="rgba(255,212,0,.55)";x.lineWidth=3;x.stroke()}
+ else{path(1.1);x.strokeStyle="rgba(255,212,0,.5)";x.lineWidth=2;x.stroke()}}
+function finalRibbon(x,st,y,d){d=d||0;const go=(a,b,c,e)=>GFN(x,a,b,c,e);x.textAlign="center";
+ if(d==0){x.fillStyle="#9a6a00";x.beginPath();x.moveTo(120,y+22);x.lineTo(200,y+22);x.lineTo(200,y+100);x.lineTo(120,y+100);x.lineTo(150,y+61);x.closePath();x.fill();x.beginPath();x.moveTo(960,y+22);x.lineTo(880,y+22);x.lineTo(880,y+100);x.lineTo(960,y+100);x.lineTo(930,y+61);x.closePath();x.fill();x.fillStyle=go(170,0,910,0);x.fillRect(170,y,740,84);x.fillStyle="rgba(255,255,255,.35)";x.fillRect(170,y,740,5)}
+ else if(d==1){x.beginPath();x.moveTo(210,y);x.lineTo(870,y);x.lineTo(912,y+42);x.lineTo(870,y+84);x.lineTo(210,y+84);x.lineTo(168,y+42);x.closePath();x.fillStyle=go(170,0,910,0);x.shadowColor="rgba(255,190,40,.6)";x.shadowBlur=30;x.fill();x.shadowBlur=0;x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=2;x.stroke()}
+ else if(d==2){x.beginPath();x.moveTo(130,y+42);x.lineTo(220,y);x.lineTo(860,y);x.lineTo(950,y+42);x.lineTo(860,y+84);x.lineTo(220,y+84);x.closePath();x.fillStyle=go(130,0,950,0);x.fill();x.beginPath();x.moveTo(176,y+42);x.lineTo(236,y+10);x.lineTo(844,y+10);x.lineTo(904,y+42);x.lineTo(844,y+74);x.lineTo(236,y+74);x.closePath();x.strokeStyle="rgba(60,40,0,.55)";x.lineWidth=2;x.stroke()}
+ else{x.fillStyle=go(100,0,980,0);x.fillRect(90,y+40,170,5);x.fillRect(820,y+40,170,5);x.fillRect(90,y+20,90,3);x.fillRect(900,y+20,90,3);x.fillRect(90,y+64,90,3);x.fillRect(900,y+64,90,3)}
+ spc(x,d==3?14:7);x.fillStyle=d==3?go(300,0,780,0):"#2a1a00";x.font=(d==3?"800 54px ":"900 50px ")+SERIF;x.fillText(st,d==3?547:545,y+58,d==3?560:640);spc(x,0)}
+function finalShow(c,name){_pcFinal=true;_pcc=c;_pcn=name;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
+async function finalTeam(t,g,k,row,rs,hist,prov){const d=PS.fd||0,W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},im=await ldImg(t.l),go=(a,b,cc,e)=>GFN(x,a,b,cc,e);
+ const st=rs===true?"CHAMPION":rs===false?"RUNNERS-UP":"FINALIST";
+ finalBase(x,d);finalHead(x,cf,"THE GRAND FINAL",190);
+ const cx=540,cy=655,rr=165;if(d==0)laurel(x,cx,cy,rr+44);
+ finalPhoto(x,im,t,cx,cy,rr,d,true);finalRibbon(x,st,850,d);
+ x.textAlign="center";x.fillStyle=go(200,960,880,1020);x.font="900 76px "+SERIF;x.fillText(t.n,540,1010,920);
+ spc(x,3);x.fillStyle="#d8b24a";x.font="700 26px "+F2;x.fillText("GROUP "+g+" · "+["1ST","2ND","3RD","4TH"][k]+" PLACE",540,1050,940);spc(x,0);
+ x.beginPath();x.rect(84,1068,912,78);x.fillStyle="rgba(0,0,0,.55)";x.fill();x.strokeStyle=go(60,0,1020,0);x.lineWidth=3;x.stroke();
+ [["P",row.p],["W",row.w],["D",row.d],["L",row.l],["GD",(row.gf-row.ga>0?"+":"")+(row.gf-row.ga)],["PTS",row.pt]].forEach((a,i)=>{const px=84+76+i*152;spc(x,3);x.fillStyle="#b99a3a";x.font="700 18px "+F2;x.fillText(a[0],px,1093);spc(x,0);x.fillStyle=i==5?"#ffd400":"#fff";x.font="900 40px "+F2;x.fillText(a[1],px,1136)});
+ x.fillStyle="#cdb878";x.font="600 22px "+F2;hist.slice(-2).forEach((l,i)=>x.fillText(l,540,1182+i*30,940));
+ finalFoot(x,st=="CHAMPION"?"CHAMPIONS · E FOOTBALL TOURNAMENT 2.1":"GRAND FINAL · E FOOTBALL TOURNAMENT 2.1");
+ finalShow(c,"E-Tournament-Final-"+String(t.n).replace(/[^\w\u0980-\u09FF-]+/g,"_")+".png")}
+async function finalMatch(){const d=PS.fd||0,res=PS.k=="res",A=S.t[PS.a],B=S.t[PS.b],[ia,ib]=await Promise.all([ldImg(A.l),ldImg(B.l)]),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},go=(a,b,cc,e)=>GFN(x,a,b,cc,e);
+ const ga=+PS.ga||0,gb=+PS.gb||0,wa=res&&ga>gb,wb=res&&gb>ga;
+ finalBase(x,d);finalHead(x,cf,res?"FINAL RESULT":"THE GRAND FINAL",170);
+ const team=(cx,t,im,win)=>{const cy=640,r=130;finalPhoto(x,im,t,cx,cy,r,d,win);x.textAlign="center";x.fillStyle="#fff";x.font="800 42px "+SERIF;x.fillText(t.n,cx,cy+r+62,400);
+  if(win){x.beginPath();x.roundRect(cx-95,cy+r+82,190,46,23);x.fillStyle=go(cx-95,0,cx+95,0);x.fill();spc(x,4);x.fillStyle="#2a1a00";x.font="900 24px "+F2;x.fillText("CHAMPION",cx+2,cy+r+114);spc(x,0)}};
+ team(215,A,ia,wa);team(865,B,ib,wb);x.textAlign="center";
+ if(res){x.font="900 150px "+SERIF;x.fillStyle=wa?go(380,600,500,780):"#fff";x.fillText(ga,445,700);x.fillStyle=wb?go(580,600,700,780):"#fff";x.fillText(gb,635,700);x.fillStyle="#b99a3a";x.font="900 70px "+F2;x.fillText("-",540,690)}
+ else{x.font="900 120px "+SERIF;x.fillStyle=go(440,600,640,760);x.fillText("VS",540,690)}
+ const fd=dd=>{if(!dd)return "TBA";const p=dd.split("-"),M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];return p[2]+" "+M[p[1]-1]+" "+p[0]},ft=tt=>{if(!tt)return "TBA";const p=tt.split(":"),h=+p[0];return (h%12||12)+":"+p[1]+" "+(h>=12?"PM":"AM")};
+ const cells=res?[["MATCH ID",PS.id||"-"],["WINNER",wa?A.n:wb?B.n:"DRAW"],["NOTE",PS.note||"FULL TIME"]]:[["MATCH ID",PS.id||"-"],["DATE",fd(PS.date)],["TIME",ft(PS.time)]];
+ cells.forEach((cl,i)=>{const px=60+i*330;x.beginPath();x.moveTo(px+24,1030);x.lineTo(px+300,1030);x.lineTo(px+300,1176);x.lineTo(px+24,1176);x.lineTo(px,1152);x.lineTo(px,1054);x.closePath();x.fillStyle="rgba(0,0,0,.6)";x.fill();x.strokeStyle=go(px,0,px+300,0);x.lineWidth=3;x.stroke();spc(x,4);x.fillStyle="#b99a3a";x.font="700 20px "+F2;x.fillText(cl[0],px+150,1080);spc(x,0);x.fillStyle="#fff";x.font="900 40px "+F2;x.fillText(cl[1],px+150,1138,260)});
+ finalFoot(x,"GRAND FINAL · E FOOTBALL TOURNAMENT 2.1");finalShow(c,"E-Tournament-Grand-Final.png")}
+function fdThumb(i){const key="f"+i;if(dsCache[key])return dsCache[key];const c=document.createElement("canvas");c.width=160;c.height=200;const x=c.getContext("2d");x.scale(160/1080,200/1350);
+ finalBase(x,i);trophy(x,540,200,1.05);finalPhoto(x,null,{n:"A"},540,640,165,i,true);finalRibbon(x,"CHAMPION",850,i);x.fillStyle="#fff";x.fillRect(300,975,480,34);x.fillStyle="rgba(255,255,255,.15)";x.fillRect(120,1060,840,90);
+ return dsCache[key]=c.toDataURL()}
+function fdRow(fn){return `<div class="hint" style="margin:14px 0 6px">ফাইনালের ডিজাইন বাছুন</div><div style="display:flex;gap:8px">${FDN.map((n,i)=>`<button onclick="PS.fd=${i};${fn}" style="flex:1;border:${(PS.fd||0)==i?"3px solid var(--g)":"2px solid var(--line)"};border-radius:12px;background:var(--card);padding:4px 4px 2px"><img src="${fdThumb(i)}" alt="" style="width:100%;border-radius:8px;display:block"><div style="font-size:12px;margin-top:3px;color:var(--t)">${n}</div></button>`).join("")}</div>`}
+function dsRow(){return PS.st=="FINAL"&&(PS.k=="fix"||PS.k=="res")?fdRow("psTab(PS.k)"):dsRow0()}
+function pcDs(){const el=$("pcDs");if(!el)return;if(_pcFinal&&_pcRe){el.innerHTML=fdRow("pcRe()");return}pcDs0()}
 render();
 </script></body></html>
