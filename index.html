@@ -163,18 +163,33 @@ function table(g){const r=[0,1,2,3].map(i=>({i,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}))
 const tms=g=>S.t.slice(g*4,g*4+4);
 function slot(r,i,s){ // returns team obj or label
  if(r==0&&S.n==48)return q48(i,s);if(r==0){const[a,b]=R16[i],gi=s?b:a,T=table(G[gi]);const lab=G[gi]+(s?2:1);if(!T.done)return{n:lab,ph:1};return S.t[gi*4+T.r[s?1:0].i]}
+ if(r==qfR()){const P=qfPair(r);return P?P[i][s]:{n:"বিজয়ী",ph:1}}
  const k=(r-1)+"-"+(2*i+s),w=winOf(r-1,2*i+s);const src=[r-1,2*i+s];const a=slot(src[0],src[1],0),b=slot(src[0],src[1],1);
  if(w===null||a.ph||b.ph)return{n:"বিজয়ী",ph:1};return w?b:a}
 function q48(i,s){const Ts=G.map(g=>table(g)),all=Ts.every(t=>t.done);
  const P=[...Array(8).keys()].map(k=>[["W",k],["T",7-k]]).concat([...Array(4).keys()].map(k=>[["W",8+k],["R",k]]),[...Array(4).keys()].map(k=>[["R",4+k],["R",11-k]]));
  const[x,k]=P[i][s];if(x=="T"){if(!all)return{n:"সেরা ৩য়",ph:1};const th=Ts.map((t,g)=>({g,r:t.r[2]})).sort((a,b)=>b.r.pt-a.r.pt||(b.r.gf-b.r.ga)-(a.r.gf-a.r.ga)||b.r.gf-a.r.gf||a.g-b.g);return S.t[th[k].g*4+th[k].r.i]}
  if(!all)return{n:G[k]+(x=="W"?1:2),ph:1};return S.t[k*4+Ts[k].r[x=="W"?0:1].i]}
+// ---- কোয়ার্টার: চ্যাম্পিয়ন বনাম চ্যাম্পিয়ন, রানার্স-আপ বনাম রানার্স-আপ ----
+function qfR(){for(let r=1;r<R;r++)if((M0>>r)==4)return r;return -1}
+function isChamp(t){const k=S.t.indexOf(t);if(k<0||(k>>2)>=G.length)return false;return table(G[k>>2]).r[0].i==(k&3)}
+function qfPair(q){const n=M0>>(q-1),C=[],X=[];
+ for(let j=0;j<n;j++){const w=winOf(q-1,j);if(w===null)return null;const t=slot(q-1,j,w);(isChamp(t)?C:X).push(t)}
+ const gp=t=>S.t.indexOf(t)>>2;let mid=null;
+ if(C.length%2){let c=C.length-1,x=X.length-1;
+  outer:for(let a=C.length-1;a>=0;a--)for(let b=X.length-1;b>=0;b--)if(gp(C[a])!=gp(X[b])){c=a;x=b;break outer}
+  mid=[C[c],X[x]];C.splice(c,1);X.splice(x,1)}
+ const P=[];for(let a=0;a+1<C.length;a+=2)P.push([C[a],C[a+1]]);for(let a=0;a+1<X.length;a+=2)P.push([X[a],X[a+1]]);
+ if(mid)P.push(mid);return P}
+function clrDown(r,i){const q=qfR();let rr=r+1,ii=i>>1;
+ while(rr<R){if(q>0&&r<q&&rr>=q){for(let a=rr;a<R;a++)for(let b=0;b<(M0>>a);b++){delete S.w[a+"-"+b];if(S.ks)delete S.ks[a+"-"+b]}return}
+  delete S.w[rr+"-"+ii];if(S.ks)delete S.ks[rr+"-"+ii];rr++;ii>>=1}}
 function winOf(r,i){const a=slot(r,i,0),b=slot(r,i,1);if(a.ph||b.ph)return null;const k=r+"-"+i,s=S.ks&&S.ks[k];if(s&&s[0]!==""&&s[1]!==""&&+s[0]!=+s[1])return +s[0]>+s[1]?0:1;const w=S.w[k];return w===undefined?null:w}
 function koRow(r,i){const a=slot(r,i,0),b=slot(r,i,1),ok=!a.ph&&!b.ph,s=(S.ks&&S.ks[r+"-"+i])||["",""];
  return `<div class="sc" id="ko${r}-${i}" data-sig="${a.n}|${b.n}|${ok}"><span>${a.n}</span>${ok?`<span><input type="number" min="0" value="${s[0]}" onchange="ksSet(${r},${i},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="ksSet(${r},${i},1,this.value)"></span>`:'<span>-</span>'}<span style="text-align:right">${b.n}</span></div>`}
 function koAll(){let h="";for(let r=0;r<R;r++){h+=`<h2 style="margin-left:0">${RN[r]}</h2>`;for(let i=0;i<(M0>>r);i++)h+=koRow(r,i)}$("koBody").innerHTML=h}
 function koSync(){for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const el=$("ko"+r+"-"+i);if(!el)return koAll();const a=slot(r,i,0),b=slot(r,i,1);if(el.dataset.sig!=a.n+"|"+b.n+"|"+(!a.ph&&!b.ph))el.outerHTML=koRow(r,i)}}
-function ksSet(r,i,s,v){S.ks=S.ks||{};const k=r+"-"+i,bf=winOf(r,i);S.ks[k]=S.ks[k]||["",""];S.ks[k][s]=v;recLog("k",k);if(winOf(r,i)!==bf){let rr=r+1,ii=i>>1;while(rr<R){delete S.w[rr+"-"+ii];delete S.ks[rr+"-"+ii];rr++;ii>>=1}}save();render()}
+function ksSet(r,i,s,v){S.ks=S.ks||{};const k=r+"-"+i,bf=winOf(r,i);S.ks[k]=S.ks[k]||["",""];S.ks[k][s]=v;recLog("k",k);if(winOf(r,i)!==bf)clrDown(r,i);save();render()}
 function render(){setup();spRender();hdRender();upRender();adRender();tickRender();ftRender();rhRender();ptRender();recRender();setTimeout(()=>{if(S.admin)koSync()});
  $("tabs").innerHTML=G.map((g,i)=>`<button class="tab" onclick="go(${i})" id="tb${i}">${g}</button>`).join("");
  $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
@@ -410,7 +425,7 @@ function tgMenu(k){const el=$("mNav"),was=el.style.display=="block";closeMenu();
 function go(i){const s=$("slider");s.scrollTo({left:i*s.clientWidth,behavior:"smooth"})}
 function pick(r,i,s){const k=r+"-"+i;S.w[k]=S.w[k]===s?undefined:s;if(S.w[k]===undefined)delete S.w[k];
  // clear downstream if changed
- let rr=r+1,ii=i>>1;while(rr<R){delete S.w[rr+"-"+ii];if(S.ks)delete S.ks[rr+"-"+ii];rr++;ii>>=1}save();render()}
+ clrDown(r,i);save();render()}
 function openAdm2(){S.admin=true;$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");$("nsel").value=S.n;$("adm").style.display="block";admBody();render()}
 function closeAdm(){S.admin=false;$("adm").style.display="none";save();render()}
 function admBody(){koAll();spAdm();pcBar();cfgAdm();slAdm();rhAdm();ptAdm();upAdm();adAdm();nwAdm();abAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}</div>`}).join("")+
