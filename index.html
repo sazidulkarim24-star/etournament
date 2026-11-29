@@ -148,6 +148,8 @@ body{max-width:1120px}
 <script>
 const ALL="ABCDEFGHIJKL".split(""),PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]],RNA=["রাউন্ড ৩২","রাউন্ড ১৬","কোয়ার্টার","সেমি","ফাইনাল"];
 let G=[],NG=8,M0=8,R=4,R16=[],RN=[];
+// ১৬ দল: কোয়ার্টার = [গ্রুপ নং, পজিশন(0=চ্যাম্পিয়ন,1=রানার্স-আপ)] — চ্যাম্পিয়ন বনাম চ্যাম্পিয়ন, রানার্স-আপ বনাম রানার্স-আপ
+const Q16=[[[0,0],[1,0]],[[2,1],[3,1]],[[2,0],[3,0]],[[0,1],[1,1]]];
 function setup(){NG=S.n/4;G=ALL.slice(0,NG);M0=S.n==48?16:NG;R=Math.log2(M0)+1;RN=RNA.slice(5-R);R16=NG==1?[[0,0]]:Array.from({length:NG},(_,i)=>i<NG/2?[2*i,2*i+1]:[2*(i-NG/2)+1,2*(i-NG/2)])}
 
 let S;try{S=JSON.parse(localStorage.getItem("et")||"null")}catch(e){}
@@ -162,7 +164,7 @@ function table(g){const r=[0,1,2,3].map(i=>({i,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}))
  r.sort((a,b)=>b.pt-a.pt||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.i-b.i);return{r,done:done==6}}
 const tms=g=>S.t.slice(g*4,g*4+4);
 function slot(r,i,s){ // returns team obj or label
- if(r==0&&S.n==48)return q48(i,s);if(r==0){const[a,b]=R16[i],gi=s?b:a,T=table(G[gi]);const lab=G[gi]+(s?2:1);if(!T.done)return{n:lab,ph:1};return S.t[gi*4+T.r[s?1:0].i]}
+ if(r==0&&S.n==48)return q48(i,s);if(r==0&&S.n==16){const[gi,rk]=Q16[i][s],T=table(G[gi]);if(!T.done)return{n:G[gi]+(rk+1),ph:1};return S.t[gi*4+T.r[rk].i]}if(r==0){const[a,b]=R16[i],gi=s?b:a,T=table(G[gi]);const lab=G[gi]+(s?2:1);if(!T.done)return{n:lab,ph:1};return S.t[gi*4+T.r[s?1:0].i]}
  if(r==qfR()){const P=qfPair(r);return P?P[i][s]:{n:"বিজয়ী",ph:1}}
  const k=(r-1)+"-"+(2*i+s),w=winOf(r-1,2*i+s);const src=[r-1,2*i+s];const a=slot(src[0],src[1],0),b=slot(src[0],src[1],1);
  if(w===null||a.ph||b.ph)return{n:"বিজয়ী",ph:1};return w?b:a}
