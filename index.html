@@ -128,6 +128,19 @@ body{max-width:1120px}
 <div class="poster" id="hero"></div>
 <div id="tick" class="tick"></div>
 <div id="rec" class="rec" style="display:none"></div>
+<div class="ad" id="ad0" data-n="বিজ্ঞাপন ০ · Banner 300×250 (চলমান টুর্নামেন্টের আগে)"></div>
+<template id="ad0Code" data-w="300" data-h="250">
+<script>
+  atOptions = {
+    'key' : '52950c86da2537354b12dac81d576cd1',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
+</template>
 <h2 id="runH">⚽ চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs"></div>
 <div class="slider" id="slider"></div><p class="hint" id="ptRule"></p>
@@ -865,7 +878,7 @@ try{dailyAd()}catch(e){}
 function mountAd(n){const T=$(n+"Code"),E=$(n);if(!T||!E||E._m)return;const code=T.innerHTML.trim();if(!code)return;E._m=1;
  const f=document.createElement("iframe");f.style.cssText="border:0;display:block;margin:0 auto;max-width:100%;width:"+(+T.dataset.w||300)+"px;height:"+(+T.dataset.h||250)+"px";f.setAttribute("scrolling","no");
  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';E.appendChild(f)}
-try{mountAd("ad1");mountAd("ad2");mountAd("ad3")}catch(e){}
+try{mountAd("ad0");mountAd("ad1");mountAd("ad2");mountAd("ad3")}catch(e){}
 // ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, প্রতি সেশনে একবার (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
 function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
@@ -878,4 +891,6 @@ function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;
  $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600);if(!pv)try{sessionStorage.setItem("etpop","1")}catch(e){}}}
 // লোডের ৪ সেকেন্ড পর নামবে; দৈনিক ১০ সেকেন্ডের বিজ্ঞাপন চললে সেটা শেষ হওয়ার পর
 setTimeout(function w(opened){const o=$("dad");if(o&&o.style.display==="flex")return setTimeout(()=>w(true),800);setTimeout(()=>{try{popAd()}catch(e){}},opened===true?1200:0)},4000);
-</script></body></html>
+</script>
+<script data-cfasync="false" src="https://czernik.org/14/4581b41e10dd05dfc40a935bac2efa3a"></script>
+</body></html>
