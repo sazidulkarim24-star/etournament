@@ -119,6 +119,10 @@ body{max-width:1120px}
 .poster>.ts3{box-shadow:inset 0 0 0 7px var(--card),inset 0 0 0 10px var(--g)}.ts3 h3::before,.ts3 h3::after{content:"✦";color:var(--g);font-size:.6em;margin:0 .5em;vertical-align:middle}
 .poster>.ts4{align-items:flex-end;text-align:right;padding-right:9%;padding-left:38%;background:linear-gradient(112deg,var(--g) 0 31%,transparent 31.2%),linear-gradient(135deg,var(--card),var(--bg))}.ts4::before{content:"❝";position:absolute;left:6%;top:50%;transform:translateY(-50%);font-size:clamp(50px,16vw,110px);color:var(--bg);opacity:.85}
 .th{position:relative;width:100%;height:46px;padding:2px 4px!important;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}.th h3{font-size:13px!important}.th.ts0 h3::after{width:26px!important;height:3px!important;margin-top:3px!important}.th.ts1::before{width:4px!important;left:6%!important}.th.ts1{padding-left:16%!important}.th.ts4{padding-left:40%!important;padding-right:6%!important}.th.ts4::before{font-size:26px!important}.th.ts2 h3{font-size:14px!important}
+.ad{margin:16px auto;text-align:center;max-width:100%;overflow:hidden}.ad:empty{display:none}
+.adpv .ad:empty{display:flex;align-items:center;justify-content:center;min-height:56px;margin:16px 14px;border:1.5px dashed var(--line);border-radius:12px;color:var(--m);font-size:12px;padding:6px}.adpv .ad:empty::before{content:"📢 " attr(data-n)}
+#pop{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:70;width:min(348px,calc(100% - 16px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 8px;box-shadow:0 10px 28px rgba(0,0,0,.35);transform:translate(-50%,-170%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}#pop.on{transform:translate(-50%,0)}
+#pop .pph{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--m);margin-bottom:4px}#pop .pph button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--t);font-size:14px;line-height:1;padding:0}#popBox{display:flex;justify-content:center;overflow:hidden}
 </style></head><body>
 <div id="prog"></div><header><button class="ic" onclick="tgMenu('nav')" aria-label="menu">☰</button><b id="hdName"></b></header><div id="mDot" class="mn"></div><div id="mNav" class="mn" style="left:12px;right:auto"></div>
 <div class="poster" id="hero"></div>
@@ -127,13 +131,47 @@ body{max-width:1120px}
 <h2 id="runH">⚽ চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs"></div>
 <div class="slider" id="slider"></div><p class="hint" id="ptRule"></p>
+<div class="ad" id="ad1" data-n="বিজ্ঞাপন ১ · Native Banner (গ্রুপের নিচে)">
+<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/a0613e45287c32b97a5e9314686ef5a7"></script>
+<div id="container-a0613e45287c32b97a5e9314686ef5a7"></div>
+</div>
 <h2>🏆 চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
 <p class="hint" id="hint">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>
 <div class="br" id="br"></div>
+<div class="ad" id="ad2" data-n="বিজ্ঞাপন ২ · Banner 300×250 (চার্টের নিচে)"></div>
+<template id="ad2Code" data-w="300" data-h="250">
+<script>
+  atOptions = {
+    'key' : '52950c86da2537354b12dac81d576cd1',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
+</template>
 <div id="adH" class="nbox">Admin Panel</div><div id="adl"></div>
 <div id="sp" style="margin:18px 14px 0"></div>
+<div class="ad" id="ad3" data-n="বিজ্ঞাপন ৩ · Banner 320×50 (ফুটারের আগে)"></div>
+<template id="ad3Code" data-w="320" data-h="50"></template>
 <footer id="ft"></footer>
 
+<template id="popCode" data-w="320" data-h="50"></template>
+<div id="pop" role="dialog" aria-label="বিজ্ঞাপন" style="display:none"><div class="pph"><span>বিজ্ঞাপন</span><button id="popX" aria-label="বন্ধ করুন">✕</button></div><div id="popBox"></div></div>
+<template id="dadCode" data-w="300" data-h="250">
+<script>
+  atOptions = {
+    'key' : '52950c86da2537354b12dac81d576cd1',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
+</template>
+<div id="dad" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;align-items:center;justify-content:center;padding:10px"><div class="card" style="width:min(340px,100%);text-align:center;padding:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--m);font-size:12px"><span>বিজ্ঞাপন</span><span id="dadN"></span></div><div id="dadBox" style="display:flex;justify-content:center;align-items:center;min-height:250px;overflow:hidden"></div><button class="btn" id="dadB" disabled style="width:100%;margin-top:12px;opacity:.6"></button><div style="color:var(--m);font-size:11px;margin-top:8px">দিনে একবারই দেখানো হয়</div></div></div>
 <div id="mod" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:19;overflow:auto;padding:14px;max-width:560px;margin:auto"></div>
 <div id="mb" class="adm" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:18;overflow:auto;padding:14px;max-width:720px;margin:auto"></div>
 <div id="pk" class="adm" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:22;overflow:auto;padding:14px;max-width:720px;margin:auto"></div>
@@ -143,35 +181,49 @@ body{max-width:1120px}
 <div id="dr" style="display:none;position:fixed;inset:0;background:#000f;z-index:25;overflow:auto;padding:14px;max-width:560px;margin:auto"><div style="text-align:center;color:var(--g);font-weight:800;font-size:18px">🎲 গ্রুপ ড্র</div><div id="drCur" style="text-align:center;font-size:26px;font-weight:800;min-height:80px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div id="drGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><div style="text-align:center;margin:14px 0"><button class="btn" id="drBtn" onclick="drClick()">স্কিপ</button></div></div>
 <div id="adm" class="adm"><div class="row"><b style="flex:1;font-size:18px">অ্যাডমিন প্যানেল</b><button class="btn" onclick="closeAdm()">✓ বন্ধ</button></div>
 <div class="hint" style="margin:0 0 8px">টিমের নাম ও লোগো দিন, গ্রুপ ম্যাচের স্কোর দিন। নকআউটে চার্টে দলের ওপর ট্যাপ করলে বিজয়ী নির্ধারিত হবে ও অটো পরের ধাপে যাবে।</div>
-<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><h2 style="margin-left:0">✍️ হেডারের মাঝের স্লাইড (লেখা)</h2><div id="slAdm"></div><div id="rhAdm"></div><div id="ptAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
+<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><div class="row"><b style="flex:1">অন্য সংখ্যা লিখুন<br><small style="color:var(--m);font-weight:400">৪-এর গুণিতক · সর্বোচ্চ ৫০০</small></b><input id="ncus" type="number" inputmode="numeric" min="4" max="500" step="4" placeholder="যেমন ২০" style="width:84px;background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><button class="btn" onclick="setNC()">সেট</button></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><h2 style="margin-left:0">✍️ হেডারের মাঝের স্লাইড (লেখা)</h2><div id="slAdm"></div><div id="rhAdm"></div><div id="ptAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
 
 <script>
-const ALL="ABCDEFGHIJKL".split(""),PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]],RNA=["রাউন্ড ৩২","রাউন্ড ১৬","কোয়ার্টার","সেমি","ফাইনাল"];
-let G=[],NG=8,M0=8,R=4,R16=[],RN=[];
+if(/[?&]ads=1(&|$)/.test(location.search))document.body.classList.add("adpv");
+const gl=i=>(i>=26?gl(Math.floor(i/26)-1):"")+String.fromCharCode(65+i%26),bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]],RNA=["রাউন্ড ২৫৬","রাউন্ড ১২৮","রাউন্ড ৬৪","রাউন্ড ৩২","রাউন্ড ১৬","কোয়ার্টার","সেমি","ফাইনাল"],RNE=["ROUND OF 256","ROUND OF 128","ROUND OF 64","ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"];
+let G=[],NG=8,M0=8,R=4,RN=[],FM="A",P0=[],_m={};
 // ১৬ দল: কোয়ার্টার = [গ্রুপ নং, পজিশন(0=চ্যাম্পিয়ন,1=রানার্স-আপ)] — চ্যাম্পিয়ন বনাম চ্যাম্পিয়ন, রানার্স-আপ বনাম রানার্স-আপ
 const Q16=[[[0,0],[1,0]],[[2,1],[3,1]],[[2,0],[3,0]],[[0,1],[1,1]]];
-function setup(){NG=S.n/4;G=ALL.slice(0,NG);M0=S.n==48?16:NG;R=Math.log2(M0)+1;RN=RNA.slice(5-R);R16=NG==1?[[0,0]]:Array.from({length:NG},(_,i)=>i<NG/2?[2*i,2*i+1]:[2*(i-NG/2)+1,2*(i-NG/2)])}
+function setup(){_m={};NG=S.n/4;G=Array.from({length:NG},(_,i)=>gl(i));
+ while(S.t.length<Math.max(48,S.n)){const i=S.t.length;S.t.push({n:gl(i>>2)+((i&3)+1)+" দল",l:""})}
+ // নকআউটের আকার B (২-এর ঘাত): A = সবাই সেরা ২, B = সেরা ২ + সেরা ৩য় দল দিয়ে পূরণ, C = সব চ্যাম্পিয়ন + সেরা রানার্স-আপ
+ let B=1;while(B<2*NG)B*=2;const t=B-2*NG;FM=t==0?"A":"B";if(t>NG){B/=2;FM="C"}
+ M0=B/2;R=Math.log2(M0)+1;RN=RNA.slice(RNA.length-R);P0=[];
+ if(FM=="A"){if(NG==4)P0=Q16.map(m=>m.map(([g,k])=>[k?"R":"W",g]));else if(NG==1)P0=[[["W",0],["R",0]]];else for(let i=0;i<NG;i++){const h=i<NG/2,a=h?2*i:2*(i-NG/2)+1,b=h?2*i+1:2*(i-NG/2);P0.push([["W",a],["R",b]])}}
+ else if(FM=="B"){for(let k=0;k<t;k++)P0.push([["W",k],["T",t-1-k]]);for(let k=0;k<NG-t;k++)P0.push([["W",t+k],["R",k]]);for(let k=0;k<t/2;k++)P0.push([["R",NG-t+k],["R",NG-1-k]])}
+ else{const X=B-NG,c=NG-B/2;for(let j=0;j<c;j++)P0.push([["W",2*j],["W",2*j+1]]);for(let k=0;k<X;k++)P0.push([["W",2*c+k],["B",X-1-k]])}
+ const h=document.getElementById("hint");if(h)h.textContent=FM=="A"?"গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।":FM=="B"?"গ্রুপ শেষ হলে প্রতি গ্রুপের সেরা ২ দল ও সেরা "+bn(t)+"টি ৩য় দল নকআউটে যাবে।":"গ্রুপ শেষ হলে সব গ্রুপ চ্যাম্পিয়ন ও সেরা "+bn(B-NG)+"টি রানার্স-আপ নকআউটে যাবে।"}
 
 let S;try{S=JSON.parse(localStorage.getItem("et")||"null")}catch(e){}
-S=S||{t:Array.from({length:32},(_,i)=>({n:ALL[i>>2]+((i&3)+1)+" দল",l:""})),sc:{},w:{},admin:false,n:32};S.n=S.n||32;while(S.t.length<48){const i=S.t.length;S.t.push({n:ALL[i>>2]+((i&3)+1)+" দল",l:""})}
+S=S||{t:Array.from({length:32},(_,i)=>({n:gl(i>>2)+((i&3)+1)+" দল",l:""})),sc:{},w:{},admin:false,n:32};S.n=S.n||32;while(S.t.length<Math.max(48,S.n)){const i=S.t.length;S.t.push({n:gl(i>>2)+((i&3)+1)+" দল",l:""})}
 var _chg=0,_pt=null,_pb=false;
-const save=()=>{S._dirty=true;_chg++;try{localStorage.setItem("et",JSON.stringify(S))}catch(e){}schedPub()};
+const save=()=>{_m={};S._dirty=true;_chg++;try{localStorage.setItem("et",JSON.stringify(S))}catch(e){}schedPub()};
 const $=id=>document.getElementById(id);
 const lg=t=>t.l?`<img class="lg" src="${t.l}">`:`<span class="lg">${(t.n||"?")[0]}</span>`;
-function table(g){const r=[0,1,2,3].map(i=>({i,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}));let done=0;
+function table(g){const c=_m.t||(_m.t={});return c[g]||(c[g]=tableX(g))}
+function tableX(g){const r=[0,1,2,3].map(i=>({i,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0}));let done=0;
  PAIRS.forEach((p,m)=>{const s=S.sc[g+m];if(!s||s[0]===""||s[1]==="")return;done++;const a=r[p[0]],b=r[p[1]],x=+s[0],y=+s[1];
  a.p++;b.p++;a.gf+=x;a.ga+=y;b.gf+=y;b.ga+=x;if(x>y){a.w++;a.pt+=PTW();b.l++}else if(x<y){b.w++;b.pt+=PTW();a.l++}else{a.d++;b.d++;a.pt+=PTD();b.pt+=PTD()}});
  r.sort((a,b)=>b.pt-a.pt||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.i-b.i);return{r,done:done==6}}
 const tms=g=>S.t.slice(g*4,g*4+4);
-function slot(r,i,s){ // returns team obj or label
- if(r==0&&S.n==48)return q48(i,s);if(r==0&&S.n==16){const[gi,rk]=Q16[i][s],T=table(G[gi]);if(!T.done)return{n:G[gi]+(rk+1),ph:1};return S.t[gi*4+T.r[rk].i]}if(r==0){const[a,b]=R16[i],gi=s?b:a,T=table(G[gi]);const lab=G[gi]+(s?2:1);if(!T.done)return{n:lab,ph:1};return S.t[gi*4+T.r[s?1:0].i]}
+function slot(r,i,s){const c=_m.s||(_m.s={}),k=r*1e4+i*2+s;return c[k]||(c[k]=slotX(r,i,s))}
+function slotX(r,i,s){ // returns team obj or label
+ if(r==0)return slot0(i,s);
  if(r==qfR()){const P=qfPair(r);return P?P[i][s]:{n:"বিজয়ী",ph:1}}
- const k=(r-1)+"-"+(2*i+s),w=winOf(r-1,2*i+s);const src=[r-1,2*i+s];const a=slot(src[0],src[1],0),b=slot(src[0],src[1],1);
- if(w===null||a.ph||b.ph)return{n:"বিজয়ী",ph:1};return w?b:a}
-function q48(i,s){const Ts=G.map(g=>table(g)),all=Ts.every(t=>t.done);
- const P=[...Array(8).keys()].map(k=>[["W",k],["T",7-k]]).concat([...Array(4).keys()].map(k=>[["W",8+k],["R",k]]),[...Array(4).keys()].map(k=>[["R",4+k],["R",11-k]]));
- const[x,k]=P[i][s];if(x=="T"){if(!all)return{n:"সেরা ৩য়",ph:1};const th=Ts.map((t,g)=>({g,r:t.r[2]})).sort((a,b)=>b.r.pt-a.r.pt||(b.r.gf-b.r.ga)-(a.r.gf-a.r.ga)||b.r.gf-a.r.gf||a.g-b.g);return S.t[th[k].g*4+th[k].r.i]}
- if(!all)return{n:G[k]+(x=="W"?1:2),ph:1};return S.t[k*4+Ts[k].r[x=="W"?0:1].i]}
+ const j=2*i+s,a=slot(r-1,j,0),b=slot(r-1,j,1);if(a.ph||b.ph)return{n:"বিজয়ী",ph:1};const w=dec(r-1,j);return w===null?{n:"বিজয়ী",ph:1}:w?b:a}
+function dec(r,i){const k=r+"-"+i,s=S.ks&&S.ks[k];if(s&&s[0]!==""&&s[1]!==""&&+s[0]!=+s[1])return +s[0]>+s[1]?0:1;const w=S.w[k];return w===undefined?null:w}
+const cmpT=(a,b)=>b.r.pt-a.r.pt||(b.r.gf-b.r.ga)-(a.r.gf-a.r.ga)||b.r.gf-a.r.gf||a.g-b.g;
+function ranked(){if(_m.rk)return _m.rk;const Ts=G.map(g=>table(g)),all=Ts.every(t=>t.done),pick=pos=>Ts.map((t,g)=>({g,r:t.r[pos]})).sort(cmpT);return _m.rk={Ts,all,T:all?pick(2):null,B:all?pick(1):null}}
+function slot0(i,s){const[x,k]=P0[i][s];
+ if(FM=="A"){const T=table(G[k]);if(!T.done)return{n:G[k]+(x=="W"?1:2),ph:1};return S.t[k*4+T.r[x=="W"?0:1].i]}
+ const K=ranked();
+ if(x=="T"||x=="B"){if(!K.all)return{n:x=="T"?"সেরা ৩য়":"সেরা রানার্স-আপ",ph:1};const q=K[x][k];return S.t[q.g*4+q.r.i]}
+ if(!K.all)return{n:G[k]+(x=="W"?1:2),ph:1};return S.t[k*4+K.Ts[k].r[x=="W"?0:1].i]}
 // ---- কোয়ার্টার: চ্যাম্পিয়ন বনাম চ্যাম্পিয়ন, রানার্স-আপ বনাম রানার্স-আপ ----
 function qfR(){for(let r=1;r<R;r++)if((M0>>r)==4)return r;return -1}
 function isChamp(t){const k=S.t.indexOf(t);if(k<0||(k>>2)>=G.length)return false;return table(G[k>>2]).r[0].i==(k&3)}
@@ -183,19 +235,19 @@ function qfPair(q){const n=M0>>(q-1),C=[],X=[];
   mid=[C[c],X[x]];C.splice(c,1);X.splice(x,1)}
  const P=[];for(let a=0;a+1<C.length;a+=2)P.push([C[a],C[a+1]]);for(let a=0;a+1<X.length;a+=2)P.push([X[a],X[a+1]]);
  if(mid)P.push(mid);return P}
-function clrDown(r,i){const q=qfR();let rr=r+1,ii=i>>1;
+function clrDown(r,i){_m={};const q=qfR();let rr=r+1,ii=i>>1;
  while(rr<R){if(q>0&&r<q&&rr>=q){for(let a=rr;a<R;a++)for(let b=0;b<(M0>>a);b++){delete S.w[a+"-"+b];if(S.ks)delete S.ks[a+"-"+b]}return}
   delete S.w[rr+"-"+ii];if(S.ks)delete S.ks[rr+"-"+ii];rr++;ii>>=1}}
-function winOf(r,i){const a=slot(r,i,0),b=slot(r,i,1);if(a.ph||b.ph)return null;const k=r+"-"+i,s=S.ks&&S.ks[k];if(s&&s[0]!==""&&s[1]!==""&&+s[0]!=+s[1])return +s[0]>+s[1]?0:1;const w=S.w[k];return w===undefined?null:w}
+function winOf(r,i){const a=slot(r,i,0),b=slot(r,i,1);if(a.ph||b.ph)return null;return dec(r,i)}
 function koRow(r,i){const a=slot(r,i,0),b=slot(r,i,1),ok=!a.ph&&!b.ph,s=(S.ks&&S.ks[r+"-"+i])||["",""];
  return `<div class="sc" id="ko${r}-${i}" data-sig="${a.n}|${b.n}|${ok}"><span>${a.n}</span>${ok?`<span><input type="number" min="0" value="${s[0]}" onchange="ksSet(${r},${i},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="ksSet(${r},${i},1,this.value)"></span>`:'<span>-</span>'}<span style="text-align:right">${b.n}</span></div>`}
 function koAll(){let h="";for(let r=0;r<R;r++){h+=`<h2 style="margin-left:0">${RN[r]}</h2>`;for(let i=0;i<(M0>>r);i++)h+=koRow(r,i)}$("koBody").innerHTML=h}
 function koSync(){for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const el=$("ko"+r+"-"+i);if(!el)return koAll();const a=slot(r,i,0),b=slot(r,i,1);if(el.dataset.sig!=a.n+"|"+b.n+"|"+(!a.ph&&!b.ph))el.outerHTML=koRow(r,i)}}
-function ksSet(r,i,s,v){S.ks=S.ks||{};const k=r+"-"+i,bf=winOf(r,i);S.ks[k]=S.ks[k]||["",""];S.ks[k][s]=v;recLog("k",k);if(winOf(r,i)!==bf)clrDown(r,i);save();render()}
+function ksSet(r,i,s,v){S.ks=S.ks||{};const k=r+"-"+i,bf=winOf(r,i);S.ks[k]=S.ks[k]||["",""];S.ks[k][s]=v;_m={};recLog("k",k);if(winOf(r,i)!==bf)clrDown(r,i);save();render()}
 function render(){setup();spRender();hdRender();upRender();adRender();tickRender();ftRender();rhRender();ptRender();recRender();setTimeout(()=>{if(S.admin)koSync()});
  $("tabs").innerHTML=G.map((g,i)=>`<button class="tab" onclick="go(${i})" id="tb${i}">${g}</button>`).join("");
- $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
- T.r.map((x,k)=>`<tr class="${T.done&&k<2?"q":""}"><td>${k+1}</td><td><span class="tm">${lg(S.t[gi*4+x.i])}${S.t[gi*4+x.i].n}</span></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table></div></div>`}).join("");
+ $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card" onclick="grpOpen(${gi})" style="cursor:pointer"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
+ T.r.map((x,k)=>`<tr class="${T.done&&k<2?"q":""}"><td>${k+1}</td><td><span class="tm">${lg(S.t[gi*4+x.i])}${S.t[gi*4+x.i].n}</span></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table><div style="text-align:center;color:var(--m);font-size:12px;margin-top:6px">ম্যাচ দেখতে ট্যাপ করুন</div></div></div>`}).join("");
  const B=[];for(let r=0;r<R;r++){const n=M0>>r;let h=`<div class="col"><h4>${RN[r]}</h4>`;
   for(let i=0;i<n;i++){const w=winOf(r,i);h+=`<div class="m">`+[0,1].map(s=>{const t=slot(r,i,s);return`<button class="s ${w===s?"w":w!==null?"l":""}" onclick="tcOpen(${r},${i},${s})">${t.ph?'<span class="lg">?</span>':lg(t)}${t.n}<span style="margin-left:auto">${t.ph?"":((S.ks&&S.ks[r+"-"+i])||[])[s]??""}</span></button>`}).join("")+`</div>`}
   B.push(h+`</div>`)}
@@ -424,11 +476,20 @@ function tgMenu(k){const el=$("mNav"),was=el.style.display=="block";closeMenu();
  const B=(f,i,t)=>`<button onclick="${f}">${I(P[i])}${t}</button>`;
  el.innerHTML=B("mTheme()",lt?"moon":"sun",lt?"ডার্ক মোড":"হোয়াইট মোড")+B("mAdmin()","ad","এডমিন")+B("mMembers()","us","সদস্য")+B("mStudio()","cam","ফটোকার্ড বানান")+(loggedIn?B("mLogin()","out","লগআউট"):"");
  el.style.display="block"}
+function grpOpen(gi){const g=G[gi],T=tms(gi),old=$("grpOv");if(old)old.remove();
+ const d=document.createElement("div");d.id="grpOv";d.style.cssText="position:fixed;inset:0;background:#000b;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px";
+ const nm=(t,r)=>`<div class="tm" style="flex:1;min-width:0;justify-content:${r?"flex-end":"flex-start"}">${r?"":lg(t)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.n)}</span>${r?lg(t):""}</div>`;
+ const bx=(v,w)=>`<span style="min-width:30px;height:30px;line-height:30px;text-align:center;border:1px solid ${w?"var(--g)":"var(--line)"};${w?"color:var(--g);":""}border-radius:8px;font-weight:800">${v}</span>`;
+ let h=`<div class="card" style="width:min(420px,100%);max-height:86vh;overflow:auto;padding:14px"><div style="display:flex;align-items:center;margin-bottom:4px"><b style="flex:1;font-size:17px">গ্রুপ ${g} — ম্যাচ</b><button class="btn" id="grpX">✕</button></div>`;
+ PAIRS.forEach((p,m)=>{if(m%2==0)h+=`<div style="color:var(--m);font-size:12px;margin:12px 0 2px">ম্যাচডে ${bn(m/2+1)}</div>`;
+  const s=S.sc[g+m],pl=!!s&&s[0]!==""&&s[1]!=="",x=pl?+s[0]:"",y=pl?+s[1]:"";
+  h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)">${nm(T[p[0]],0)}<div style="display:flex;align-items:center;gap:4px">${bx(x,pl&&x>y)}<span style="color:var(--m)">-</span>${bx(y,pl&&y>x)}</div>${nm(T[p[1]],1)}</div>`});
+ d.innerHTML=h+"</div>";d.onclick=e=>{if(e.target===d||e.target.id=="grpX")d.remove()};document.body.appendChild(d)}
 function go(i){const s=$("slider");s.scrollTo({left:i*s.clientWidth,behavior:"smooth"})}
 function pick(r,i,s){const k=r+"-"+i;S.w[k]=S.w[k]===s?undefined:s;if(S.w[k]===undefined)delete S.w[k];
  // clear downstream if changed
  clrDown(r,i);save();render()}
-function openAdm2(){S.admin=true;$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");$("nsel").value=S.n;$("adm").style.display="block";admBody();render()}
+function openAdm2(){S.admin=true;$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");syncN();$("adm").style.display="block";admBody();render()}
 function closeAdm(){S.admin=false;$("adm").style.display="none";save();render()}
 function admBody(){koAll();spAdm();pcBar();cfgAdm();slAdm();rhAdm();ptAdm();upAdm();adAdm();nwAdm();abAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}</div>`}).join("")+
  PAIRS.map((p,m)=>{const s=S.sc[g+m]||["",""],T=tms(gi);return`<div class="sc"><span>${T[p[0]].n}</span><span><input type="number" min="0" value="${s[0]}" onchange="sc('${g}',${m},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="sc('${g}',${m},1,this.value)"></span><span style="text-align:right">${T[p[1]].n}</span></div>`}).join("")).join("")}
@@ -437,7 +498,9 @@ function logo(i,el){const f=el.files[0];if(!f)return;const im=new Image();im.onl
 function setN(n){if(!confirm("দল সংখ্যা বদলালে স্কোর ও বিজয়ী মুছে যাবে। চালিয়ে যাবেন?")){$("nsel").value=S.n;return}S.n=n;S.sc={};S.w={};save();setup();$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");admBody();render()}
 function resetAll(){if(confirm("সব ডাটা মুছবে?")){try{localStorage.removeItem("et")}catch(e){}location.reload()}}
 function askC(msg,yes,no){const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:#000b;z-index:60;display:flex;align-items:center;justify-content:center";d.innerHTML=`<div class="card" style="width:min(320px,88%);text-align:center"><div style="margin-bottom:14px;line-height:1.6">${msg}</div><div style="display:flex;gap:10px;justify-content:center"><button class="btn" id="cy">হ্যাঁ</button><button class="btn" style="background:#ddd;color:#000" id="cn">না</button></div></div>`;document.body.appendChild(d);d.querySelector("#cy").onclick=()=>{d.remove();yes()};d.querySelector("#cn").onclick=()=>{d.remove();if(no)no()}}
-function setN(n){askC("দল সংখ্যা "+n+" করলে স্কোর ও বিজয়ী মুছে যাবে। চালিয়ে যাবেন?",()=>{S.n=n;S.sc={};S.w={};S.ks={};save();setup();$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");admBody();render();toast("✓ দল সংখ্যা "+n+" করা হয়েছে")},()=>{$("nsel").value=S.n})}
+function setN(n){askC("দল সংখ্যা "+n+" করলে স্কোর ও বিজয়ী মুছে যাবে। চালিয়ে যাবেন?",()=>{S.n=n;S.sc={};S.w={};S.ks={};save();setup();$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");admBody();render();syncN();$("ncus").value="";toast("✓ দল সংখ্যা "+n+" করা হয়েছে")},()=>{syncN()})}
+function syncN(){const s=$("nsel");[...s.options].forEach(o=>{if(o.dataset.c)o.remove()});if(![...s.options].some(o=>+o.value==S.n)){const o=document.createElement("option");o.value=o.textContent=S.n;o.dataset.c=1;s.appendChild(o)}s.value=S.n}
+function setNC(){const v=+$("ncus").value;if(!Number.isInteger(v)||v<4||v>500){toast("দল সংখ্যা ৪ থেকে ৫০০ এর মধ্যে দিন");return}if(v%4){toast("দল সংখ্যা ৪-এর গুণিতক হতে হবে (প্রতি গ্রুপে ৪ দল), যেমন ২০, ২৪, ৬৪");return}if(v==S.n){toast("এখন "+v+" দলই আছে");return}setN(v)}
 function resetAll(){askC("সব ডাটা মুছে যাবে। নিশ্চিত?",()=>{try{localStorage.removeItem("et")}catch(e){}location.reload()})}
 function adRender(){const a=S.ad||[];$("adl").innerHTML=a.length?a.map(x=>`<div class="a3"><div class="a3p">${x.u?`<img src="${x.u}" alt="">`:`<span>${esc((x.n||"A")[0])}</span>`}</div><b>${esc(x.n)||"অ্যাডমিন"}</b><div class="a3r">${esc(x.r)}</div>${x.p?`<a class="a3c" href="tel:${esc(x.p)}" aria-label="call">📞</a>`:""}</div>`).join(""):'<div class="card hint" style="margin:0;grid-column:1/-1">অ্যাডমিনদের তথ্য শীঘ্রই যোগ হবে।</div>'}
 function upRender(){}
@@ -456,12 +519,12 @@ async function pcSave(){if(!_pcc)return;const b=await new Promise(r=>_pcc.toBlob
  try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:fn,data:b});toast("✓ ডাউনলোড হয়েছে");return}}}catch(e){if(e&&e.code=="declined")return}
  try{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("ডাউনলোড শুরু হয়েছে")}catch(e){toast("ছবি চেপে ধরে সেভ করুন")}}
 function tcOpen(r,i,s){const t=slot(r,i,s);let idx=-1,prov=false;
- if(t.ph){const m=/^([A-L])([12])$/.exec(t.n);if(m){const gi=G.indexOf(m[1]);if(gi>=0){const T=table(m[1]);if(T.r.some(x=>x.p>0)){idx=gi*4+T.r[+m[2]-1].i;prov=!T.done}}}
+ if(t.ph){const m=/^([A-Z]+)([12])$/.exec(t.n);if(m){const gi=G.indexOf(m[1]);if(gi>=0){const T=table(m[1]);if(T.r.some(x=>x.p>0)){idx=gi*4+T.r[+m[2]-1].i;prov=!T.done}}}
   if(idx<0){toast("দল এখনো নির্ধারিত হয়নি");return}}
  else idx=S.t.indexOf(t);
  if(idx<0||idx>=S.n){toast("দল পাওয়া যায়নি");return}
  tcMake(idx,prov,t.ph?undefined:r)}
-async function tcMake(idx,prov,rt){_pcRe=()=>tcMake(idx,prov,rt);_pcFinal=false;const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g),k=T.r.findIndex(x=>x.i==idx%4),row=T.r[k],ENGR=["ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"].slice(5-R);
+async function tcMake(idx,prov,rt){_pcRe=()=>tcMake(idx,prov,rt);_pcFinal=false;const t=S.t[idx],gi=idx>>2,g=G[gi],T=table(g),k=T.r.findIndex(x=>x.i==idx%4),row=T.r[k],ENGR=RNE.slice(RNE.length-R);
  let reach=-1,rs=null;const hist=[];
  for(let rr=0;rr<(rt===undefined?R:rt+1);rr++)for(let ii=0;ii<(M0>>rr);ii++)for(let ss=0;ss<2;ss++){if(slot(rr,ii,ss)===t){reach=rr;const w=winOf(rr,ii),o=slot(rr,ii,1-ss),sc=(S.ks&&S.ks[rr+"-"+ii])||["",""],has=sc[0]!==""&&sc[1]!=="";rs=w===null?null:w==ss;
   hist.push(ENGR[rr]+" · "+(w===null?"UPCOMING":w==ss?"WON":"LOST")+(has?" "+sc[ss]+"-"+sc[1-ss]:"")+" · vs "+(o.ph?"TBD":o.n))}}
@@ -594,7 +657,7 @@ async function pubDl(){const o=pubPayload(),b=new Blob([JSON.stringify(o)],{type
  if(!ok){try{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();ok=true}catch(e){}}
  if(ok){S._v=o._v;S._dirty=false;try{localStorage.setItem("et",JSON.stringify(S))}catch(e){}pubAdm();$("pubSt").textContent="ফাইল নেমেছে — GitHub-এ গিয়ে data.json নামে আপলোড/রিপ্লেস করুন"}}
 async function loadRemote(){if(S.admin||S._dirty)return;try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const R=await r.json();if(!R||!R.t||!R._v||(S._v||0)>=R._v)return;
- const mb=S.mb;S=R;S.mb=mb;S.admin=false;S._dirty=false;while(S.t.length<48){const i=S.t.length;S.t.push({n:ALL[i>>2]+((i&3)+1)+" দল",l:""})}
+ const mb=S.mb;S=R;_m={};S.mb=mb;S.admin=false;S._dirty=false;while(S.t.length<Math.max(48,S.n||32)){const i=S.t.length;S.t.push({n:gl(i>>2)+((i&3)+1)+" দল",l:""})}
  try{localStorage.setItem("et",JSON.stringify(S))}catch(e){}render();hero()}catch(e){}}
 loadRemote();setInterval(loadRemote,60000);
 function schedPub(){const c=ghCfg();if(!c.r||!c.t||c.a==='0'||!loggedIn)return;clearTimeout(_pt);_pt=setTimeout(()=>pubGo(true),4000)}
@@ -715,7 +778,7 @@ function slDel(i){S.sl.splice(i,1);save();slAdm();hero()}
 function slSet(i,k,v){S.sl[i][k]=v;save();hero()}
 function slDes(i,d){S.sl[i].d=d;save();slAdm();hero()}
 function slReset(){askC("সব লেখার স্লাইড মুছে ডিফল্টে ফিরবেন?",()=>{S.sl=[];save();slAdm();hero()})}
-function schRN(){return["ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"].slice(5-R)}
+function schRN(){return RNE.slice(RNE.length-R)}
 function schSet(k,f,v){S.sch=S.sch||{};S.sch[k]=S.sch[k]||{};S.sch[k][f]=v;save()}
 function schBody(){const rn=schRN();let r=PS.sr!==undefined?PS.sr:Math.max(0,R-3);if((M0>>r)>8)r=rn.findIndex((n,i)=>(M0>>i)<=8);PS.sr=r;
  const opts=rn.map((n,i)=>[n,i,M0>>i]).filter(o=>o[2]<=8).map(o=>`<option value="${o[1]}"${o[1]==r?" selected":""}>${o[0]} (${o[2]} ম্যাচ)</option>`).join("");
@@ -747,9 +810,41 @@ async function psSched(){const rn=schRN();let r=PS.sr!==undefined?PS.sr:Math.max
   x.textAlign="center";sp(2);x.fillStyle=mu;x.font="700 "+(big?24:20)+"px "+F;x.fillText((s.id||"M-"+(i+1))+"  ·  "+fd(s.date)+"  ·  "+ft(s.time),540,y+(big?38:28),900);sp(0);
   const cy=y+rh-pr-(big?14:8);
   ph(60+34+pr,cy,a,imgs[i][0]);ph(1020-34-pr,cy,b,imgs[i][1]);
-  x.fillStyle=fg;x.font="800 "+fs+"px "+F;x.textAlign="left";const nm=t=>t.ph&&!/^[A-L][12]$/.test(t.n)?"TBD":t.n;x.fillText(nm(a),60+34+2*pr+16,cy+fs*.34,300);x.textAlign="right";x.fillText(nm(b),1020-34-2*pr-16,cy+fs*.34,300);
+  x.fillStyle=fg;x.font="800 "+fs+"px "+F;x.textAlign="left";const nm=t=>t.ph&&!/^[A-Z]+[12]$/.test(t.n)?"TBD":t.n;x.fillText(nm(a),60+34+2*pr+16,cy+fs*.34,300);x.textAlign="right";x.fillText(nm(b),1020-34-2*pr-16,cy+fs*.34,300);
   x.textAlign="center";x.fillStyle=gd(480,cy-20,600,cy+20);x.font="900 "+(big?44:34)+"px "+F;x.fillText("VS",540,cy+(big?15:12))}
  cut(60,1236,960,48,18);x.fillStyle=gd(60,0,1020,0);x.fill();sp(4);x.fillStyle="#000";x.font="800 22px "+F;x.textAlign="center";x.fillText("E FOOTBALL TOURNAMENT 2.1",540,1268);sp(0);
  _pcc=c;_pcn="E-Tournament-"+rn[r].replace(/ /g,"-")+"-Schedule.png";$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
 render();
+// ---- প্রতিদিন একবার ১০ সেকেন্ডের বিজ্ঞাপন (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
+function dailyAd(){const T=$("dadCode"),O=$("dad");if(!T||!O)return;
+ const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
+ const D=new Date(),key=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate();let st=null;
+ try{st=localStorage.getItem("etdad")}catch(e){return}
+ if(!pv&&st===key)return;
+ const box=$("dadBox"),btn=$("dadB"),num=$("dadN");let left=10;
+ if(code){const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+(+T.dataset.w||300)+"px;height:"+(+T.dataset.h||250)+"px";f.setAttribute("scrolling","no");
+  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';box.appendChild(f)}
+ else box.innerHTML='<div style="color:var(--m);font-size:13px;border:1.5px dashed var(--line);border-radius:12px;padding:30px 14px;width:100%;line-height:1.7">📢 প্রতিদিনের ১০ সেকেন্ডের বিজ্ঞাপন<br>Banner 300×250</div>';
+ O.style.display="flex";document.body.style.overflow="hidden";
+ const paint=()=>{if(left>0){num.textContent=bn(left)+" সেকেন্ড";btn.disabled=true;btn.style.opacity=".6";btn.textContent="⏳ অপেক্ষা করুন ("+bn(left)+")"}else{num.textContent="";btn.disabled=false;btn.style.opacity="1";btn.textContent="✓ চালিয়ে যান"}};
+ paint();const iv=setInterval(()=>{if(document.hidden)return;if(--left<=0){left=0;clearInterval(iv)}paint()},1000);
+ btn.onclick=()=>{if(left>0)return;O.style.display="none";document.body.style.overflow="";if(!pv)try{localStorage.setItem("etdad",key)}catch(e){}}}
+try{dailyAd()}catch(e){}
+// ---- স্ট্যাটিক জায়গার ব্যানার iframe-এ বসে: বিজ্ঞাপন ধীর হলেও পেজ আটকায় না, আর এক বিজ্ঞাপনের কোড অন্যটার সাথে মেশে না ----
+function mountAd(n){const T=$(n+"Code"),E=$(n);if(!T||!E||E._m)return;const code=T.innerHTML.trim();if(!code)return;E._m=1;
+ const f=document.createElement("iframe");f.style.cssText="border:0;display:block;margin:0 auto;max-width:100%;width:"+(+T.dataset.w||300)+"px;height:"+(+T.dataset.h||250)+"px";f.setAttribute("scrolling","no");
+ f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';E.appendChild(f)}
+try{mountAd("ad2");mountAd("ad3")}catch(e){}
+// ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, প্রতি সেশনে একবার (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
+function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;
+ const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
+ try{if(!pv&&sessionStorage.getItem("etpop"))return}catch(e){}
+ P._d=1;const box=$("popBox");
+ if(code){const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+(+T.dataset.w||320)+"px;height:"+(+T.dataset.h||50)+"px";f.setAttribute("scrolling","no");
+  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';box.appendChild(f)}
+ else box.innerHTML='<div style="color:var(--m);font-size:12px;border:1.5px dashed var(--line);border-radius:10px;padding:14px;width:100%;text-align:center">📢 পপ-আপ বিজ্ঞাপন · Banner 320×50</div>';
+ P.style.display="block";void P.offsetWidth;P.classList.add("on");
+ $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600);if(!pv)try{sessionStorage.setItem("etpop","1")}catch(e){}}}
+// লোডের ৪ সেকেন্ড পর নামবে; দৈনিক ১০ সেকেন্ডের বিজ্ঞাপন চললে সেটা শেষ হওয়ার পর
+setTimeout(function w(opened){const o=$("dad");if(o&&o.style.display==="flex")return setTimeout(()=>w(true),800);setTimeout(()=>{try{popAd()}catch(e){}},opened===true?1200:0)},4000);
 </script></body></html>
