@@ -131,10 +131,19 @@ body{max-width:1120px}
 <h2 id="runH">⚽ চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs"></div>
 <div class="slider" id="slider"></div><p class="hint" id="ptRule"></p>
-<div class="ad" id="ad1" data-n="বিজ্ঞাপন ১ · Native Banner (গ্রুপের নিচে)">
-<script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/a0613e45287c32b97a5e9314686ef5a7"></script>
-<div id="container-a0613e45287c32b97a5e9314686ef5a7"></div>
-</div>
+<div class="ad" id="ad1" data-n="বিজ্ঞাপন ১ · Banner 320×50 (গ্রুপের নিচে)"></div>
+<template id="ad1Code" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
 <h2>🏆 চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
 <p class="hint" id="hint">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>
 <div class="br" id="br"></div>
@@ -154,10 +163,32 @@ body{max-width:1120px}
 <div id="adH" class="nbox">Admin Panel</div><div id="adl"></div>
 <div id="sp" style="margin:18px 14px 0"></div>
 <div class="ad" id="ad3" data-n="বিজ্ঞাপন ৩ · Banner 320×50 (ফুটারের আগে)"></div>
-<template id="ad3Code" data-w="320" data-h="50"></template>
+<template id="ad3Code" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
 <footer id="ft"></footer>
 
-<template id="popCode" data-w="320" data-h="50"></template>
+<template id="popCode" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
 <div id="pop" role="dialog" aria-label="বিজ্ঞাপন" style="display:none"><div class="pph"><span>বিজ্ঞাপন</span><button id="popX" aria-label="বন্ধ করুন">✕</button></div><div id="popBox"></div></div>
 <template id="dadCode" data-w="300" data-h="250">
 <script>
@@ -834,7 +865,7 @@ try{dailyAd()}catch(e){}
 function mountAd(n){const T=$(n+"Code"),E=$(n);if(!T||!E||E._m)return;const code=T.innerHTML.trim();if(!code)return;E._m=1;
  const f=document.createElement("iframe");f.style.cssText="border:0;display:block;margin:0 auto;max-width:100%;width:"+(+T.dataset.w||300)+"px;height:"+(+T.dataset.h||250)+"px";f.setAttribute("scrolling","no");
  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';E.appendChild(f)}
-try{mountAd("ad2");mountAd("ad3")}catch(e){}
+try{mountAd("ad1");mountAd("ad2");mountAd("ad3")}catch(e){}
 // ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, প্রতি সেশনে একবার (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
 function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
