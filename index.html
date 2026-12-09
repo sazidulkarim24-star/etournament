@@ -303,7 +303,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 <div id="dr" style="display:none;position:fixed;inset:0;background:#000f;z-index:25;overflow:auto;padding:14px;max-width:560px;margin:auto"><div style="text-align:center;color:var(--g);font-weight:800;font-size:18px">🎲 গ্রুপ ড্র</div><div id="drCur" style="text-align:center;font-size:26px;font-weight:800;min-height:80px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div id="drGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div><div style="text-align:center;margin:14px 0"><button class="btn" id="drBtn" onclick="drClick()">স্কিপ</button></div></div>
 <div id="adm" class="adm"><div class="row"><b style="flex:1;font-size:18px">অ্যাডমিন প্যানেল</b><button class="btn" onclick="closeAdm()">✓ বন্ধ</button></div>
 <div class="hint" style="margin:0 0 8px">টিমের নাম ও লোগো দিন, গ্রুপ ম্যাচের স্কোর দিন। নকআউটে চার্টে দলের ওপর ট্যাপ করলে বিজয়ী নির্ধারিত হবে ও অটো পরের ধাপে যাবে।</div>
-<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><div class="row"><b style="flex:1">অন্য সংখ্যা লিখুন<br><small style="color:var(--m);font-weight:400">৪-এর গুণিতক · সর্বোচ্চ ৫০০</small></b><input id="ncus" type="number" inputmode="numeric" min="4" max="500" step="4" placeholder="যেমন ২০" style="width:84px;background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><button class="btn" onclick="setNC()">সেট</button></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><h2 style="margin-left:0">✍️ হেডারের মাঝের স্লাইড (লেখা)</h2><div id="slAdm"></div><div id="rhAdm"></div><div id="ptAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">📚 টুর্নামেন্ট নাম ও বিগত টুর্নামেন্ট (আর্কাইভ)</h2><div id="hiAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
+<div id="pubAdm"></div><div class="row"><b style="flex:1">দল সংখ্যা</b><select id="nsel" onchange="setN(+this.value)" style="background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><option>4</option><option>8</option><option>16</option><option>32</option><option>48</option></select></div><div class="row"><b style="flex:1">অন্য সংখ্যা লিখুন<br><small style="color:var(--m);font-weight:400">৪-এর গুণিতক · সর্বোচ্চ ৫০০</small></b><input id="ncus" type="number" inputmode="numeric" min="4" max="500" step="4" placeholder="যেমন ২০" style="width:84px;background:#0a1b0f;color:var(--t);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit"><button class="btn" onclick="setNC()">সেট</button></div><h2 style="margin-left:0">স্পন্সর নম্বর</h2><div id="spAdm"></div><h2 style="margin-left:0">🖼️ সাইটের নাম ও স্লাইড ছবি</h2><div id="cfgAdm"></div><h2 style="margin-left:0">✍️ হেডারের মাঝের স্লাইড (লেখা)</h2><div id="slAdm"></div><div id="rhAdm"></div><div id="ptAdm"></div><h2 style="margin-left:0">👥 অ্যাডমিন পরিচয়</h2><div id="adAdm"></div><h2 style="margin-left:0">📞 ফুটার যোগাযোগ</h2><div id="ftAdm"></div><h2 style="margin-left:0">👥 সদস্য নিবন্ধন (অটো)</h2><div id="regAdm"></div><h2 style="margin-left:0">📚 টুর্নামেন্ট নাম ও বিগত টুর্নামেন্ট (আর্কাইভ)</h2><div id="hiAdm"></div><h2 style="margin-left:0">📢 নিউজ / নোটিশ (সর্বোচ্চ ২টি বাক্য)</h2><div id="nwAdm"></div><h2 style="margin-left:0">ℹ️ About Us লেখা</h2><textarea id="abAdm" rows="5" placeholder="আমাদের সম্পর্কে লিখুন" style="width:100%;border-radius:10px;padding:8px;font:inherit" onchange="S.ab=this.value;save()"></textarea><h2 style="margin-left:0">📸 গ্রুপ ফটোকার্ড</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="psOpen()">📸 ফটোকার্ড বানান (খেলার আপডেট / ফলাফল)</button><div id="pcBar" class="row" style="flex-wrap:wrap"></div><h2 style="margin-left:0">🎲 দল ইনপুট ও গ্রুপ ড্র</h2><textarea id="bulk" rows="7" placeholder="প্রতি লাইনে একটি দলের নাম লিখুন" style="width:100%;background:#0a1b0f;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:8px;font:inherit"></textarea><div id="bulkE" style="color:#ff6b6b;font-size:13px;margin:4px 0"></div><div class="hint" style="margin:0 0 8px">ড্র করলে আগের স্কোর ও বিজয়ী মুছে যাবে। লোগো দলের নামের সাথে থাকে।</div><button class="btn" style="margin-bottom:8px" onclick="pkBulk()">👥 সদস্য থেকে বাছাই করুন</button> <button class="btn" onclick="drawStart()">🎲 ড্র শুরু করুন</button><div id="admBody"></div><div class="hint" style="margin:14px 0 0">নকআউট স্কোর: গোল দিলে বেশি গোলের দল অটো পরের রাউন্ডে যাবে। ড্র হলে চার্টে দলের ওপর ট্যাপ করে বিজয়ী (পেনাল্টি) বেছে নিন।</div><div id="koBody"></div><button class="btn" id="svBtn" style="margin-top:14px;margin-right:10px" onclick="saveAll()">💾 সংরক্ষণ করুন</button><button class="btn" style="background:#ff6b6b;margin-top:14px" onclick="resetAll()">সব রিসেট</button></div>
 
 <script>
 if(/[?&]ads=1(&|$)/.test(location.search))document.body.classList.add("adpv");
@@ -363,7 +363,8 @@ function badgesOf(o){const b=[];if(!o)return b;
  else if(o.b=="k")b.push({ic:"✅",t:"নকআউট পর্ব",d:"গ্রুপ পেরিয়ে নকআউটে উঠেছেন"});
  const p=o.p,T=p>=10?["👑","লিজেন্ড"]:p>=5?["🔥","অভিজ্ঞ"]:p>=3?["⚽","নিয়মিত"]:["🎮","নবীন"];
  b.push({ic:T[0],t:T[1],d:bn(p)+"টি টুর্নামেন্ট খেলেছেন"});return b}
-const MEMS=()=>(S.mb&&S.mb.length?S.mb.map(m=>({id:m.id,n:m.n,u:m.th||m.u||"",k:m.k||"",w:m.w||""})):(S.pm||[])).filter(m=>m.n);
+const MEMS=()=>{const base=(S.mb&&S.mb.length?S.mb.map(m=>({id:m.id,n:m.n,u:m.th||m.u||"",k:m.k||"",w:m.w||""})):(S.pm||[])).filter(m=>m.n),have=new Set();base.forEach(m=>(m.hk||keysOf(m)).forEach(h=>have.add(h)));
+ return(AUTO.list||[]).filter(a=>a.n&&!(a.hk||[]).some(h=>have.has(h))).map(a=>({id:"a"+a.id,n:a.n,u:a.u||"",hk:a.hk||[]})).concat(base)};
 function mAv(m,z){return m.u?`<img src="${m.u}" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none">`:`<span style="width:${z}px;height:${z}px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);font-weight:800;font-size:${Math.round(z*.42)}px">${esc((m.n||"?")[0])}</span>`}
 // ---- সদস্য সার্চ: বাংলা/ইংরেজি নাম (হুবহু না মিললেও), কোনামি আইডি ও মোবাইল নম্বর ----
 function H(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
@@ -439,20 +440,111 @@ function entryInit(){const O=$("ent");if(!O)return;const force=/[?&]entry=1(&|$)
  entryView("a");O.style.display="flex";document.body.style.overflow="hidden"}
 function entryClose(){const O=$("ent");O.style.display="none";document.body.style.overflow=""}
 function entryVisitor(){try{sessionStorage.setItem("etvs","1")}catch(e){}entryClose()}
-function entryView(v,url){const O=$("ent"),c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},nm=esc(c.n1||"E TOURNAMENT")+" "+esc(c.n2||"COUNCIL");
- if(v=="f")O.innerHTML=`<div class="en-c"><b style="font-size:19px">🏅 সদস্য হোন</b><div style="color:var(--m);font-size:13px;margin-top:4px">নিচের তথ্য দিন। অ্যাডমিন যাচাই করে আপনাকে সদস্য তালিকায় যুক্ত করবেন।</div><label for="enN">আপনার নাম *</label><input id="enN" type="text" maxlength="60" autocomplete="name"><label for="enK">Konami ID *</label><input id="enK" type="text" maxlength="30" autocomplete="off"><label for="enW">মোবাইল / WhatsApp নম্বর *</label><input id="enW" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"><div class="en-er" id="enE"></div><button class="en-b p" onclick="entrySubmit()">✅ জমা দিন</button><button class="en-b" onclick="entryView('a')">← ফিরে যান</button><div style="color:var(--m);font-size:12px;margin-top:10px;line-height:1.6">আপনার তথ্য শুধু অ্যাডমিনের কাছে WhatsApp-এ যাবে। ছবি আলাদাভাবে ওই চ্যাটেই পাঠিয়ে দিন।</div></div>`;
+function entryView(v,url){const O=$("ent"),c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},nm=esc(c.n1||"E TOURNAMENT")+" "+esc(c.n2||"COUNCIL"),reg=!!(c.reg);
+ if(v=="f")O.innerHTML=`<div class="en-c"><b style="font-size:19px">🏅 সদস্য হোন</b><div style="color:var(--m);font-size:13px;margin-top:4px">${reg?"নিচের তথ্য দিলেই আপনার নাম সদস্য তালিকায় যুক্ত হয়ে যাবে।":"নিচের তথ্য দিন। অ্যাডমিন যাচাই করে আপনাকে সদস্য তালিকায় যুক্ত করবেন।"}</div><label for="enN">আপনার নাম *</label><input id="enN" type="text" maxlength="60" autocomplete="name"><label for="enK">Konami ID *</label><input id="enK" type="text" maxlength="30" autocomplete="off"><label for="enW">মোবাইল / WhatsApp নম্বর *</label><input id="enW" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">${reg?'<label for="enP">আপনার ছবি (ঐচ্ছিক)</label><input id="enP" type="file" accept="image/*"><input id="enH" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':""}<div class="en-er" id="enE"></div><button class="en-b p" id="enB" onclick="entrySubmit()">✅ জমা দিন</button><button class="en-b" onclick="entryView('a')">← ফিরে যান</button><div style="color:var(--m);font-size:12px;margin-top:10px;line-height:1.6">${reg?"সবাই শুধু আপনার নাম ও ছবি দেখবে। Konami ID ও নম্বর আপনি লিখে দিলেও সাইটে দেখানো হয় না।":"আপনার তথ্য শুধু অ্যাডমিনের কাছে WhatsApp-এ যাবে। ছবি আলাদাভাবে ওই চ্যাটেই পাঠিয়ে দিন।"}</div></div>`;
+ else if(v=="r"){const T={ok:["🎉","আপনি এখন সদস্য!","আপনার নাম সদস্য তালিকায় যুক্ত হয়ে গেছে।"],dup:["✅","আগেই নিবন্ধিত","এই Konami ID বা নম্বর দিয়ে আগেই নিবন্ধন হয়েছে, আবার করতে হবে না।"],pend:["✅","আবেদন জমা হয়েছে","অ্যাডমিন অনুমোদন দিলে আপনার নাম সদস্য তালিকায় আসবে।"]}[url]||[];
+  O.innerHTML=`<div class="en-c"><div style="font-size:48px">${T[0]}</div><b style="font-size:19px">${T[1]}</b><p style="margin-top:8px">${T[2]}</p>${url=="ok"?`<button class="en-b p" onclick="entryClose();location.hash='#members'">👥 সদস্য তালিকা দেখুন</button>`:""}<button class="en-b" onclick="entryClose()">ওয়েবসাইটে ঢুকুন</button></div>`}
  else if(v=="d")O.innerHTML=`<div class="en-c"><div style="font-size:48px">✅</div><b style="font-size:19px">আবেদন তৈরি হয়েছে</b><p style="margin-top:8px">WhatsApp খুললে শুধু <b>Send</b> চাপুন। অ্যাডমিন যাচাই করে আপনাকে সদস্য হিসেবে যুক্ত করবেন।</p><a class="en-b p" style="text-decoration:none" href="${esc(url||"#")}" target="_blank" rel="noopener">💬 আবার খুলুন</a><button class="en-b" onclick="entryClose()">ওয়েবসাইটে ঢুকুন</button></div>`;
  else O.innerHTML=`<div class="en-c"><div class="en-e">${esc((c.n1||"E")[0])}</div><div class="en-t">${nm}</div><p>স্বাগতম! সদস্য হলে টুর্নামেন্টে অংশ নেওয়া, ব্যাজ ও স্বীকৃতির সুযোগ পাবেন।</p><button class="en-b p" onclick="entryView('f')">🏅 সদস্য হোন</button><button class="en-b" onclick="entryVisitor()">👀 ভিজিটর হিসেবে</button></div>`}
-function entrySubmit(){const n=$("enN").value.trim(),k=$("enK").value.trim(),w=$("enW").value.trim(),E=$("enE");
+async function entrySubmit(){const n=$("enN").value.trim(),k=$("enK").value.trim(),w=$("enW").value.trim(),E=$("enE");
  if(n.length<2){E.textContent="আপনার নাম লিখুন।";return}
  if(nKid(k).length<6){E.textContent="সঠিক Konami ID দিন (কমপক্ষে ৬টি অক্ষর বা সংখ্যা)।";return}
  if(!waNum(w)){E.textContent="সঠিক মোবাইল / WhatsApp নম্বর দিন।";return}
+ if(S.cfg&&S.cfg.reg)return entryReg(n,k,w);
  const f=S.ft||{},to=waNum(f.wa)||waNum(f.ph),em=String(f.em||"").trim();
  if(!to&&!em){E.textContent="অ্যাডমিনের যোগাযোগ নম্বর এখনো সেট করা নেই। পরে আবার চেষ্টা করুন।";return}
  const c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},msg="নতুন সদস্য আবেদন — "+(c.n1||"E TOURNAMENT")+" "+(c.n2||"COUNCIL")+"\nনাম: "+n+"\nKonami ID: "+k+"\nমোবাইল/WhatsApp: "+w+"\n(আমি আমার ছবি আলাদা পাঠাচ্ছি)";
  const url=to?"https://wa.me/"+to+"?text="+encodeURIComponent(msg):"mailto:"+em+"?subject="+encodeURIComponent("নতুন সদস্য আবেদন")+"&body="+encodeURIComponent(msg);
  try{localStorage.setItem("etmem",JSON.stringify({n,t:Date.now()}))}catch(e){}
  entryView("d",url);window.open(url,"_blank","noopener")}
+// অটো নিবন্ধন: Sheet-এ জমা; সফল হলে (বা আগেই নিবন্ধিত থাকলে) এই ডিভাইসে আর পপ-আপ আসে না
+async function entryReg(n,k,w){const E=$("enE"),B=$("enB"),fail=m=>{E.textContent=m;B.disabled=false;B.textContent="✅ জমা দিন"};B.disabled=true;B.textContent="⏳ পাঠানো হচ্ছে…";E.textContent="";
+ let u="";try{const f=($("enP").files||[])[0];if(f)u=await thumbFile(f)}catch(e){}
+ const d={n,k,w,u,hk:keysOf({k,w}),hp:($("enH")||{}).value||""};
+ try{const r=await regSend(d);
+  if(r&&(r.ok||r.dup)){try{localStorage.setItem("etmem",JSON.stringify({n,t:Date.now()}))}catch(e){}if(r.ok&&r.approved!==false)AUTO.list.unshift({id:"n"+Date.now(),n,u,hk:d.hk});entryView("r",r.dup?"dup":r.approved===false?"pend":"ok");memLoad(true);return}
+  fail("জমা দেওয়া যায়নি। তথ্য ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।")}
+ catch(e){fail("ইন্টারনেট সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।")}}
+// ---- সদস্য অটো নিবন্ধন: নিবন্ধন Google Sheet-এ জমা হয়, ওয়েবসাইট সেখান থেকে নাম ও ছবি পড়ে সদস্য পেজে দেখায় ----
+const REG_SCRIPT=String.raw`// E Tournament Council - সদস্য নিবন্ধন (Google Apps Script)
+// AUTO_APPROVE = true হলে নিবন্ধন করার সাথে সাথেই ওয়েবসাইটে নাম আসবে।
+// false দিলে Sheet-এ status কলামে "ok" লিখলে তবেই আসবে।
+var AUTO_APPROVE = true;
+var SHEET = 'Members';
+
+function sh_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var s = ss.getSheetByName(SHEET);
+  if (!s) {
+    s = ss.insertSheet(SHEET);
+    s.appendRow(['id', 'time', 'name', 'konami', 'mobile', 'photo', 'hk', 'status']);
+    s.getRange('D:E').setNumberFormat('@');
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ওয়েবসাইট এখান থেকে সদস্যদের নাম ও ছবি পড়ে (Konami ID/নম্বর বাইরে যায় না)
+function doGet() {
+  var v = sh_().getDataRange().getValues(), r = [];
+  for (var i = v.length - 1; i >= 1; i--) {
+    if (String(v[i][7]) !== 'ok') continue;
+    r.push({
+      id: String(v[i][0]),
+      n: String(v[i][2]),
+      u: String(v[i][5] || ''),
+      hk: String(v[i][6] || '').split(',').filter(String),
+      j: new Date(v[i][1]).getTime()
+    });
+  }
+  return out_(r);
+}
+
+// নতুন সদস্য এখানে জমা পড়ে
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    var d = JSON.parse(e.postData.contents);
+    if (d.hp) return out_({ ok: false });
+    var n = String(d.n || '').trim().slice(0, 60);
+    var k = String(d.k || '').trim().slice(0, 30);
+    var w = String(d.w || '').trim().slice(0, 20);
+    var u = String(d.u || '');
+    if (n.length < 2 || k.length < 6 || w.length < 10) return out_({ ok: false, err: 'invalid' });
+    if (u.length > 40000 || u.indexOf('data:image/') !== 0) u = '';
+    var hk = (d.hk || []).map(String).slice(0, 2);
+    var s = sh_(), v = s.getDataRange().getValues();
+    for (var i = 1; i < v.length; i++) {
+      var ex = String(v[i][6] || '').split(',');
+      for (var j = 0; j < hk.length; j++) {
+        if (ex.indexOf(hk[j]) >= 0) return out_({ ok: false, dup: true });
+      }
+    }
+    s.appendRow([Utilities.getUuid().slice(0, 8), new Date(), n, k, w, u, hk.join(','), AUTO_APPROVE ? 'ok' : 'pending']);
+    return out_({ ok: true, approved: AUTO_APPROVE });
+  } catch (err) {
+    return out_({ ok: false, err: 'server' });
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}`;
+const regUrlOk=u=>/^https:\/\/script\.google\.com\/(a\/macros\/[\w.\-]+|macros)\/s\/[\w\-]+\/exec$/.test(u);
+const AUTO={list:[],t:0,busy:0};
+async function memLoad(force){const u=S.cfg&&S.cfg.reg;if(!u||AUTO.busy)return;if(!force&&Date.now()-AUTO.t<60000)return;AUTO.busy=1;
+ try{const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now()),a=await r.json();if(!Array.isArray(a))return;AUTO.list=a.slice(0,500);AUTO.t=Date.now();if(document.body.dataset.v=="m")memRender();return AUTO.list.length}catch(e){}finally{AUTO.busy=0}}
+async function regSend(d){const u=(S.cfg&&S.cfg.reg)||"",c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+function thumbFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const z=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,128,128);res(c.toDataURL("image/jpeg",.72))};im.onerror=()=>rej();im.src=r.result};r.onerror=()=>rej();r.readAsDataURL(f)})}
+// অ্যাডমিন প্যানেল: লিংক বসানো ও সেটআপ
+function regAdm(){const E=$("regAdm");if(!E)return;const c=S.cfg=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},on=!!c.reg;
+ E.innerHTML=`<div class="hint" style="margin:6px 0 4px">${on?"✅ চালু আছে: ভিজিটর নিবন্ধন করলেই নাম ও ছবি সদস্য পেজে চলে আসবে।":"এখনো সেট করা নেই। এই অবস্থায় নিবন্ধন আবেদন WhatsApp-এ অ্যাডমিনের কাছে যায়।"}</div><div class="row"><input id="regU" type="text" placeholder="Web app URL (https://script.google.com/macros/s/…/exec)" value="${esc(c.reg||"")}" onchange="regSave(this.value)"></div><div class="row" style="margin-top:6px"><button class="btn" onclick="regTest()">🔍 টেস্ট করুন</button><button class="btn" style="background:#ddd" onclick="regCopy()">📋 স্ক্রিপ্ট কপি</button></div><div id="regMsg" class="hint" style="margin:6px 0"></div><details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">সেটআপের ধাপ (একবারই করতে হয়)</summary><ol style="line-height:1.9;padding-left:20px;margin:8px 0"><li>sheets.new খুলে নতুন Google Sheet বানান।</li><li>উপরের মেনুতে <b>Extensions → Apps Script</b> খুলুন।</li><li>সব পুরনো লেখা মুছে নিচের স্ক্রিপ্ট পেস্ট করে <b>Save</b> চাপুন।</li><li><b>Deploy → New deployment → Web app</b>। Execute as: <b>Me</b>, Who has access: <b>Anyone</b>। Deploy চেপে অনুমতি দিন।</li><li>যে <b>Web app URL</b> পাবেন তা উপরের ঘরে বসান, তারপর "টেস্ট করুন" চাপুন।</li></ol><div class="hint">ওয়েব থেকে কাউকে সরাতে Sheet-এর <b>status</b> কলামে <b>hidden</b> লিখুন বা সারিটা মুছুন। হাতে অনুমোদন দিতে চাইলে স্ক্রিপ্টের প্রথম লাইনে <b>AUTO_APPROVE = false</b> করুন।</div><textarea id="regCode" readonly rows="8" style="width:100%;box-sizing:border-box;font-size:11px;margin-top:8px">${esc(REG_SCRIPT)}</textarea></details>`}
+function regSave(v){v=String(v||"").trim();const c=S.cfg=S.cfg||{};if(v&&!regUrlOk(v)){$("regMsg").textContent="❌ লিংকটি ঠিক নয়। শেষে /exec আছে এমন Web app URL দিন।";$("regU").value=c.reg||"";return}c.reg=v;save();AUTO.t=0;AUTO.list=[];regAdm();if(v)regTest()}
+async function regTest(){const m=$("regMsg");m.textContent="⏳ পরীক্ষা হচ্ছে…";const n=await memLoad(true);m.textContent=n===undefined?"❌ যোগাযোগ করা যায়নি। Deploy-এ Who has access = Anyone আছে কিনা ও লিংক দেখুন।":"✅ কাজ করছে। এখন "+bn(n)+" জন নিবন্ধিত আছেন।"}
+function regCopy(){const done=()=>toast("✓ স্ক্রিপ্ট কপি হয়েছে");try{navigator.clipboard.writeText(REG_SCRIPT).then(done,()=>{const t=$("regCode");t.select();document.execCommand("copy");done()})}catch(e){const t=$("regCode");t.select();document.execCommand("copy");done()}}
 const THEMES=[
  {id:"dark",n:"ডার্ক গ্রিন (বর্তমান)",lt:0,h:["#163f20","#06100a"],c:["#07120a","#0f2415","#a6ff2e"]},
  {id:"light",n:"হোয়াইট গ্রিন (বর্তমান)",lt:1,h:["#ffffff","#d3e8cb"],c:["#f2f6ef","#ffffff","#2b8a0c"]},
@@ -775,7 +867,7 @@ function pick(r,i,s){const k=r+"-"+i;S.w[k]=S.w[k]===s?undefined:s;if(S.w[k]===u
  clrDown(r,i);save();render()}
 function openAdm2(){S.admin=true;$("bulk").value=S.t.slice(0,S.n).map(t=>t.n).join("\n");syncN();$("adm").style.display="block";admBody();render()}
 function closeAdm(){S.admin=false;$("adm").style.display="none";save();render()}
-function admBody(){koAll();spAdm();pcBar();cfgAdm();slAdm();rhAdm();ptAdm();upAdm();adAdm();nwAdm();abAdm();hiAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}<input type="text" inputmode="tel" placeholder="WhatsApp" value="${esc(t.w)}" style="width:118px;flex:none" ${t.mid&&(S.mb||[]).some(m=>m.id==t.mid)?'readonly title="সদস্য তালিকা থেকে আসে"':`onchange="S.t[${idx}].w=this.value;save();render()"`}></div>`}).join("")+
+function admBody(){koAll();spAdm();pcBar();cfgAdm();slAdm();rhAdm();ptAdm();upAdm();adAdm();nwAdm();abAdm();regAdm();hiAdm();ftAdm();pubAdm();$("admBody").innerHTML=G.map((g,gi)=>`<h2 style="margin-left:0">গ্রুপ ${g}</h2>`+tms(gi).map((t,k)=>{const idx=gi*4+k;return`<div class="row"><label class="up">${t.l?`<img src="${t.l}">`:"📷"}<input type="file" accept="image/*" onchange="logo(${idx},this)"></label>${(S.mb||[]).length?`<input type="text" readonly value="${esc(t.n)}" onclick="pkOne(${idx})" style="cursor:pointer" placeholder="সদস্য বাছাই করুন">`:`<input type="text" value="${t.n}" onchange="S.t[${idx}].n=this.value;save();render()">`}<input type="text" inputmode="tel" placeholder="WhatsApp" value="${esc(t.w)}" style="width:118px;flex:none" ${t.mid&&(S.mb||[]).some(m=>m.id==t.mid)?'readonly title="সদস্য তালিকা থেকে আসে"':`onchange="S.t[${idx}].w=this.value;save();render()"`}></div>`}).join("")+
  PAIRS.map((p,m)=>{const s=S.sc[g+m]||["",""],T=tms(gi);return`<div class="sc"><span>${T[p[0]].n}</span><span><input type="number" min="0" value="${s[0]}" onchange="sc('${g}',${m},0,this.value)"> - <input type="number" min="0" value="${s[1]}" onchange="sc('${g}',${m},1,this.value)"></span><span style="text-align:right">${T[p[1]].n}</span></div>`}).join("")).join("")}
 function sc(g,m,s,v){const k=g+m;S.sc[k]=S.sc[k]||["",""];S.sc[k][s]=v;recLog("g",k);save();render()}
 function logo(i,el){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=384;const x=c.getContext("2d"),z=Math.min(im.width,im.height);x.drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,384,384);S.t[i].l=c.toDataURL("image/jpeg",.8);save();admBody();render()};im.src=URL.createObjectURL(f)}
@@ -1133,9 +1225,9 @@ function mountAd(n){const T=$(n+"Code"),E=$(n);if(!T||!E||E._m)return;const code
 const VW={home:"h",tournament:"t",members:"m",about:"a"},VH={h:"home",t:"tournament",m:"members",a:"about"};
 const vFromHash=()=>VW[(location.hash||"").slice(1)]||"h";
 function mountAds(){const v=document.body.dataset.v;["ad0","ad1","ad2","ad3","ad4","ad5","ad6"].forEach(n=>{const e=$(n);if(!e)return;const dv=(e.dataset.v||"").split(" ").filter(Boolean);if(!dv.length||dv.indexOf(v)>=0)mountAd(n)})}
-function navTo(v,keep){if(!VH[v])v="h";document.body.dataset.v=v;document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.go==v));if(v=="t")tourRender();if(v=="m")memRender();if(v=="a")aboutRender();mountAds();if(v=="h"){const s=$("slider");if(s&&s.onscroll)s.onscroll()}if(!keep)scrollTo({top:0})}
+function navTo(v,keep){if(!VH[v])v="h";document.body.dataset.v=v;document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.go==v));if(v=="t")tourRender();if(v=="m"){memLoad();memRender()}if(v=="a")aboutRender();mountAds();if(v=="h"){const s=$("slider");if(s&&s.onscroll)s.onscroll()}if(!keep)scrollTo({top:0})}
 function viewInit(){document.querySelectorAll("#bnav button").forEach(b=>b.onclick=()=>{const h=VH[b.dataset.go];if(location.hash=="#"+h)navTo(b.dataset.go);else location.hash=h});addEventListener("hashchange",()=>navTo(vFromHash()));navTo(vFromHash(),true)}
-try{viewInit()}catch(e){}try{entryInit()}catch(e){}try{fillThumbs()}catch(e){}
+try{viewInit()}catch(e){}try{entryInit()}catch(e){}try{memLoad()}catch(e){}try{fillThumbs()}catch(e){}
 // ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, প্রতি সেশনে একবার (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
 function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
