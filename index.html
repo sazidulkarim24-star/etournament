@@ -53,7 +53,7 @@ h2{font-size:16px;margin:18px 14px 8px;color:var(--g)}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:40;box-shadow:0 0 8px var(--g)}
 header.sc{box-shadow:0 6px 18px #0005}
 .poster>div{transform:translateY(var(--py,0px)) scale(1.1)}.poster>.dots{transform:none}
-@keyframes pu{0%,100%{box-shadow:0 0 0 0 var(--gl)}50%{box-shadow:0 0 0 12px transparent}}#sp span{animation:pu 2.2s infinite}
+@keyframes pu{0%,100%{box-shadow:0 0 0 0 var(--gl)}50%{box-shadow:0 0 0 12px transparent}}#sp .cl{animation:pu 2.2s infinite,spRing 2.2s infinite}@keyframes spRing{0%,35%,100%{transform:none}5%,15%,25%{transform:rotate(-16deg)}10%,20%,30%{transform:rotate(16deg)}}
 @keyframes gl{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 28px 4px var(--gl)}}.champ{animation:gl 2.6s infinite}
 .m,.btn{transition:transform .15s}.m:active,.btn:active{transform:scale(.97)}
 .mn{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);right:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:15;min-width:210px;box-shadow:0 10px 28px #0007}.mn button{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 14px;font-size:15px;border-radius:10px}.mn button:active{background:var(--line)}
@@ -239,7 +239,49 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .bot-m{padding-left:10px;padding-right:10px}
 .ctr.b{align-self:flex-start}.ctr.u{align-self:flex-end}
 .cta.uv{background:var(--card);border:1px solid var(--line);box-shadow:none;font-size:18px}
-</style></head><body data-v="h">
+</style><style>
+.poster{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.poster .dots span{width:6px;height:6px;transition:width .3s,opacity .3s}
+.poster .dots span.on{opacity:1;width:18px;border-radius:3px}
+.poster>.ts0,.poster>.ts1,.poster>.ts3{background:linear-gradient(135deg,var(--card),var(--bg))}
+.poster>.ts::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--g);pointer-events:none}
+.poster>.ts2::after{display:none}
+.poster>.ts3{box-shadow:inset 0 0 0 10px var(--card),inset 0 0 0 11px var(--line)}
+.poster>.ts h3{font-weight:800;letter-spacing:.3px}
+.poster>.ts3 h3::before,.poster>.ts3 h3::after{content:"";display:inline-block;width:22px;height:2px;margin:0 .45em;background:var(--g)}
+.poster>.ts small{letter-spacing:.6px}
+@media (prefers-reduced-motion:no-preference){
+.poster>.ts.on>*{animation:heroRise .6s ease-out both}
+@keyframes heroRise{from{opacity:0;transform:translateY(8px)}}
+}
+</style>
+<style>
+/* হোম পেজ: এক রকম শিরোনাম, কার্ড ও ফাঁকা জায়গা */
+body[data-v="h"] header{border-bottom:1px solid var(--line)}
+body[data-v="h"]>h2,body[data-v="h"] .rec-t{color:var(--t);font-size:16px;font-weight:700;line-height:1.35;border-left:3px solid var(--g);padding:1px 0 1px 10px;text-align:left}
+body[data-v="h"]>h2{margin-top:28px;margin-bottom:12px}
+body[data-v="h"] .rec{margin-top:24px}
+body[data-v="h"] .slide .card,body[data-v="h"] .rc{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+body[data-v="h"] .tick{height:40px;border-radius:10px}
+body[data-v="h"] .tick .tl{font-size:11px;letter-spacing:.4px}
+body[data-v="h"] .tab{width:44px;height:36px;border-radius:9px;border-width:1px}
+body[data-v="h"] .slide .card{padding:12px}
+body[data-v="h"] .slide .card>b{display:block;font-size:15px;padding-bottom:8px}
+body[data-v="h"] .slide table{font-variant-numeric:tabular-nums}
+body[data-v="h"] .slide th{font-size:11px;letter-spacing:.4px}
+body[data-v="h"] .slide td{padding-top:9px;padding-bottom:9px;border-top:1px solid var(--line)}
+body[data-v="h"] .slide td:last-child b{color:var(--g)}
+body[data-v="h"] tr.q td{background:rgba(127,200,60,.09)}
+body[data-v="h"] tr.q td:first-child{box-shadow:inset 3px 0 0 var(--g)}
+body[data-v="h"] .col h4{color:var(--m);font-size:12px;letter-spacing:1.5px}
+body[data-v="h"] .col h4::after{display:none}
+body[data-v="h"] .m{border-radius:10px}
+body[data-v="h"] .s.w{background:rgba(127,200,60,.14)}
+body[data-v="h"] .champ{animation:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+body[data-v="h"] .ad{margin-top:20px;margin-bottom:20px}
+body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-top:8px}
+</style>
+</head><body data-v="h">
 <div id="prog"></div><header><button class="ic" onclick="tgMenu('nav')" aria-label="menu">☰</button><b id="hdName"></b></header><div id="mDot" class="mn"></div><div id="mNav" class="mn" style="left:12px;right:auto"></div>
 <div class="poster" id="hero" data-v="h"></div>
 <div id="tick" class="tick" data-v="h"></div>
@@ -257,7 +299,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 </script>
 <script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
 </template>
-<h2 id="runH" data-v="h">⚽ চলমান টুর্নামেন্ট</h2>
+<h2 id="runH" data-v="h">চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs" data-v="h"></div>
 <div class="slider" id="slider" data-v="h"></div><p class="hint" id="ptRule" data-v="h"></p>
 <div class="ad" id="ad1" data-v="h" data-n="বিজ্ঞাপন ১ · Banner 320×50 (গ্রুপের নিচে)"></div>
@@ -273,7 +315,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 </script>
 <script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
 </template>
-<h2 id="chH" data-v="h">🏆 চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
+<h2 id="chH" data-v="h">চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
 <p class="hint" id="hint" data-v="h">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>
 <div class="br" id="br" data-v="h"></div>
 <div class="ad" id="ad2" data-v="h" data-n="বিজ্ঞাপন ২ · Banner 300×250 (চার্টের নিচে)"></div>
@@ -291,18 +333,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 </template>
 <div id="adH" class="nbox" data-v="h">Admin Panel</div><div id="adl" data-v="h"></div>
 <div id="sp" data-v="h" style="margin:18px 14px 0"></div>
-<div class="ad" id="ad3" data-v="h" data-n="বিজ্ঞাপন ৩ · Banner 300×250 (ফুটারের আগে)"></div>
-<template id="ad3Code" data-w="300" data-h="250">
+<div class="ad" id="ad3" data-v="h" data-n="বিজ্ঞাপন ৩ · Banner 320×50 (স্পন্সরের নিচে)"></div>
+<template id="ad3Code" data-w="320" data-h="50">
 <script>
   atOptions = {
-    'key' : '52950c86da2537354b12dac81d576cd1',
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
     'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
+    'height' : 50,
+    'width' : 320,
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
 </template>
 <div id="vT" data-v="t"></div>
 <div class="ad" id="ad4" data-v="t" data-n="বিজ্ঞাপন ৪ · Banner 300×250 (টুর্নামেন্ট পেজ)"></div>
@@ -333,19 +375,6 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 <script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
 </template>
 <div id="vA" data-v="a"></div>
-<div class="ad" id="ad6" data-v="a" data-n="বিজ্ঞাপন ৬ · Banner 300×250 (পরিচিতি পেজ)"></div>
-<template id="ad6Code" data-w="300" data-h="250">
-<script>
-  atOptions = {
-    'key' : '52950c86da2537354b12dac81d576cd1',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
-</template>
 <template id="ad7Code" data-w="320" data-h="50">
 <script>
   atOptions = {
@@ -422,7 +451,9 @@ function waNum(s){let d=_bd(s).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice
 function waGo(e,w){e.stopPropagation();e.preventDefault();window.open("https://wa.me/"+w,"_blank","noopener")}
 const WAI='<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 const waBadge=w=>w?`<span class="wa" role="link" aria-label="WhatsApp" onclick="waGo(event,'${w}')">${WAI}</span>`:"";
-function syncW(){if(!(S.mb&&S.mb.length))return;const M=new Map(S.mb.map(m=>[m.id,m]));for(const t of S.t){if(!t.mid)continue;const m=M.get(t.mid);if(m&&(t.w||"")!==(m.w||""))t.w=m.w||""}}
+function syncW(){if(!(S.mb&&S.mb.length))return;const M=new Map(S.mb.map(m=>[m.id,m]));for(const t of S.t){if(!t.mid)continue;const m=M.get(t.mid);if(!m)continue;if(m.w)t.w=m.w;else if(t.w)m.w=t.w}}
+// অ্যাডমিন নিজে নম্বর মুছলে টিম থেকেও মোছে
+function mbW(i,v){const m=S.mb[i];m.w=v.trim();if(!m.w)S.t.forEach(t=>{if(t.mid==m.id)t.w=""});save()}
 // ---- টুর্নামেন্ট ট্যাব: চলমান + বিগত টুর্নামেন্টের লম্বা বার; বিগতগুলো S.hist-এ আর্কাইভ থাকে ----
 const DEFTN="E FOOTBALL TOURNAMENT 2.1",TNM=()=>(S.cfg&&S.cfg.tn)||DEFTN;
 function withSnap(s,fn){const sv=[S,G,NG,M0,R,RN,FM,P0,_m];try{S=JSON.parse(JSON.stringify(s));S.t=S.t||[];S.sc=S.sc||{};S.w=S.w||{};S.ks=S.ks||{};setup();return fn()}finally{[S,G,NG,M0,R,RN,FM,P0,_m]=sv;setup()}}
@@ -541,6 +572,29 @@ function mountMemAds(){const T=$("ad7Code");if(!T)return;const code=T.innerHTML.
  const L=document.querySelectorAll("#vM .ma");
  if(typeof IntersectionObserver=="undefined"){L.forEach(put);return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){put(e.target);io.unobserve(e.target)}}),{rootMargin:"300px"});L.forEach(E=>io.observe(E))}
+// ---- সদস্য প্রোফাইল: চলমান টুর্নামেন্টে গ্রুপ, অবস্থান ও পরের ম্যাচ ----
+function teamOf(m){const L=S.t.slice(0,S.n),k=L.findIndex(t=>String(t.mid)===String(m.id));return k<0?L.findIndex(t=>t.n===m.n):k}
+function teamNow(k){
+ const gi=k>>2,j=k&3,g=G[gi],T=table(g),t=S.t[k],rank=T.r.findIndex(x=>x.i==j)+1,started=T.r.some(x=>x.p);
+ let lb="পরবর্তী ম্যাচ",opp=null,msg="";
+ const nx=PAIRS.findIndex((q,n)=>{const s=S.sc[g+n];return q.includes(j)&&(!s||s[0]===""||s[1]==="")});
+ if(nx>=0){const q=PAIRS[nx];opp=S.t[gi*4+(q[0]==j?q[1]:q[0])];lb+=" · ম্যাচডে "+bn((nx>>1)+1)}
+ else{let f=null;
+  for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const a=slot(r,i,0),b=slot(r,i,1);if(a===t||b===t)f={r,i,o:a===t?b:a,s:a===t?0:1}}
+  if(f){const w=winOf(f.r,f.i);
+   if(w===null){lb+=" · "+RN[f.r];if(f.o.ph)msg="প্রতিপক্ষ এখনো ঠিক হয়নি";else opp=f.o}
+   else if(w===f.s)msg=f.r==R-1?"🏆 চ্যাম্পিয়ন!":"জিতেছেন, পরের প্রতিপক্ষ এখনো ঠিক হয়নি";
+   else msg=RN[f.r]+" থেকে বিদায়"}
+  else msg=G.every(x=>table(x).done)||rank>(FM=="B"?3:2)?"গ্রুপ পর্ব থেকে বিদায়":"নকআউটের প্রতিপক্ষ এখনো ঠিক হয়নি"}
+ return{g,pos:started?["১ম","২য়","৩য়","৪র্থ"][rank-1]:"—",lb,opp,msg}}
+function memNow(m){
+ if(S.arc)return"";
+ const k=teamOf(m);
+ if(k<0)return'<div style="font-size:12px;color:var(--m);margin:8px 0">চলমান টুর্নামেন্টে নেই</div>';
+ const{g,pos,lb,opp,msg}=teamNow(k);
+ const box=(l,v)=>`<div style="flex:1;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);text-align:center"><b style="display:block;font-size:20px;color:var(--g)">${v}</b><span style="font-size:11px;color:var(--m)">${l}</span></div>`;
+ const av=o=>`<span class="lgw">${o.l?`<img src="${o.l}" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover">`:`<span class="lg" style="width:42px;height:42px;font-size:17px">${esc((o.n||"?")[0])}</span>`}${waBadge(waNum(o.w))}</span>`;
+ return`<div style="display:flex;gap:8px;margin:10px 0 8px;width:100%">${box("গ্রুপ",g)}${box("অবস্থান",pos)}</div><div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);margin-bottom:10px;width:100%;box-sizing:border-box;text-align:left"><div style="font-size:11px;color:var(--m);margin-bottom:6px">${lb}</div>${opp?`<div style="display:flex;align-items:center;gap:10px">${av(opp)}<b style="min-width:0;overflow:hidden;text-overflow:ellipsis">বনাম ${esc(opp.n)}</b></div>`:`<b style="font-size:13px">${msg}</b>`}</div>`}
 function memOpen(i){const m=MEMS()[i];if(!m)return;const pinned=memPinGet()==String(m.id);const o=memStats()[String(m.id)],p=o?o.p:0,c=o?o.c:0,lv=o?LV[o.b]:0;
  const TI=[{n:"নবীন",ic:"🎮",at:1,col:"#5fd38d",d:"১টি টুর্নামেন্ট"},{n:"নিয়মিত",ic:"⚽",at:3,col:"#4da3ff",d:"৩টি টুর্নামেন্ট"},{n:"অভিজ্ঞ",ic:"🔥",at:5,col:"#ff9f43",d:"৫টি টুর্নামেন্ট"},{n:"লিজেন্ড",ic:"👑",at:10,col:"#ffd400",d:"১০টি টুর্নামেন্ট"}];
  const STG=[{ic:"✅",n:"নকআউট পর্ব",l:2,d:"গ্রুপ পেরিয়েছেন",s:"নকআউট"},{ic:"🎯",n:"কোয়ার্টার ফাইনালিস্ট",l:3,d:"শেষ ৮-এ",s:"শেষ ৮"},{ic:"🥉",n:"সেমিফাইনালিস্ট",l:4,d:"শেষ ৪-এ",s:"সেমি"},{ic:"🥈",n:"ফাইনালিস্ট",l:5,d:"ফাইনালে",s:"ফাইনাল"},{ic:"🏆",n:"চ্যাম্পিয়ন",l:6,d:"টুর্নামেন্ট জয়",s:"চ্যাম্পিয়ন"}];
@@ -552,7 +606,7 @@ function memOpen(i){const m=MEMS()[i];if(!m)return;const pinned=memPinGet()==Str
  const lad=[{ic:"🎮",l:1,s:"গ্রুপ"}].concat(STG).map(x=>`<div class="pf-s${p&&lv>=x.l?" on":""}"><span>${x.ic}</span>${x.s}</div>`).join("");
  const tile=(ic,t,d,on,cl)=>`<div class="pf-b${on?" on":""}" style="--c:${cl}"><i>${on?ic:"🔒"}</i><b>${t}</b><em>${d}</em></div>`;
  const grid=TI.map(x=>tile(x.ic,x.n,x.d,p>=x.at,x.col)).join("")+STG.map(x=>tile(x.ic,x.n,x.d,lv>=x.l&&!!p,x.l==6?"#ffd400":x.l==5?"#cfd8dc":x.l==4?"#cd7f32":"var(--g)")).join("");
- openMod("সদস্য প্রোফাইল",`<div class="pf-hero" style="--c:${col}"><div class="pf-av">${mAv(m,108)}<div class="pf-tb">${cur?cur.ic:"🎮"}</div></div><div class="pf-nm">${esc(m.n)}</div><span class="pf-pill">${cur?cur.n+" · লেভেল "+bn(TI.indexOf(cur)+1):"নতুন সদস্য"}</span>
+ openMod("সদস্য প্রোফাইল",`<div class="pf-hero" style="--c:${col}"><div class="pf-av">${mAv(m,108)}<div class="pf-tb">${cur?cur.ic:"🎮"}</div></div><div class="pf-nm">${esc(m.n)}</div>${memNow(m)}<span class="pf-pill">${cur?cur.n+" · লেভেল "+bn(TI.indexOf(cur)+1):"নতুন সদস্য"}</span>
 <div class="pf-st"><div><b>${bn(p)}</b><span>টুর্নামেন্ট</span></div><div><b style="font-size:${best.length>9?13:16}px;padding:3px 0">${best}</b><span>সেরা অর্জন</span></div><div><b>${bn(c)}</b><span>🏆 শিরোপা</span></div></div></div>
 <button class="btn" style="width:100%;margin-top:12px;padding:13px;${pinned?"background:var(--card);color:var(--t);border:1px solid var(--line)":""}" onclick="memPin(${i})">${pinned?"📍 পিন সরান":"📌 এটাই আমার নাম, পিন করুন"}</button>
 <div class="pf-card" style="--c:${col}"><div class="pf-h">📈 লেভেল অগ্রগতি</div>${prog}<div class="pf-bar"><i style="width:${p?pct:0}%"></i></div>${hint?`<div style="font-size:12px;color:var(--m);margin-top:9px">${hint}</div>`:""}</div>
@@ -836,15 +890,16 @@ function themeLogo(ac,tc){return new Promise(res=>{const im=new Image();im.onloa
 function hero(){const h=$("hero");if(!h)return;clearInterval(window._hi);h.innerHTML="";
  const cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim(),lt=isLt(),HG=TH(document.documentElement.dataset.theme).h,N=V("--g")||"#a6ff2e",CD=V("--card")||"#0f2415",TX=V("--t")||"#eaf5e6",MU=V("--m")||"#8fb09a";
  const T=(x,y,s,t,c=TX,w=800)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="middle">${t}</text>`;
- const BG=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${HG[0]}"/><stop offset="1" stop-color="${HG[1]}"/></linearGradient></defs><rect width="640" height="360" fill="url(#hg)"/><circle cx="570" cy="50" r="140" fill="${N}" opacity=".12"/><circle cx="50" cy="330" r="120" fill="${N}" opacity=".1"/>`;
- const box=(x,a,b,fs=44)=>`<rect x="${x}" y="120" width="180" height="170" rx="16" fill="${CD}" stroke="${N}" stroke-width="2.5"/>`+T(x+90,170,20,a,N)+T(x+90,235,fs,b);
- const pod=(x,y,hh,c,a,b,sw)=>`<rect x="${x}" y="${y}" width="180" height="${hh}" rx="12" fill="${CD}" stroke="${c}" stroke-width="${sw}"/>`+T(x+90,y+34,19,a,c)+T(x+90,y+78,32,b,TX);
+ const BG=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${HG[0]}"/><stop offset="1" stop-color="${HG[1]}"/></linearGradient></defs><rect width="640" height="360" fill="url(#hg)"/><g fill="none" stroke="${N}" stroke-width="1.5" opacity=".09"><circle cx="640" cy="180" r="150"/><circle cx="640" cy="180" r="100"/><path d="M0 328H640"/></g><rect width="640" height="4" fill="${N}"/>`;
+ const H=(y,z,t)=>T(320,y,z,t,TX)+`<rect x="298" y="${y+14}" width="44" height="3" rx="1.5" fill="${N}"/>`;
+ const box=(x,a,b,fs=44)=>`<rect x="${x}" y="120" width="180" height="170" rx="16" fill="${CD}" stroke="${N}" stroke-opacity=".35"/>`+T(x+90,170,20,a,N)+T(x+90,235,fs,b);
+ const pod=(x,y,hh,c,a,b,sw)=>`<rect x="${x}" y="${y}" width="180" height="${hh}" rx="12" fill="${CD}" stroke="${c}" stroke-width="${sw/2}"/>`+T(x+90,y+34,19,a,c)+T(x+90,y+78,32,b,TX);
  const A=[
   `<image class="hlg" x="104" y="0" width="432" height="360"/>`,
-  T(320,70,30,esc(TNM()),N)+box(40,"ENTRY FEE","20 Taka",34)+box(230,"TEAMS",String(S.n))+box(420,"GROUP",String(S.n/4).padStart(2,"0")),
-  T(320,60,34,"PRIZE POOL",N)+pod(40,150,170,MU,"Runners-up","100 Taka",3)+pod(230,110,210,N,"Champions","150 Taka",5)+pod(420,180,140,MU,"3rd Position","30 Taka",3),
-  T(320,90,34,"Group Champions",N)+T(320,170,46,"( 20 \u00d7 8 )")+T(320,250,62,"= 160 Taka",N)+T(320,320,18,"Each group champion gets 20 Taka",MU,600),
-  T(320,90,26,"POWERED BY",N,700)+T(320,160,40,"E Tournament Council")+T(320,235,60,"\u26bd")+T(320,300,19,"JOIN NOW \u00b7 COMPETITIVE \u00b7 FAIR \u00b7 FUN",N,700)];
+  H(70,28,esc(TNM()))+box(40,"ENTRY FEE","20 Taka",34)+box(230,"TEAMS",String(S.n))+box(420,"GROUP",String(S.n/4).padStart(2,"0")),
+  H(60,30,"PRIZE POOL")+pod(40,150,170,MU,"Runners-up","100 Taka",3)+pod(230,110,210,N,"Champions","150 Taka",5)+pod(420,180,140,MU,"3rd Position","30 Taka",3),
+  H(90,30,"Group Champions")+T(320,170,46,"( 20 \u00d7 8 )")+T(320,250,62,"= 160 Taka",N)+T(320,320,18,"Each group champion gets 20 Taka",MU,600),
+  T(320,90,26,"POWERED BY",N,700)+T(320,160,40,"E Tournament Council")+`<rect x="296" y="215" width="48" height="3" rx="1.5" fill="${N}"/>`+T(320,300,19,"JOIN NOW \u00b7 COMPETITIVE \u00b7 FAIR \u00b7 FUN",N,700)];
  const mk=b=>{const d=document.createElement("div");d.innerHTML=`<svg viewBox="0 0 640 360" width="100%" height="100%" font-family="system-ui,sans-serif">${BG}${b}</svg>`;return d};
  const L=[],add=d=>{h.appendChild(d);L.push(d)};
  const first=mk(A[0]);add(first);themeLogo(N,TX).then(u=>{const im=first.querySelector(".hlg");if(im)im.setAttribute("href",u)});
@@ -853,8 +908,8 @@ function hero(){const h=$("hero");if(!h)return;clearInterval(window._hi);h.inner
  else[A[1],A[2],A[3]].forEach(b=>add(mk(b)));
  (S.ph||[]).forEach(p=>{const d=document.createElement("div");d.innerHTML=`<img src="${p.u}" alt="" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,#000c);color:#fff;font-weight:700">${esc(p.n)}</div>`;add(d)});
  add(mk(A[4]));
- const dt=document.createElement("div");dt.className="dots";dt.innerHTML=L.map(()=>"<span></span>").join("");h.appendChild(dt);const D=dt.children;D[0].style.opacity=1;L[0].classList.add("on");
- let k=0;window._hi=setInterval(()=>{L[k].classList.remove("on");D[k].style.opacity=.4;k=(k+1)%L.length;L[k].classList.add("on");D[k].style.opacity=1},3500)}
+ const dt=document.createElement("div");dt.className="dots";dt.innerHTML=L.map(()=>"<span></span>").join("");h.appendChild(dt);const D=dt.children;D[0].classList.add("on");L[0].classList.add("on");
+ let k=0;window._hi=setInterval(()=>{L[k].classList.remove("on");D[k].classList.remove("on");k=(k+1)%L.length;L[k].classList.add("on");D[k].classList.add("on")},3500)}
 hero();
 function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function spRender(){const a=S.sp||[];$("sp").innerHTML=a.length?a.map(x=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${esc(x.n)||"স্পন্সর"}</span><a href="tel:${esc(x.p)}" style="color:var(--g);font-weight:700;text-decoration:none">📞 ${esc(x.p)}</a></div>`).join(""):'<div class="hint" style="margin:0">স্পন্সর হতে চাইলে নিচের যোগাযোগ অংশ দেখুন। নম্বর শীঘ্রই যোগ হবে।</div>'}
@@ -864,7 +919,7 @@ function spDel(i){S.sp.splice(i,1);save();spAdm();spRender()}
 let spOpen=false;
 function spRender(){const a=(S.sp||[]).filter(x=>x.p),one=a.length==1,tag=one?"a":"div",at=one?`href="tel:${esc(a[0].p)}"`:`onclick="spOpen=!spOpen;spRender()"`;
  const list=a.length?a.map(x=>`<a href="tel:${esc(x.p)}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--t);text-decoration:none"><span>${esc(x.n)||"স্পন্সর"}</span><b style="color:var(--g)">${esc(x.p)}</b></a>`).join(""):'<div class="hint" style="margin:0">নম্বর শীঘ্রই যোগ হবে।</div>';
- $("sp").innerHTML=`<${tag} ${at} style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--g);border-radius:14px;padding:12px 16px;color:var(--t);text-decoration:none;cursor:pointer"><b style="font-size:17px">স্পন্সর করুন</b><span style="width:42px;height:42px;border-radius:50%;background:var(--g);color:#000;display:flex;align-items:center;justify-content:center;font-size:20px">📞</span></${tag}>`+(!one&&spOpen?`<div class="card" style="margin-top:8px">${list}</div>`:"")}
+ $("sp").innerHTML=`<${tag} ${at} style="display:flex;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--g);border-radius:14px;padding:12px 16px;color:var(--t);text-decoration:none;cursor:pointer"><b style="font-size:17px">স্পন্সর করুন</b><span class="cl" style="width:42px;height:42px;border-radius:50%;background:var(--g);color:#000;display:flex;align-items:center;justify-content:center;font-size:20px">📞</span></${tag}>`+(!one&&spOpen?`<div class="card" style="margin-top:8px">${list}</div>`:"")}
 let pinMode="";
 function openAdm(){let p=null;try{p=localStorage.getItem("etpin")}catch(e){}pinMode=p?"check":"set";$("pinT").textContent=p?"অ্যাডমিন পিন দিন":"নতুন অ্যাডমিন পিন সেট করুন (কমপক্ষে ৪ অক্ষর)";$("pinI").value="";$("pinE").textContent="";$("pinR").style.display=p?"inline-block":"none";$("pin").style.display="flex";$("pinI").focus()}
 function pinReset(){if(!confirm("পুরোনো অ্যাডমিন পিন মুছে নতুন পিন সেট করবেন? সাইটের কোনো তথ্য মুছবে না।"))return;try{localStorage.removeItem("etpin")}catch(e){}openAdm()}
@@ -1282,7 +1337,7 @@ function mMembers(){closeMenu();mbOpen()}
 function mbOpen(){if(!loggedIn){pinWant="members";openAdm();return}openAdm2();admTab("m")}
 function mbRender(){$("mbHost").innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:19px">👥 সদস্য (${PICK().length})</b></div><input id="mbQ" type="text" placeholder="🔍 নাম / Konami ID / WhatsApp দিয়ে খুঁজুন" value="${esc(mbQ)}" style="${inpS}" oninput="mbQ=this.value;mbList()"><button class="btn" style="width:100%;margin:10px 0" onclick="mbAdd()">+ সদস্য যোগ করুন</button><div id="mbl"></div><div id="mba"></div><div style="height:30px"></div>`;mbList();Promise.resolve(memLoad(true)).then(()=>{try{$("mbHost").querySelector("b").innerHTML="👥 সদস্য ("+PICK().length+")"}catch(e){}try{mbAuto()}catch(e){}if(akGet())admLoad()})}
 function mbList(){try{mbAuto()}catch(e){}const a=(S.mb||[]).map((m,i)=>[m,i]).filter(x=>mbMatch(x[0],mbQ));
- $("mbl").innerHTML=a.length?a.map(x=>{const m=x[0],i=x[1];return `<div class="card" style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start"><label class="up" style="width:64px;height:64px;flex:none;border-radius:50%">${m.u?`<img src="${m.u}" alt="">`:"📷"}<input type="file" accept="image/*" onchange="mbPhoto(${i},this)"></label><div style="flex:1;min-width:0;display:grid;gap:6px"><input type="text" placeholder="ব্যক্তির নাম" value="${esc(m.n)}" onchange="S.mb[${i}].n=this.value;save()"><input type="text" placeholder="Konami ID name" value="${esc(m.k)}" onchange="S.mb[${i}].k=this.value;save()"><input type="text" inputmode="tel" placeholder="WhatsApp নম্বর" value="${esc(m.w)}" onchange="S.mb[${i}].w=this.value;save()"></div><button class="btn" style="background:#ff6b6b;padding:8px 10px" onclick="mbDel(${i})">✕</button></div>`}).join(""):'<div class="card hint" style="margin:0">কোনো সদস্য পাওয়া যায়নি।</div>'}
+ $("mbl").innerHTML=a.length?a.map(x=>{const m=x[0],i=x[1];return `<div class="card" style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start"><label class="up" style="width:64px;height:64px;flex:none;border-radius:50%">${m.u?`<img src="${m.u}" alt="">`:"📷"}<input type="file" accept="image/*" onchange="mbPhoto(${i},this)"></label><div style="flex:1;min-width:0;display:grid;gap:6px"><input type="text" placeholder="ব্যক্তির নাম" value="${esc(m.n)}" onchange="S.mb[${i}].n=this.value;save()"><input type="text" placeholder="Konami ID name" value="${esc(m.k)}" onchange="S.mb[${i}].k=this.value;save()"><input type="text" inputmode="tel" placeholder="WhatsApp নম্বর" value="${esc(m.w)}" onchange="mbW(${i},this.value)"></div><button class="btn" style="background:#ff6b6b;padding:8px 10px" onclick="mbDel(${i})">✕</button></div>`}).join(""):'<div class="card hint" style="margin:0">কোনো সদস্য পাওয়া যায়নি।</div>'}
 function mbAdd(){S.mb=S.mb||[];S.mb.unshift({id:"m"+Date.now().toString(36)+Math.floor(Math.random()*1e3),n:"",k:"",w:"",u:"",j:Date.now()});save();mbQ="";mbRender()}
 function mbDel(i){askC("এই সদস্যকে মুছে ফেলবেন?",()=>{S.mb.splice(i,1);save();mbRender()})}
 function mbPhoto(i,el){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=384;const x=c.getContext("2d"),z=Math.min(im.width,im.height);x.drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,384,384);S.mb[i].u=c.toDataURL("image/jpeg",.8);{const c2=document.createElement("canvas");c2.width=c2.height=96;c2.getContext("2d").drawImage(c,0,0,96,96);S.mb[i].th=c2.toDataURL("image/jpeg",.7)}save();mbList()};im.src=URL.createObjectURL(f)}
@@ -1426,7 +1481,7 @@ function recRender(){const el=$("rec");if(!el)return;const ok=s=>s&&s[0]!==""&&s
  items.sort((x,y)=>x.o-y.o);const last=items.slice(-5).reverse();
  if(!last.length){el.style.display="none";el.innerHTML="";return}
  const side=(t,w)=>`<div class="tm1"><div class="lg2">${t.l?`<img src="${t.l}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((t.n||"?")[0])}${waBadge(waNum(t.w))}</div><b${w?' class="w"':""}>${esc(t.n)}</b></div>`;
- el.style.display="block";el.innerHTML=`<div class="rec-t">🕒 সর্বশেষ ফলাফল</div><div class="rec-s">${last.map(m=>`<div class="rc"><small>${esc(m.lb)}</small><div class="rr">${side(m.a,m.sa>m.sb)}<div class="sc2"><span${m.sa>m.sb?' class="w"':""}>${m.sa}</span> - <span${m.sb>m.sa?' class="w"':""}>${m.sb}</span></div>${side(m.b,m.sb>m.sa)}</div></div>`).join("")}</div>`}
+ el.style.display="block";el.innerHTML=`<div class="rec-t">সর্বশেষ ফলাফল</div><div class="rec-s">${last.map(m=>`<div class="rc"><small>${esc(m.lb)}</small><div class="rr">${side(m.a,m.sa>m.sb)}<div class="sc2"><span${m.sa>m.sb?' class="w"':""}>${m.sa}</span> - <span${m.sb>m.sa?' class="w"':""}>${m.sb}</span></div>${side(m.b,m.sb>m.sa)}</div></div>`).join("")}</div>`}
 var _mpU="",_mpT="";
 function mbAdd(){mbAddPop()}
 // ---- এডমিন: অনলাইনে নিবন্ধিত (Sheet) সদস্যের সংশোধন ও সরানো ----
@@ -1508,8 +1563,8 @@ render();
 // ---- প্রতিদিন প্রথম ক্লিকে ৫ সেকেন্ডের বিজ্ঞাপন (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
 // ---- পপআপ নিয়ম: একসাথে ২টা কখনও নয়, আর এক পেজ-ভিজিটে সর্বোচ্চ ২টা ----
 var POPN=0;
-function popBusy(){const d=$("dad"),e=$("ent"),p=$("pop");return !!((d&&d.style.display==="flex")||(e&&e.style.display==="flex")||(p&&p.style.display==="block"))}
-function popOk(){return POPN<2&&!popBusy()}
+function popBusy(){const d=$("dad"),e=$("ent"),p=$("pop");return !!((d&&d.style.display==="flex")||(e&&e.style.display==="flex")||(p&&p.style.display==="block")||($("bpop")&&$("bpop").style.display==="block"))}
+function popOk(){return POPN<2&&!popBusy()&&document.body.dataset.v!="a"}
 function dailyAd(){const T=$("dadCode"),O=$("dad");if(!T||!O)return;if(!popOk())return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
  const D=new Date(),key=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate();let st=null;
@@ -1529,7 +1584,7 @@ function dadArm(){const T=$("dadCode");if(!T)return;const pv=/[?&]ads=1(&|$)/.te
  const D=new Date(),key=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate();let st=null;try{st=localStorage.getItem("etdad")}catch(e){return}
  if(!pv&&st===key)return;
  const OURS="header,#bnav,#mDot,#mNav,#hero,#tick,#rec,#tabs,#slider,#br,#vT,#vM,#vA,#mod,#adl,#sp,.card,.tbar";
- const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#dad,.wa,.wab")||!el.closest(OURS))return;if(!popOk())return;
+ const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#bpop,#dad,.wa,.wab,[data-go=a]")||!el.closest(OURS))return;if(!popOk())return;
   const hr=el.getAttribute("href")||"",oc=el.getAttribute("onclick")||"";
   if(/waGo/.test(oc)||(el.tagName=="A"&&(el.target=="_blank"||/^(tel|mailto):/i.test(hr))))return;
   document.removeEventListener("click",h,true);dailyAd()};
@@ -1639,13 +1694,20 @@ function botLive(){const f=S.ft||{},L=[],B=(lb,q,a,p)=>L.push({k:"live",lb:lb,q:
  B("আপনারা কারা?","আপনারা কারা সংগঠন পরিচিতি কমিউনিটি সম্পর্কে কী করেন",()=>S.ab||"আমরা ই-ফুটবলপ্রেমীদের একটি কমিউনিটি, যেখানে নিয়মিত অনলাইন ফুটবল টুর্নামেন্ট আয়োজন করা হয়।");
  B("ব্যাজ কীভাবে পাবো?","ব্যাজ লেভেল নবীন নিয়মিত অভিজ্ঞ লিজেন্ড কীভাবে পাবো",()=>"🏅 ব্যাজ: ১টি টুর্নামেন্ট = নবীন, ৩টি = নিয়মিত, ৫টি = অভিজ্ঞ, ১০টি = লিজেন্ড। এছাড়া নকআউট, কোয়ার্টার, সেমি, ফাইনাল ও চ্যাম্পিয়ন ব্যাজ আছে। সদস্য পেজে নিজের নামে চাপলে দেখবেন।");
  B("পয়েন্ট নিয়ম কী?","পয়েন্ট নিয়ম জয় জিতলে হারলে ড্র হলে গ্রুপ পর্ব পয়েন্ট কত পাবো",()=>"পয়েন্ট: জয় = "+bn(PTW())+", ড্র = "+bn(PTD())+", হার = ০। পয়েন্ট সমান হলে গোল ব্যবধান দেখা হয়।");
- B("","হ্যালো হাই সালাম আসসালামু আলাইকুম নমস্কার hello hi hey",()=>(S.bot&&S.bot.g)||botGreet(),1);
+ B("আমার পরের ম্যাচ কার সাথে?","আমার পরের ম্যাচ কার সাথে খেলা প্রতিপক্ষ গ্রুপ অবস্থান",()=>botMine());
+  B("সর্বশেষ ফলাফল কী?","সর্বশেষ ম্যাচ ফলাফল রেজাল্ট স্কোর",()=>botResults());
+  B("প্রতিপক্ষের সাথে যোগাযোগ করবো কীভাবে?","প্রতিপক্ষ সাথে যোগাযোগ করবো কীভাবে অপোনেন্ট opponent",()=>"সদস্য পেজে নিজের নামে চাপুন। \"পরবর্তী ম্যাচ\" ঘরে প্রতিপক্ষের ছবির কোণার WhatsApp আইকন চাপুন। গ্রুপের ম্যাচ তালিকাতেও আইকনটা থাকে (নম্বর সেভ থাকলে)।");
+  B("নিজের নাম পিন করবো কীভাবে?","নিজের নাম পিন করবো প্রোফাইল pin",()=>"📌 সদস্য পেজে নিজের নামে চাপুন, তারপর \"এটাই আমার নাম, পিন করুন\" চাপুন।");
+  B("সদস্য খুঁজবো কীভাবে?","সদস্য খুঁজবো সার্চ খোঁজা প্রোফাইল দেখবো search",()=>"🔍 সদস্য পেজের সার্চ ঘরে নাম, Konami ID বা মোবাইল নম্বর লিখুন।");
+  B("অ্যাপ ইনস্টল করবো কীভাবে?","অ্যাপ app ইনস্টল install ডাউনলোড হোম স্ক্রিন",()=>"📲 Android: ব্রাউজারের ⋮ মেনু থেকে \"Add to Home screen\" চাপুন।\niPhone: Safari-র শেয়ার বোতাম থেকে \"Add to Home Screen\" চাপুন।");
+  B("নকআউটে কোন দল যাবে?","নকআউট পর্বে কোন কয়টি দল যাবে কোয়ালিফাই knockout qualify",()=>FM=="A"?"প্রতি গ্রুপের সেরা ২ দল নকআউটে যাবে।":FM=="B"?"প্রতি গ্রুপের সেরা ২ দলের সাথে সেরা কিছু ৩য় দল নকআউটে যাবে।":"সব গ্রুপ চ্যাম্পিয়নের সাথে সেরা রানার্স-আপরা নকআউটে যাবে।");
+  B("","হ্যালো হাই সালাম আসসালামু আলাইকুম নমস্কার hello hi hey",()=>(S.bot&&S.bot.g)||botGreet(),1);
  B("","তুমি কে আপনি কে তোমার নাম কী আপনার নাম who are you your name বট",()=>"আমি "+((S.bot&&S.bot.n)||"মিঠু")+" 🦜, এই সাইটের টিয়া সহকারী। টুর্নামেন্ট, সদস্য, নিয়ম ও যোগাযোগ নিয়ে প্রশ্ন করতে পারেন।",1);
  B("","কেমন আছো কেমন আছেন how are you kemon acho kemon achen কি খবর",()=>"আলহামদুলিল্লাহ, ভালো আছি! 😊 আপনি কেমন আছেন? টুর্নামেন্ট নিয়ে কিছু জানতে চাইলে বলুন।",1);
  B("","বিদায় বাই আল্লাহ হাফেজ bye goodbye",()=>"ধন্যবাদ! আবার দেখা হবে। আল্লাহ হাফেজ 👋",1);
  B("","ধন্যবাদ থ্যাংকস শুকরিয়া thanks thank",()=>"আপনাকেও ধন্যবাদ! 😊 আর কিছু জানার থাকলে জিজ্ঞেস করুন।",1);
  return L}
-function botGreet(){const n=(S.bot&&S.bot.n)||"মিঠু";return "আসসালামু আলাইকুম! আমি "+n+" 🦜\nটুর্নামেন্ট, সদস্য, ব্যাজ বা যোগাযোগ নিয়ে যা জানতে চান জিজ্ঞেস করুন।"}
+function botGreet(){const n=(S.bot&&S.bot.n)||"মিঠু";return "আসসালামু আলাইকুম! আমি "+n+" 🦜\nটুর্নামেন্ট, সদস্য, ব্যাজ বা যোগাযোগ নিয়ে যা জানতে চান জিজ্ঞেস করুন।\nযেমন: “আমার পরের ম্যাচ কার সাথে?” বা “গ্রুপ A টেবিল”"}
 function botDocs(){const b=S.bot||{},D=[];(b.qa||[]).forEach(e=>{if(!e||!String(e.a||"").trim())return;String(e.q||"").split(/\n|\|/).map(x=>x.trim()).filter(Boolean).forEach(q=>D.push({k:"qa",q:q,w:botTok(q),a:e.a,p:1}))});
  String(b.kb||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(par=>{const ss=par.split(/(?<=[।.!?\n])\s*/).map(x=>x.trim()).filter(Boolean);ss.forEach((sn,i)=>{D.push({k:"kb",w:botTok(sn),a:sn+(ss[i+1]&&sn.length<110?" "+ss[i+1]:""),q:sn,p:.92})})});
  return D.concat(botLive())}
@@ -1654,8 +1716,38 @@ function botScore(q){const qt=botTok(q);if(!qt.length)return[];const docs=botDoc
  const idf=qt.map(w=>{let df=0;docs.forEach(d=>{if(d.w.some(x=>botWm(w,x)>0))df++});return Math.log(1+(N+1)/(df+1))*(BQW.has(w)||w=="§how"||w=="§who"||w=="§where"||w=="§count"?.35:1)}),tot=idf.reduce((a,b)=>a+b,0)||1,out=[];
  docs.forEach(d=>{if(!d.w.length)return;let s=0;qt.forEach((w,i)=>{let m=0;for(const x of d.w){const v=botWm(w,x);if(v>m)m=v;if(m==1)break}s+=idf[i]*m});s/=tot;let cov=0;d.w.forEach(x=>{if(qt.some(w=>botWm(w,x)>0))cov++});cov/=d.w.length;s*=d.p*(.7+.3*cov);if(s>.12){if(d.tri===undefined)d.tri=botTri(d.q||"");s=s*.88+Math.min(1,botDice(qtri,d.tri)*1.5)*.12}if(d.k=="kb")s*=1-Math.min(.12,d.w.length/500);out.push([s,d])});
  out.sort((a,b)=>b[0]-a[0]);return out}
+// ---- বটের বাড়তি জ্ঞান: অবস্থান, পরের ম্যাচ, গ্রুপ টেবিল ও ফলাফল ----
+function isScore(s){return !!s&&s[0]!==""&&s[1]!==""}
+function botTeamTxt(k){const x=teamNow(k);
+ return`⚽ ${S.t[k].n}\nগ্রুপ ${x.g} · অবস্থান ${x.pos}\n${x.lb}: ${x.opp?"বনাম "+x.opp.n+(waNum(x.opp.w)?"\nকথা বলতে সদস্য প্রোফাইলে প্রতিপক্ষের ছবির কোণার WhatsApp আইকন চাপুন।":""):x.msg}`}
+function botMine(){const pid=memPinGet(),m=pid&&MEMS().find(x=>String(x.id)===pid);
+ if(!m)return"আগে সদস্য পেজে নিজের নামে চাপ দিয়ে “এটাই আমার নাম, পিন করুন” চাপুন। তারপর আপনার গ্রুপ, অবস্থান ও পরের ম্যাচ বলতে পারবো।";
+ if(S.arc)return"এই মুহূর্তে কোনো টুর্নামেন্ট চলছে না।";
+ const k=teamOf(m);return k<0?m.n+", আপনি চলমান টুর্নামেন্টের কোনো দলে নেই।":botTeamTxt(k)}
+function botResults(){const a=[],at=(t,k)=>{const x=(S.rl||[]).find(x=>x.t==t&&x.k==k);return x?x.at:0};
+ G.forEach((g,gi)=>PAIRS.forEach((q,m)=>{const s=S.sc[g+m];if(isScore(s)){const T=tms(gi);a.push([at("g",g+m),`• গ্রুপ ${g}: ${T[q[0]].n} ${s[0]}-${s[1]} ${T[q[1]].n}`])}}));
+ for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const k=r+"-"+i,s=S.ks&&S.ks[k];if(isScore(s)){const x=slot(r,i,0),y=slot(r,i,1);if(!x.ph&&!y.ph)a.push([at("k",k),`• ${RN[r]}: ${x.n} ${s[0]}-${s[1]} ${y.n}`])}}
+ a.sort((x,y)=>x[0]-y[0]);
+ return a.length?"🕒 সর্বশেষ ফলাফল:\n"+a.slice(-5).reverse().map(x=>x[1]).join("\n"):"এখনো কোনো ম্যাচের ফলাফল আসেনি।"}
+function botGroup(gi,matches){const g=G[gi],T=tms(gi);
+ if(matches)return`📋 গ্রুপ ${g}-এর ম্যাচ:\n`+PAIRS.map((q,m)=>{const s=S.sc[g+m];return`• ${T[q[0]].n} ${isScore(s)?s[0]+"-"+s[1]:"বনাম"} ${T[q[1]].n}`}).join("\n");
+ return`🏆 গ্রুপ ${g} টেবিল:\n`+table(g).r.map((x,i)=>`${bn(i+1)}. ${T[x.i].n} · ${bn(x.pt)} পয়েন্ট (${bn(x.p)} ম্যাচ)`).join("\n")}
+function botSmart(q){const n=" "+botNorm(q)+" ";
+ if(/ফলাফল|রেজাল্ট|স্কোর|result|score/.test(n)&&/সর্বশেষ|শেষ|আজকের|last|latest|recent/.test(n))return botResults();
+ if(/কীভাবে|কিভাবে|কেমনে|kivabe|kibhabe|kemne|how to|জয়েন|join|লিংক|link|whatsapp|হোয়াটস|নিয়ম/.test(n))return null;
+ const gm=n.match(/(?:গ্রুপ|group|grup) (এ|বি|সি|ডি|[a-p])(?= )/)||n.match(/ (এ|বি|সি|ডি|[a-p]) (?:গ্রুপ|group|grup)/);
+ if(gm){const c={"এ":"A","বি":"B","সি":"C","ডি":"D"}[gm[1]]||gm[1].toUpperCase(),gi=G.indexOf(c);
+  return gi<0?"গ্রুপ "+c+" এই টুর্নামেন্টে নেই।":botGroup(gi,/ম্যাচ|খেলা|ফলাফল|স্কোর|match|result|score|khela/.test(n))}
+ if(!/ম্যাচ|খেলা|প্রতিপক্ষ|অবস্থান|পজিশন|গ্রুপ|কার সাথে|কার সঙ্গে|match|khela|opponent|position|group|kar sathe/.test(n))return null;
+ if(!S.arc){const L=S.t.slice(0,S.n).map((t,k)=>({k,nm:botNorm(t.n)}));
+  let hit=L.filter(x=>x.nm.length>2&&n.includes(" "+x.nm)).sort((a,b)=>b.nm.length-a.nm.length)[0];
+  if(!hit){const w=L.filter(x=>x.nm.split(" ").some(y=>y.length>1&&y!="দল"&&n.includes(" "+y+" ")));if(w.length==1)hit=w[0]}
+  if(hit)return botTeamTxt(hit.k)}
+ if(/ (আমার|amar|amr|my) /.test(n)||(/ম্যাচ|খেলা|match|khela/.test(n)&&/কার সাথে|কার সঙ্গে|প্রতিপক্ষ|kar sathe|opponent/.test(n)))return botMine();
+ return null}
 function botReply(q){const r=botScore(q),b=S.bot||{},top=r[0],sec=r[1]?r[1][0]:0;
- if(top&&(top[0]>=.62||(top[0]>=.42&&top[0]-sec>=.08))){const d=top[1];return{t:typeof d.a=="function"?d.a():d.a,direct:1,sc:top[0]}}
+ if(!(top&&top[1].k=="qa"&&top[0]>=.62)){let x=null;try{x=botSmart(q)}catch(e){}if(x)return{t:x,direct:1,sc:1}}
+  if(top&&(top[0]>=.62||(top[0]>=.42&&top[0]-sec>=.08))){const d=top[1];return{t:typeof d.a=="function"?d.a():d.a,direct:1,sc:top[0]}}
  const sug=[],seen=new Set();r.forEach(x=>{const d=x[1],lb=d.k=="live"?d.lb:d.k=="kb"?String(d.q).replace(/\s+/g," ").slice(0,48)+(String(d.q).length>48?"…":""):d.q;if(x[0]>=.28&&lb&&!seen.has(lb)&&sug.length<3){seen.add(lb);sug.push(lb)}});
  if(sug.length)return{t:"ঠিক বুঝতে পারিনি। আপনি কি এগুলোর কোনটা জানতে চাইছেন?",sug:sug,sc:top?top[0]:0};
  return{t:b.f||"দুঃখিত, এই প্রশ্নের উত্তর আমার জানা নেই।",btn:botWa(q),sc:0}}
@@ -1736,7 +1828,44 @@ function botAdd(){const b=S.bot=S.bot||{qa:[]};(b.qa=b.qa||[]).push({q:"",a:""})
 function botDel(i){askC("এই প্রশ্ন-উত্তর মুছবেন?",()=>{S.bot.qa.splice(i,1);save();botAdm();botMount()})}
 function botTest(){const q=($("botTq")||{}).value||"";if(!q.trim())return;const a=botReply(q),o=$("botTo");o.style.display="block";const r=botScore(q)[0];o.innerHTML=botFmt(a.t)+(a.sug?"<br>"+a.sug.map(x=>"❓ "+esc(x)).join("<br>"):"")+`<div class="hint" style="margin:8px 0 0">মিল: ${r?bn(Math.round(r[0]*100)):"০"}% · ${r?(r[1].k=="qa"?"প্রশ্ন-উত্তর":r[1].k=="kb"?"নোট":"লাইভ তথ্য"):"কিছু মেলেনি"}</div>`}
 // লোডের ৪ সেকেন্ড পর নামবে; দৈনিক ৫ সেকেন্ডের বিজ্ঞাপন চললে সেটা শেষ হওয়ার পর
-setTimeout(function w(opened){if(POPN>=2)return;if(popBusy())return setTimeout(()=>w(true),800);setTimeout(()=>{if(popBusy())return w(true);try{popAd()}catch(e){}},opened===true?1200:0)},4000);
+setTimeout(function w(opened){if(POPN>=2)return;if(popBusy()||document.body.dataset.v=="a")return setTimeout(()=>w(true),800);setTimeout(()=>{if(popBusy()||document.body.dataset.v=="a")return w(true);try{popAd()}catch(e){}},opened===true?1200:0)},4000);
+</script>
+<!-- নিচ থেকে উঠে আসা ব্যানার: সাইটে ঢোকার ১৫ সেকেন্ড পর, প্রতিবার ঢোকায় একবারই -->
+<style>
+#bpop{display:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:55;width:min(348px,calc(100% - 16px));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 8px;transform:translate(-50%,calc(100% + 130px));transition:transform .5s}
+#bpop.on{transform:translate(-50%,0)}
+body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none!important}
+#bpop .bph{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--m);margin-bottom:4px}
+#bpop .bph button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--t);font-size:14px;padding:0}
+#bpopBox{display:flex;justify-content:center;overflow:hidden}
+</style>
+<template id="bpopCode" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
+<div id="bpop" role="dialog" aria-label="বিজ্ঞাপন"><div class="bph"><span>বিজ্ঞাপন</span><button id="bpopX" aria-label="বন্ধ করুন">✕</button></div><div id="bpopBox"></div></div>
+<script>
+(function(){
+ const g=id=>document.getElementById(id),T=g("bpopCode"),P=g("bpop"),B=g("bpopBox"),code=T.innerHTML.trim();if(!code)return;
+ const OTHER="dad ent pop adm mod mb pk pin pc ps dr crp thOv grpOv mp askc inst".split(" ");
+ const busy=()=>document.body.dataset.v=="a"||OTHER.some(id=>{const e=g(id);return !!e&&getComputedStyle(e).display!="none"});
+ g("bpopX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";B.innerHTML=""},500)};
+ // অন্য পপ-আপ খোলা থাকলে সেটা বন্ধ হওয়া পর্যন্ত অপেক্ষা করে
+ setTimeout(function show(){
+  if(busy()){setTimeout(show,1000);return}
+  const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+T.dataset.w+"px;height:"+T.dataset.h+"px";f.setAttribute("scrolling","no");
+  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';
+  B.appendChild(f);P.style.display="block";void P.offsetWidth;P.classList.add("on");
+ },15000);
+})();
 </script>
 <!-- হোম পেজের সোশ্যাল বার: সোশ্যাল বারের কোড বদলাতে হলে নিচের template-এ বসান -->
 <template id="sbCode">
@@ -1747,7 +1876,7 @@ setTimeout(function w(opened){if(POPN>=2)return;if(popBusy())return setTimeout((
 // ---- সোশ্যাল বার: শুধু হোম পেজে; কোনো পপ-আপ খোলা থাকলে আসে না, পরে খুললে লুকিয়ে যায় ----
 (function(){
  const T=document.getElementById("sbCode"),code=T?[...T.content.querySelectorAll("script")]:[];if(!code.length)return;
- const POPS="dad ent pop adm mod mb pk pin pc ps dr crp thOv grpOv mp askc inst".split(" ");
+ const POPS="dad ent pop bpop adm mod mb pk pin pc ps dr crp thOv grpOv mp askc inst".split(" ");
  const OWN=/^(crp|thOv|toast|grpOv|mp|inst|askc)$/;
  const busy=()=>document.body.dataset.v!="h"||POPS.some(id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!="none"});
  // কোড লোডের পর পেজে নতুন যা যোগ হয় (সাইটের নিজের বক্স বাদে) সেটাই সোশ্যাল বার
