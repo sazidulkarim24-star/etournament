@@ -162,6 +162,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .en-b{display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0 0;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--t);font:inherit;font-weight:700;font-size:16px;text-align:center}.en-b.p{background:var(--g);color:#000;border-color:var(--g)}[data-lt] .en-b.p{color:#fff}
 .en-c label{display:block;text-align:left;font-size:13px;color:var(--m);margin:12px 2px 4px}.en-c input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--t);font:inherit}
 .en-er{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px;text-align:left}
+.bad{align-self:center;margin:2px -12px;max-width:none;text-align:center}.bad small{display:block;color:var(--m);font-size:10px;line-height:1;margin-bottom:3px}.bad .bf{margin:0 auto;overflow:hidden;border-radius:6px}.bad iframe{border:0;display:block;transform-origin:0 0}
 </style></head><body data-v="h">
 <div id="prog"></div><header><button class="ic" onclick="tgMenu('nav')" aria-label="menu">☰</button><b id="hdName"></b></header><div id="mDot" class="mn"></div><div id="mNav" class="mn" style="left:12px;right:auto"></div>
 <div class="poster" id="hero" data-v="h"></div>
@@ -285,6 +286,11 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 <nav id="bnav" aria-label="মূল মেনু"><div class="nbg" aria-hidden="true"><i class="nl"></i><i class="nc"><svg viewBox="0 0 176 49" preserveAspectRatio="none"><path class="f" d="M0 .5H6C38 .5 44 40 70 40H106C132 40 138 .5 170 .5H176V49H0Z"/><path class="s" d="M0 .5H6C38 .5 44 40 70 40H106C132 40 138 .5 170 .5H176"/></svg></i><i class="nr"></i></div><button data-go="h" aria-label="হোম"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>হোম</span></button><button data-go="t" aria-label="টুর্নামেন্ট"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13v4M10 17h4M8.5 20h7"/></svg><span>টুর্নামেন্ট</span></button><span class="bsp"><small>WhatsApp গ্রুপ</small></span><a id="bwa" class="wab" role="button" tabindex="0" aria-label="আমাদের WhatsApp গ্রুপে যোগ দিন" onclick="bwaGo(event)"></a><button data-go="m" aria-label="সদস্য"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14c2.7.2 4.5 1.9 4.5 4.5"/></svg><span>সদস্য</span></button><button data-go="a" aria-label="সহকারী বট"><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.2" cy="13" r="1.1" fill="currentColor"/><circle cx="14.8" cy="13" r="1.1" fill="currentColor"/><path d="M9.5 16.2h5"/><path d="M2.5 12v3.5M21.5 12v3.5"/></svg><span id="navBotL">সহকারী</span></button></nav>
 <footer id="ft" data-v="h"></footer>
 
+<!-- বট চ্যাটের বিজ্ঞাপন: দর্শক ২টি প্রশ্ন করার পর ৩য় প্রশ্নের উত্তরের সাথে ৩৫০×৫০ ব্যানার আসে।
+     নিচের template-এর ভেতরে আপনার বিজ্ঞাপনের কোড বসান। খালি থাকলে কিছুই দেখাবে না (?ads=1 দিলে প্রিভিউ)। -->
+<template id="botAdCode" data-w="350" data-h="50">
+<script data-cfasync="false" src="https://czernik.org/14/4581b41e10dd05dfc40a935bac2efa3a"></script>
+</template>
 <template id="popCode" data-w="320" data-h="50">
 <script>
   atOptions = {
@@ -1455,16 +1461,15 @@ function mountAds(){const v=document.body.dataset.v;["ad0","ad1","ad2","ad3","ad
 function navTo(v,keep){if(!VH[v])v="h";document.body.dataset.v=v;document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.go==v));if(v=="t")tourRender();if(v=="m"){memLoad();memRender()}if(v=="a")aboutRender();mountAds();if(v=="h"){const s=$("slider");if(s&&s.onscroll)s.onscroll()}if(!keep)scrollTo({top:0})}
 function viewInit(){document.querySelectorAll("#bnav button").forEach(b=>b.onclick=()=>{const h=VH[b.dataset.go];if(location.hash=="#"+h)navTo(b.dataset.go);else location.hash=h});addEventListener("hashchange",()=>navTo(vFromHash()));navTo(vFromHash(),true)}
 try{viewInit()}catch(e){}try{entryInit()}catch(e){}try{memLoad()}catch(e){}try{fillThumbs()}catch(e){}
-// ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, প্রতি সেশনে একবার (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
+// ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, পেজ রিফ্রেশ করলে আবার আসে (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
 function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;if(!popOk())return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
- try{if(!pv&&sessionStorage.getItem("etpop"))return}catch(e){}
- P._d=1;const box=$("popBox");
+  P._d=1;const box=$("popBox");
  if(code){const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+(+T.dataset.w||320)+"px;height:"+(+T.dataset.h||50)+"px";f.setAttribute("scrolling","no");
   f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';box.appendChild(f)}
  else box.innerHTML='<div style="color:var(--m);font-size:12px;border:1.5px dashed var(--line);border-radius:10px;padding:14px;width:100%;text-align:center">📢 পপ-আপ বিজ্ঞাপন · Banner 320×50</div>';
  P.style.display="block";POPN++;void P.offsetWidth;P.classList.add("on");
- $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600);if(!pv)try{sessionStorage.setItem("etpop","1")}catch(e){}}}
+ $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600)}}
 function bwaGo(e){if(e){e.stopPropagation();e.preventDefault()}let u=String(((S.ft||{}).wg)||"").trim();if(!u){toast("WhatsApp গ্রুপের লিংক এখনো যোগ করা হয়নি");return}if(!/^https?:/i.test(u))u="https://"+u;window.open(u,"_blank","noopener")}
 try{$("bwa").innerHTML=WAI}catch(e){}
 // ---- অ্যাপ (PWA): হোম স্ক্রিনে ইনস্টল ----
@@ -1482,7 +1487,7 @@ window.addEventListener("appinstalled",()=>{_ip=null;instHide();toast("✅ অ�
 if(isIos()&&!isStd())setTimeout(()=>instBar("<b>অ্যাপ হিসেবে রাখুন</b><br><span style=\"color:var(--m)\">Safari শেয়ার ➜ Add to Home Screen</span>",0),8000);
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // ---- সহকারী বট: অ্যাডমিনের শেখানো প্রশ্ন-উত্তর + সাইটের লাইভ তথ্য থেকে উত্তর দেয় ----
-var BOT={msgs:[]};
+var BOT={msgs:[],n:0};
 const BSTOP=new Set("কি কী এই এর আছে আছেন হয় হয়ে না আমি আপনি আমার আমাদের আপনাদের করে হবে যায় জন্য থেকে এবং ও তো কিছু বলুন জানাবেন প্লিজ জানতে চাই চাইছি দিন একটু the is are a an of to in please".split(" "));
 function botNorm(t){return String(t||"").toLowerCase().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[\u200c\u200d]/g,"").replace(/[^\p{L}\p{M}\p{N}\s]/gu," ").replace(/\s+/g," ").trim()}
 "ami amar apni apnar ki kono ache achhe achen hobe hobo hoy hoi na er ta to amake bolo bolun jante chai jani plz pls kore korbo korte dao den daw dibo hole holo hote hoite hoyeche করবো করব করতে করি দাও দেন দিবেন ছিল ছিলো ছিলেন হলে হলো".split(" ").forEach(w=>BSTOP.add(w));
@@ -1569,13 +1574,29 @@ function botReply(q){const r=botScore(q),b=S.bot||{},top=r[0],sec=r[1]?r[1][0]:0
  const sug=[],seen=new Set();r.forEach(x=>{const d=x[1],lb=d.k=="live"?d.lb:d.k=="kb"?String(d.q).replace(/\s+/g," ").slice(0,48)+(String(d.q).length>48?"…":""):d.q;if(x[0]>=.28&&lb&&!seen.has(lb)&&sug.length<3){seen.add(lb);sug.push(lb)}});
  if(sug.length)return{t:"ঠিক বুঝতে পারিনি। আপনি কি এগুলোর কোনটা জানতে চাইছেন?",sug:sug,sc:top?top[0]:0};
  return{t:b.f||"দুঃখিত, এই প্রশ্নের উত্তর আমার জানা নেই।",btn:botWa(q),sc:0}}
-function botDraw(){const M=$("botMsgs");if(!M)return;M.innerHTML="";BOT.msgs.forEach(m=>{const d=document.createElement("div");d.className="bt "+(m.r=="u"?"u":"b")+(m.ty?" ty":"");if(m.r=="u")d.textContent=m.t;else if(m.ty)d.textContent="• • •";else{d.innerHTML=botFmt(m.t);if(m.btn){const a=document.createElement("a");a.className="bb";a.href=m.btn.u;a.target="_blank";a.rel="noopener";a.textContent=m.btn.l;d.appendChild(a)}(m.sug||[]).forEach(q=>{const b=document.createElement("button");b.className="bs";b.textContent="❓ "+q;b.onclick=()=>botAskQ(q);d.appendChild(b)})}M.appendChild(d)});M.scrollTop=M.scrollHeight}
+function botMsgEl(m){const d=document.createElement("div");d.className="bt "+(m.r=="u"?"u":"b")+(m.ty?" ty":"");if(m.r=="u")d.textContent=m.t;else if(m.ty)d.textContent="• • •";else{d.innerHTML=botFmt(m.t);if(m.btn){const a=document.createElement("a");a.className="bb";a.href=m.btn.u;a.target="_blank";a.rel="noopener";a.textContent=m.btn.l;d.appendChild(a)}(m.sug||[]).forEach(q=>{const b=document.createElement("button");b.className="bs";b.textContent="❓ "+q;b.onclick=()=>botAskQ(q);d.appendChild(b)})}return d}
+// ৩৫০×৫০ বিজ্ঞাপনের সারি; ছোট স্ক্রিনে মাপ অনুযায়ী ছোট হয়ে বসে। কোড না থাকলে null (?ads=1 দিলে প্রিভিউ বক্স)
+function botAdEl(M){const T=$("botAdCode"),pv=/[?&]ads=1(&|$)/.test(location.search),code=T?T.innerHTML.trim():"";if(!code&&!pv)return null;
+ const w=(T&&+T.dataset.w)||350,h=(T&&+T.dataset.h)||50,k=Math.min(1,((M.clientWidth||w)+24)/w);
+ const r=document.createElement("div");r.className="bad";const l=document.createElement("small");l.textContent="বিজ্ঞাপন";r.appendChild(l);
+ const bx=document.createElement("div");bx.className="bf";bx.style.cssText="width:"+Math.floor(w*k)+"px;height:"+Math.ceil(h*k)+"px";
+ if(code){const f=document.createElement("iframe");f.style.cssText="width:"+w+"px;height:"+h+"px;transform:scale("+k+")";f.setAttribute("scrolling","no");
+  f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';bx.appendChild(f)}
+ else bx.innerHTML='<div style="color:var(--m);font-size:12px;border:1.5px dashed var(--line);border-radius:8px;height:100%;display:flex;align-items:center;justify-content:center">📢 Banner 350×50</div>';
+ r.appendChild(bx);return r}
+// বিজ্ঞাপন সারি একবার বসলে আর সরানো/রিলোড হয় না; বাকি বার্তা তার আগে-পরে সাজানো হয়
+function botDraw(){const M=$("botMsgs");if(!M)return;
+ const ads=new Set(BOT.msgs.map(m=>m._e).filter(Boolean));[].slice.call(M.children).forEach(c=>{if(!ads.has(c))c.remove()});
+ let ref=null;for(let i=BOT.msgs.length-1;i>=0;i--){const m=BOT.msgs[i];let el;
+  if(m.r=="a"){el=m._e||(m._e=botAdEl(M));if(!el)continue;if(el.parentNode===M){ref=el;continue}}else el=botMsgEl(m);
+  M.insertBefore(el,ref);ref=el}
+ M.scrollTop=M.scrollHeight}
 function botCtx(){const b=S.bot||{},L=[];botLive().forEach(d=>{if(!d.lb)return;let a="";try{a=typeof d.a=="function"?d.a():d.a}catch(e){}if(a)L.push("## "+d.lb+"\n"+a)});(b.qa||[]).forEach(e=>{if(e&&e.a)L.push("## "+String(e.q||"").split(/\n|\|/)[0]+"\n"+e.a)});if(b.kb)L.push("## সাধারণ তথ্য\n"+b.kb);return L.join("\n\n").slice(0,7000)}
 async function botAI(q,url){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000),h=BOT.msgs.filter(m=>!m.ty&&m.t).slice(-7,-1).map(m=>({r:m.r=="u"?"user":"assistant",c:String(m.t).slice(0,300)}));const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:q,ctx:botCtx(),h:h,n:(S.bot&&S.bot.n)||"সহকারী"}),signal:ctl.signal});clearTimeout(tm);if(!res.ok)return null;const j=await res.json();return j&&j.a?String(j.a).slice(0,1500):null}catch(e){return null}}
 function botAskQ(q){BOT.msgs.push({r:"u",t:q});BOT.msgs.push({r:"b",ty:1});botDraw();
  setTimeout(async()=>{let a;try{a=botReply(q);if(!a.direct&&BOT.prev&&botTok(q).length<=3){const b2=botReply(BOT.prev+" "+q);if(b2.direct)a=b2}
   const ai=String((S.bot&&S.bot.ai)||"").trim();if(/^https:\/\//i.test(ai)&&(!a.direct||(a.sc||0)<.75)){const x=await botAI(q,ai);if(x)a={t:x,direct:1,sc:1}}}catch(e){a={t:"একটু সমস্যা হয়েছে, আবার চেষ্টা করুন।"}}
-  BOT.msgs.pop();BOT.msgs.push({r:"b",t:a.t,btn:a.btn,sug:a.sug});BOT.prev=q;botDraw()},420)}
+  BOT.msgs.pop();BOT.msgs.push({r:"b",t:a.t,btn:a.btn,sug:a.sug});BOT.n=(BOT.n||0)+1;if(BOT.n>=3&&!BOT.adDone&&!popBusy()){BOT.adDone=1;BOT.msgs.push({r:"a"})}BOT.prev=q;botDraw()},420)}
 function botSend(){const i=$("botIn");if(!i)return;const v=i.value.trim().slice(0,200);if(!v)return;i.value="";botAskQ(v)}
 function botMount(){const E=$("botBox");if(!E)return;const b=S.bot||{},n=esc(b.n||"সহকারী"),qa=(b.qa||[]).map(e=>String(e&&e.q||"").split(/\n|\|/)[0].trim()).filter(Boolean).slice(0,3),ch=qa.concat(["চলমান টুর্নামেন্ট কোনটা?","কীভাবে সদস্য হবো?","যোগাযোগ নম্বর কী?"]).slice(0,5);
  {const l=$("navBotL");if(l)l.textContent=(b.n||"সহকারী").slice(0,10)}
