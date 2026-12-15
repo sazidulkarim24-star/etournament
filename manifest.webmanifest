@@ -1,7 +1,7 @@
 {
  "id": "./",
  "name": "E Tournament Council",
- "short_name": "E Tournament",
+ "short_name": "ETCB",
  "description": "ই-ফুটবল টুর্নামেন্ট, ফলাফল ও সদস্য",
  "lang": "bn",
  "start_url": "./",
@@ -24,7 +24,7 @@
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
