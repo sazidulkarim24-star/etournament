@@ -160,7 +160,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .en-c{width:min(360px,100%);box-sizing:border-box;background:var(--card);color:var(--t);border:1px solid var(--line);border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);margin:auto}
 .en-e{font-size:56px;line-height:1;font-style:italic;font-weight:900;color:var(--g)}.en-t{font-weight:800;letter-spacing:1px;margin:4px 0 10px}.en-c p{color:var(--m);line-height:1.7;margin:0 0 14px;font-size:14px}
 .en-b{display:block;width:100%;box-sizing:border-box;padding:14px;margin:10px 0 0;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--t);font:inherit;font-weight:700;font-size:16px;text-align:center}.en-b.p{background:var(--g);color:#000;border-color:var(--g)}[data-lt] .en-b.p{color:#fff}
-.en-c label{display:block;text-align:left;font-size:13px;color:var(--m);margin:12px 2px 4px}.en-c input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--t);font:inherit}
+.en-c label{display:block;text-align:left;font-size:13px;color:var(--m);margin:12px 2px 4px}.en-c input,.en-c select{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--t);font:inherit}
 .en-er{color:#ff6b6b;font-size:13px;min-height:18px;margin-top:8px;text-align:left}
 .bad{align-self:center;margin:2px -12px;max-width:none;text-align:center}.bad small{display:block;color:var(--m);font-size:10px;line-height:1;margin-bottom:3px}.bad .bf{margin:0 auto;overflow:hidden;border-radius:6px}.bad iframe{border:0;display:block;transform-origin:0 0}
 .bot-h{display:flex;gap:11px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,var(--gl),transparent 85%),var(--card)}
@@ -281,6 +281,16 @@ body[data-v="h"] .champ{animation:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 body[data-v="h"] .ad{margin-top:20px;margin-bottom:20px}
 body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-top:8px}
 </style>
+<style>
+/* জয়ী দলের ছবি: ঘুরন্ত রঙিন রিং ও দপদপে আভা */
+.lg2.win{isolation:isolate}
+@media (prefers-reduced-motion:no-preference){
+.lg2.win{animation:winGlow 1.8s ease-out infinite}
+.lg2.win::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(var(--g),transparent 28%,var(--g) 55%,transparent 82%,var(--g));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:winSpin 2.2s linear infinite}
+@keyframes winSpin{to{transform:rotate(360deg)}}
+@keyframes winGlow{0%{box-shadow:0 0 0 0 var(--g)}70%,100%{box-shadow:0 0 0 12px transparent}}
+}
+</style>
 </head><body data-v="h">
 <!-- অ্যাপ খোলার সময় ঘুরন্ত E (শুধু অ্যাপে) -->
 <style>#boot{display:none;position:fixed;inset:0;z-index:2147483647;background:#000;align-items:center;justify-content:center;transition:opacity .35s}html.boot #boot{display:flex}#boot img{width:88px;height:88px;animation:bootSpin 1.1s linear infinite}@keyframes bootSpin{to{transform:rotate(360deg)}}</style>
@@ -300,19 +310,6 @@ body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-to
 <div class="poster" id="hero" data-v="h"></div>
 <div id="tick" class="tick" data-v="h"></div>
 <div id="rec" class="rec" style="display:none" data-v="h"></div>
-<div class="ad" id="ad0" data-v="h" data-n="বিজ্ঞাপন ০ · Banner 300×250 (চলমান টুর্নামেন্টের আগে)"></div>
-<template id="ad0Code" data-w="300" data-h="250">
-<script>
-  atOptions = {
-    'key' : '52950c86da2537354b12dac81d576cd1',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/52950c86da2537354b12dac81d576cd1"></script>
-</template>
 <h2 id="runH" data-v="h">চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs" data-v="h"></div>
 <div class="slider" id="slider" data-v="h"></div><p class="hint" id="ptRule" data-v="h"></p>
@@ -621,7 +618,7 @@ function memOpen(i){const m=MEMS()[i];if(!m)return;const pinned=memPinGet()==Str
  const lad=[{ic:"🎮",l:1,s:"গ্রুপ"}].concat(STG).map(x=>`<div class="pf-s${p&&lv>=x.l?" on":""}"><span>${x.ic}</span>${x.s}</div>`).join("");
  const tile=(ic,t,d,on,cl)=>`<div class="pf-b${on?" on":""}" style="--c:${cl}"><i>${on?ic:"🔒"}</i><b>${t}</b><em>${d}</em></div>`;
  const grid=TI.map(x=>tile(x.ic,x.n,x.d,p>=x.at,x.col)).join("")+STG.map(x=>tile(x.ic,x.n,x.d,lv>=x.l&&!!p,x.l==6?"#ffd400":x.l==5?"#cfd8dc":x.l==4?"#cd7f32":"var(--g)")).join("");
- openMod("সদস্য প্রোফাইল",`<div class="pf-hero" style="--c:${col}"><div class="pf-av">${mAv(m,108)}<div class="pf-tb">${cur?cur.ic:"🎮"}</div></div><div class="pf-nm">${esc(m.n)}</div><div style="display:inline-block;margin:4px 0;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--t);font-size:14px;max-width:100%;overflow-wrap:anywhere">🎮 আইডি নাম: <b>${esc(kidOf(m)||"—")}</b></div>${memNow(m)}<span class="pf-pill">${cur?cur.n+" · লেভেল "+bn(TI.indexOf(cur)+1):"নতুন সদস্য"}</span>
+ openMod("সদস্য প্রোফাইল",`<div class="pf-hero" style="--c:${col}"><div class="pf-av">${mAv(m,108)}<div class="pf-tb">${cur?cur.ic:"🎮"}</div></div><div class="pf-nm">${esc(m.n)}</div><div style="display:inline-block;margin:4px 0;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--t);font-size:14px;max-width:100%;overflow-wrap:anywhere">🎮 আইডি নাম: <b>${esc(kidOf(m)||"—")}</b></div>${memDept(m)}${memNow(m)}<span class="pf-pill">${cur?cur.n+" · লেভেল "+bn(TI.indexOf(cur)+1):"নতুন সদস্য"}</span>
 <div class="pf-st"><div><b>${bn(p)}</b><span>টুর্নামেন্ট</span></div><div><b style="font-size:${best.length>9?13:16}px;padding:3px 0">${best}</b><span>সেরা অর্জন</span></div><div><b>${bn(c)}</b><span>🏆 শিরোপা</span></div></div></div>
 <button class="btn" style="width:100%;margin-top:12px;padding:13px;${pinned?"background:var(--card);color:var(--t);border:1px solid var(--line)":""}" onclick="memPin(${i})">${pinned?"📍 পিন সরান":"📌 এটাই আমার নাম, পিন করুন"}</button>
 <div class="pf-card" style="--c:${col}"><div class="pf-h">📈 লেভেল অগ্রগতি</div>${prog}<div class="pf-bar"><i style="width:${p?pct:0}%"></i></div>${hint?`<div style="font-size:12px;color:var(--m);margin-top:9px">${hint}</div>`:""}</div>
@@ -646,8 +643,33 @@ function aboutRender(){const E=$("vA");if(!E)return;E.innerHTML=`<div id="botBox
 function aboutOpen(){try{closeMenu()}catch(e){}openMod("ℹ️ পরিচিতি",aboutHTML());try{ftRender()}catch(e){}try{mountAds()}catch(e){}}
 // ---- ঢোকার আগের পপ-আপ: "সদস্য হোন" / "ভিজিটর হিসেবে" ----
 // সদস্য আবেদন জমা দিলে (এই ডিভাইসে) আর কখনো দেখায় না; ভিজিটর হলে পরের বার (নতুন ভিজিটে) আবার দেখায়
+// ---- "সদস্য হোন": অ্যাডমিন যা বদলাতে পারেন (চালু/বন্ধ, লেখা, ঘর, বিভাগ) ----
+const JND={n:{l:"আপনার নাম",on:1,rq:1},k:{l:"Konami ID",on:1,rq:1},w:{l:"মোবাইল / WhatsApp নম্বর",on:1,rq:1},p:{l:"আপনার ছবি",on:1,rq:1},b:{l:"বিভাগ",on:0,rq:0}};
+const DIVS=["ঢাকা","চট্টগ্রাম","রাজশাহী","খুলনা","বরিশাল","সিলেট","রংপুর","ময়মনসিংহ"];
+function divOpts(cur){cur=String(cur||"");return `<option value="">${esc(JN().f.b.l)} বাছুন</option>`+(cur&&DIVS.indexOf(cur)<0?`<option value="${esc(cur)}" selected>${esc(cur)}</option>`:"")+DIVS.map(d=>`<option value="${d}"${d==cur?" selected":""}>${d}</option>`).join("")}
+function JN(){const c=(S.cfg&&S.cfg.jn)||{},f={};for(const k in JND)f[k]=Object.assign({},JND[k],(c.f||{})[k]);f.n.on=1;f.n.rq=1;return{on:!(c.on===0||c.on===false),t:String(c.t||"").trim()||"সদস্য হোন",ds:String(c.ds||"").trim(),f}}
+function jnSet(k,v){const c=S.cfg=S.cfg||{},j=c.jn=c.jn||{};if(k.indexOf(".")<0)j[k]=v;else{const a=k.split(".");j.f=j.f||{};(j.f[a[0]]=j.f[a[0]]||{})[a[1]]=v}save()}
+function jnAdmHTML(){const J=JN(),F=J.f,ck=(k,key,t)=>`<label style="display:flex;gap:4px;align-items:center;font-size:13px"><input type="checkbox" ${F[k][key]?"checked":""} onchange="jnSet('${k}.${key}',this.checked?1:0)">${t}</label>`,
+ row=(k,nm)=>`<div style="margin:10px 0 4px;font-size:13px;font-weight:700">${nm}</div><div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><input type="text" style="flex:1 1 150px" maxlength="40" value="${esc(F[k].l)}" onchange="jnSet('${k}.l',this.value.trim()||JND.${k}.l)">${k=="n"?'<span class="hint" style="margin:0">সবসময় থাকবে</span>':ck(k,"on","দেখান")+ck(k,"rq","আবশ্যক")}</div>`;
+ return `<details class="card" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:800;font-size:16px">🏅 “${esc(J.t)}” সেটিং ${J.on?"· ✅ চালু":"· ⛔ বন্ধ"}</summary>
+<label style="display:flex;gap:8px;align-items:center;margin:12px 0 4px"><input type="checkbox" ${J.on?"checked":""} onchange="jnSet('on',this.checked?1:0)"><span>নতুন সদস্য নেওয়া চালু (বন্ধ করলে মেনু থেকে সরে যায়)</span></label>
+<div style="margin:10px 0 4px;font-size:13px;font-weight:700">বাটন ও শিরোনামের লেখা</div><input type="text" maxlength="30" value="${esc(J.t)}" placeholder="সদস্য হোন" onchange="jnSet('t',this.value.trim())">
+<div style="margin:10px 0 4px;font-size:13px;font-weight:700">ফর্মের উপরের ছোট বার্তা (ফাঁকা রাখলে আগেরটাই)</div><textarea rows="2" maxlength="200" style="width:100%;box-sizing:border-box;font:inherit;border-radius:10px;padding:8px" onchange="jnSet('ds',this.value.trim())">${esc(J.ds)}</textarea>
+${row("n","১) নাম")}${row("k","২) Konami ID / আইডি নাম")}${row("w","৩) মোবাইল / WhatsApp নম্বর")}${row("p","৪) ছবি")}${row("b","৫) বিভাগ — ৮টি বিভাগ থেকে বাছাই (শুধু অ্যাডমিন দেখবেন)")}
+<div class="hint" style="margin:10px 0 0">বদলানোর পর <strong>📤 প্রকাশ করুন</strong> চাপুন। ছবি শুধু অটো নিবন্ধন (Google Script) চালু থাকলে নেওয়া হয়। Konami ID বা নম্বর বন্ধ রাখলে, কিংবা বিভাগ চালু করলে নিচের <strong>সেটআপের ধাপ</strong> থেকে নতুন স্ক্রিপ্ট কপি করে Apps Script-এ বসিয়ে <strong>Deploy → Manage deployments → ✏️ → New version</strong> করুন।</div></details>`}
+function entryForm(reg){const J=JN(),F=J.f,lb=(k,id)=>`<label for="${id}">${esc(F[k].l)}${F[k].rq?" *":""}</label>`;
+ const note=reg?"সবাই আপনার নাম"+(F.p.on?", ছবি":"")+(F.k.on?" ও আইডি নাম":"")+" দেখবে।"+(F.w.on?" টুর্নামেন্টে খেললে আপনার WhatsApp নম্বর প্রতিপক্ষের জন্য দেখা যাবে।":"")+(F.b.on?" "+F.b.l+" শুধু অ্যাডমিন দেখবেন।":""):"আপনার তথ্য শুধু অ্যাডমিনের কাছে WhatsApp-এ যাবে। ছবি আলাদাভাবে ওই চ্যাটেই পাঠিয়ে দিন।";
+ return `<div class="en-c"><b style="font-size:19px">🏅 ${esc(J.t)}</b><div style="color:var(--m);font-size:13px;margin-top:4px">${esc(J.ds)||(reg?"নিচের তথ্য দিলেই আপনার নাম সদস্য তালিকায় যুক্ত হয়ে যাবে।":"নিচের তথ্য দিন। অ্যাডমিন যাচাই করে আপনাকে সদস্য তালিকায় যুক্ত করবেন।")}</div>`
+ +lb("n","enN")+'<input id="enN" type="text" maxlength="60" autocomplete="name">'
+ +(F.k.on?lb("k","enK")+'<input id="enK" type="text" maxlength="30" autocomplete="off">':"")
+ +(F.w.on?lb("w","enW")+'<input id="enW" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">':"")
+ +(F.b.on?lb("b","enD")+'<select id="enD">'+divOpts("")+'</select>':"")
+ +(reg&&F.p.on?lb("p","enP")+'<div style="display:flex;align-items:center;gap:12px"><div id="enPv" style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--line);display:none;flex:none"></div><button type="button" class="en-b" style="margin:0;flex:1;padding:12px" onclick="enPick()">আপনার ছবি দিন</button><input id="enP" type="file" accept="image/*" style="display:none" onchange="cropOpen(this)"></div>':"")
+ +(reg?'<input id="enH" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':"")
+ +`<div class="en-er" id="enE"></div><button class="en-b p" id="enB" onclick="entrySubmit()">✅ জমা দিন</button><button class="en-b" onclick="entryClose()">✕ বন্ধ করুন</button><div style="color:var(--m);font-size:12px;margin-top:10px;line-height:1.6">${esc(note)}</div></div>`}
+function memDept(m){if(!loggedIn)return"";const a=(AUTO.adm||[]).find(x=>"a"+x.id===String(m.id)),b=a&&a.b;return b?`<div style="display:inline-block;margin:2px 0 4px;padding:4px 12px;border:1px dashed var(--line);border-radius:999px;background:var(--card);color:var(--t);font-size:13px">🏷️ ${esc(JN().f.b.l)}: <strong>${esc(b)}</strong> <span style="font-size:11px;color:var(--m)">(শুধু অ্যাডমিন দেখছেন)</span></div>`:""}
 function entryInit(){const O=$("ent");if(!O)return;if(/[?&]entry=1(&|$)/.test(location.search))mJoin()}
-function mJoin(){try{closeMenu()}catch(e){}const O=$("ent");if(!O)return;{const p=$("pop"),d=$("dad");if(d&&d.style.display==="flex")return;if(p&&p.style.display==="block"){p.classList.remove("on");p.style.display="none";const b=$("popBox");if(b)b.innerHTML=""}}entryView("f");O.style.display="flex";document.body.style.overflow="hidden"}
+function mJoin(){try{closeMenu()}catch(e){}const O=$("ent");if(!O)return;if(!JN().on){toast("এই মুহূর্তে নতুন সদস্য নেওয়া বন্ধ আছে");return}{const p=$("pop"),d=$("dad");if(d&&d.style.display==="flex")return;if(p&&p.style.display==="block"){p.classList.remove("on");p.style.display="none";const b=$("popBox");if(b)b.innerHTML=""}}entryView("f");O.style.display="flex";document.body.style.overflow="hidden"}
 function entryClose(){const O=$("ent");O.style.display="none";document.body.style.overflow=""}
 function entryVisitor(){try{sessionStorage.setItem("etvs","1")}catch(e){}entryClose()}
 const DEFREG="https://script.google.com/macros/s/AKfycbyZeGwG2UwXuHv0s0anwsVI5BZKwWB3DM1UAry0KPxxO-tSSKDF6adcOFvQ4mDPryJN/exec";const REGU=()=>((S&&S.cfg&&S.cfg.reg)||DEFREG);// ---- সদস্য নিবন্ধনে ছবি ক্রপ: টেনে সরান + জুম, ২৫৬×২৫৬ পরিষ্কার ছবি ----
@@ -676,28 +698,29 @@ function cropUI(im,cb){const V=280,W=im.naturalWidth||im.width,H=im.naturalHeigh
  sl.oninput=()=>{z=+sl.value;draw()};
  $("crpNo").onclick=()=>d.remove();
  $("crpOk").onclick=()=>{const o=document.createElement("canvas");o.width=o.height=256;paint(o.getContext("2d"),256/V);const r=encPhoto(o);d.remove();if(cb){cb(r);return}_enCrop=r;enPv();const E=$("enE");if(E)E.textContent=""}}
-let _ev="";function entryRefresh(){const O=$("ent");if(!O||O.style.display!=="flex")return;if(_ev=="a")entryView("a");else if(_ev=="f"){const g=i=>($(i)||{}).value||"",n=g("enN"),k=g("enK"),w=g("enW");entryView("f");if($("enN"))$("enN").value=n;if($("enK"))$("enK").value=k;if($("enW"))$("enW").value=w}}
+let _ev="";function entryRefresh(){const O=$("ent");if(!O||O.style.display!=="flex")return;if(_ev=="a")entryView("a");else if(_ev=="f"){const g=i=>($(i)||{}).value||"",n=g("enN"),k=g("enK"),w=g("enW"),d=g("enD");entryView("f");if($("enN"))$("enN").value=n;if($("enK"))$("enK").value=k;if($("enW"))$("enW").value=w;if($("enD"))$("enD").value=d}}
 function entryView(v,url){_ev=v;setTimeout(enPv,0);const O=$("ent"),c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},nm=esc(c.n1||"E TOURNAMENT")+" "+esc(c.n2||"COUNCIL"),reg=!!REGU();
- if(v=="f")O.innerHTML=`<div class="en-c"><b style="font-size:19px">🏅 সদস্য হোন</b><div style="color:var(--m);font-size:13px;margin-top:4px">${reg?"নিচের তথ্য দিলেই আপনার নাম সদস্য তালিকায় যুক্ত হয়ে যাবে।":"নিচের তথ্য দিন। অ্যাডমিন যাচাই করে আপনাকে সদস্য তালিকায় যুক্ত করবেন।"}</div><label for="enN">আপনার নাম *</label><input id="enN" type="text" maxlength="60" autocomplete="name"><label for="enK">Konami ID *</label><input id="enK" type="text" maxlength="30" autocomplete="off"><label for="enW">মোবাইল / WhatsApp নম্বর *</label><input id="enW" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">${reg?'<label for="enP">আপনার ছবি *</label><div style="display:flex;align-items:center;gap:12px"><div id="enPv" style="width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--line);display:none;flex:none"></div><button type="button" class="en-b" style="margin:0;flex:1;padding:12px" onclick="enPick()">আপনার ছবি দিন</button><input id="enP" type="file" accept="image/*" style="display:none" onchange="cropOpen(this)"></div><input id="enH" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">':""}<div class="en-er" id="enE"></div><button class="en-b p" id="enB" onclick="entrySubmit()">✅ জমা দিন</button><button class="en-b" onclick="entryClose()">✕ বন্ধ করুন</button><div style="color:var(--m);font-size:12px;margin-top:10px;line-height:1.6">${reg?"সবাই শুধু আপনার নাম ও ছবি দেখবে। Konami ID ও নম্বর আপনি লিখে দিলেও সাইটে দেখানো হয় না।":"আপনার তথ্য শুধু অ্যাডমিনের কাছে WhatsApp-এ যাবে। ছবি আলাদাভাবে ওই চ্যাটেই পাঠিয়ে দিন।"}</div></div>`;
+ if(v=="f")O.innerHTML=entryForm(reg);
  else if(v=="r"){const T={ok:["🎉","আপনি এখন সদস্য!","আপনার নাম সদস্য তালিকায় যুক্ত হয়ে গেছে।"],dup:["✅","আগেই নিবন্ধিত","এই Konami ID বা নম্বর দিয়ে আগেই নিবন্ধন হয়েছে, আবার করতে হবে না।"],pend:["✅","আবেদন জমা হয়েছে","অ্যাডমিন অনুমোদন দিলে আপনার নাম সদস্য তালিকায় আসবে।"]}[url]||[];
   O.innerHTML=`<div class="en-c"><div style="font-size:48px">${T[0]}</div><b style="font-size:19px">${T[1]}</b><p style="margin-top:8px">${T[2]}</p>${url=="ok"?`<button class="en-b p" onclick="entryClose();location.hash='#members'">👥 সদস্য তালিকা দেখুন</button>`:""}<button class="en-b" onclick="entryClose()">ওয়েবসাইটে ঢুকুন</button></div>`}
  else if(v=="d")O.innerHTML=`<div class="en-c"><div style="font-size:48px">✅</div><b style="font-size:19px">আবেদন তৈরি হয়েছে</b><p style="margin-top:8px">WhatsApp খুললে শুধু <b>Send</b> চাপুন। অ্যাডমিন যাচাই করে আপনাকে সদস্য হিসেবে যুক্ত করবেন।</p><a class="en-b p" style="text-decoration:none" href="${esc(url||"#")}" target="_blank" rel="noopener">💬 আবার খুলুন</a><button class="en-b" onclick="entryClose()">ওয়েবসাইটে ঢুকুন</button></div>`;
- else O.innerHTML=`<div class="en-c"><div class="en-e">${esc((c.n1||"E")[0])}</div><div class="en-t">${nm}</div><p>স্বাগতম! সদস্য হলে টুর্নামেন্টে অংশ নেওয়া, ব্যাজ ও স্বীকৃতির সুযোগ পাবেন।</p><button class="en-b p" onclick="entryView('f')">🏅 সদস্য হোন</button><button class="en-b" onclick="entryVisitor()">👀 ভিজিটর হিসেবে</button></div>`}
-async function entrySubmit(){const n=$("enN").value.trim(),k=$("enK").value.trim(),w=$("enW").value.trim(),E=$("enE");
+ else O.innerHTML=`<div class="en-c"><div class="en-e">${esc((c.n1||"E")[0])}</div><div class="en-t">${nm}</div><p>স্বাগতম! সদস্য হলে টুর্নামেন্টে অংশ নেওয়া, ব্যাজ ও স্বীকৃতির সুযোগ পাবেন।</p><button class="en-b p" onclick="entryView('f')">🏅 ${esc(JN().t)}</button><button class="en-b" onclick="entryVisitor()">👀 ভিজিটর হিসেবে</button></div>`}
+async function entrySubmit(){const F=JN().f,g=i=>(($(i)||{}).value||"").trim(),n=g("enN"),k=g("enK"),w=g("enW"),b=g("enD"),E=$("enE");
  if(n.length<2){E.textContent="আপনার নাম লিখুন।";return}
- if(nKid(k).length<6){E.textContent="সঠিক Konami ID দিন (কমপক্ষে ৬টি অক্ষর বা সংখ্যা)।";return}
- if(!waNum(w)){E.textContent="সঠিক মোবাইল / WhatsApp নম্বর দিন।";return}
- if(REGU()){if(!_enCrop){E.textContent="ছবি দেওয়া আবশ্যক। 'আপনার ছবি দিন' চেপে ছবি বেছে নিন।";return}return entryReg(n,k,w)}
+ if(F.k.on&&(F.k.rq||k)&&nKid(k).length<6){E.textContent="সঠিক "+F.k.l+" দিন (কমপক্ষে ৬টি অক্ষর বা সংখ্যা)।";return}
+ if(F.w.on&&(F.w.rq||w)&&!waNum(w)){E.textContent="সঠিক মোবাইল / WhatsApp নম্বর দিন।";return}
+ if(F.b.on&&F.b.rq&&!b){E.textContent=F.b.l+" বাছুন।";return}
+ if(REGU()){if(F.p.on&&F.p.rq&&!_enCrop){E.textContent="ছবি দেওয়া আবশ্যক। 'আপনার ছবি দিন' চেপে ছবি বেছে নিন।";return}return entryReg(n,k,w,b)}
  const f=S.ft||{},to=waNum(f.wa)||waNum(f.ph),em=String(f.em||"").trim();
  if(!to&&!em){E.textContent="অ্যাডমিনের যোগাযোগ নম্বর এখনো সেট করা নেই। পরে আবার চেষ্টা করুন।";return}
- const c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},msg="নতুন সদস্য আবেদন — "+(c.n1||"E TOURNAMENT")+" "+(c.n2||"COUNCIL")+"\nনাম: "+n+"\nKonami ID: "+k+"\nমোবাইল/WhatsApp: "+w+"\n(আমি আমার ছবি আলাদা পাঠাচ্ছি)";
+ const c=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"},msg="নতুন সদস্য আবেদন — "+(c.n1||"E TOURNAMENT")+" "+(c.n2||"COUNCIL")+"\nনাম: "+n+(k?"\nKonami ID: "+k:"")+(w?"\nমোবাইল/WhatsApp: "+w:"")+(b?"\n"+F.b.l+": "+b:"")+(F.p.on?"\n(আমি আমার ছবি আলাদা পাঠাচ্ছি)":"");
  const url=to?"https://wa.me/"+to+"?text="+encodeURIComponent(msg):"mailto:"+em+"?subject="+encodeURIComponent("নতুন সদস্য আবেদন")+"&body="+encodeURIComponent(msg);
  try{localStorage.setItem("etmem",JSON.stringify({n,t:Date.now()}))}catch(e){}
  entryView("d",url);window.open(url,"_blank","noopener")}
 // অটো নিবন্ধন: Sheet-এ জমা; সফল হলে (বা আগেই নিবন্ধিত থাকলে) এই ডিভাইসে আর পপ-আপ আসে না
-async function entryReg(n,k,w){const E=$("enE"),B=$("enB"),fail=m=>{E.textContent=m;B.disabled=false;B.textContent="✅ জমা দিন"};B.disabled=true;B.textContent="⏳ পাঠানো হচ্ছে…";E.textContent="";
+async function entryReg(n,k,w,b){const E=$("enE"),B=$("enB"),fail=m=>{E.textContent=m;B.disabled=false;B.textContent="✅ জমা দিন"};B.disabled=true;B.textContent="⏳ পাঠানো হচ্ছে…";E.textContent="";
  let u=_enCrop||"";
- const d={n,k,w,u,hk:keysOf({k,w}),hp:($("enH")||{}).value||""};
+ const d={n,k,w,b,u,hk:keysOf({k,w}),hp:($("enH")||{}).value||""};
  try{const r=await regSend(d);
   if(r&&(r.ok||r.dup)){try{localStorage.setItem("etmem",JSON.stringify({n,t:Date.now()}))}catch(e){}if(r.ok&&r.approved!==false)AUTO.list.unshift({id:"n"+Date.now(),n,u,hk:d.hk});entryView("r",r.dup?"dup":r.approved===false?"pend":"ok");memLoad(true);return}
   fail("জমা দেওয়া যায়নি। তথ্য ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।")}
@@ -716,10 +739,11 @@ function sh_() {
   var s = ss.getSheetByName(SHEET);
   if (!s) {
     s = ss.insertSheet(SHEET);
-    s.appendRow(['id', 'time', 'name', 'konami', 'mobile', 'photo', 'hk', 'status']);
+    s.appendRow(['id', 'time', 'name', 'konami', 'mobile', 'photo', 'hk', 'status', 'dept']);
     s.getRange('D:E').setNumberFormat('@');
     s.setFrozenRows(1);
   }
+  if (s.getLastColumn() < 9) s.getRange(1, 9).setValue('dept');
   return s;
 }
 
@@ -750,7 +774,7 @@ function admin_(d) {
   if (d.act === 'list') {
     var r = [];
     for (i = 1; i < v.length; i++) {
-      r.push({ id: String(v[i][0]), n: String(v[i][2]), k: String(v[i][3]), w: String(v[i][4]), u: String(v[i][5] || ''), st: String(v[i][7]), j: new Date(v[i][1]).getTime() });
+      r.push({ id: String(v[i][0]), n: String(v[i][2]), k: String(v[i][3]), w: String(v[i][4]), u: String(v[i][5] || ''), st: String(v[i][7]), b: String(v[i][8] || ''), j: new Date(v[i][1]).getTime() });
     }
     return out_({ ok: true, list: r });
   }
@@ -766,6 +790,7 @@ function admin_(d) {
         var u = String(d.u);
         if (u.length <= 40000 && u.indexOf('data:image/') === 0) s.getRange(row, 6).setValue(u);
       }
+      if (d.b !== undefined) s.getRange(row, 9).setValue(String(d.b).slice(0, 60));
       if (d.hk !== undefined) s.getRange(row, 7).setValue((d.hk || []).map(String).slice(0, 2).join(','));
       if (d.st !== undefined) s.getRange(row, 8).setValue(d.st === 'ok' ? 'ok' : 'hidden');
       return out_({ ok: true });
@@ -786,7 +811,8 @@ function doPost(e) {
     var k = String(d.k || '').trim().slice(0, 30);
     var w = String(d.w || '').trim().slice(0, 20);
     var u = String(d.u || '');
-    if (n.length < 2 || k.length < 6 || w.length < 10) return out_({ ok: false, err: 'invalid' });
+    var b = String(d.b || '').trim().slice(0, 60);
+    if (n.length < 2 || (k && k.length < 6) || (w && w.length < 10)) return out_({ ok: false, err: 'invalid' });
     if (u.length > 40000 || u.indexOf('data:image/') !== 0) u = '';
     var hk = (d.hk || []).map(String).slice(0, 2);
     var s = sh_(), v = s.getDataRange().getValues();
@@ -796,7 +822,7 @@ function doPost(e) {
         if (ex.indexOf(hk[j]) >= 0) return out_({ ok: false, dup: true });
       }
     }
-    s.appendRow([Utilities.getUuid().slice(0, 8), new Date(), n, k, w, u, hk.join(','), AUTO_APPROVE ? 'ok' : 'pending']);
+    s.appendRow([Utilities.getUuid().slice(0, 8), new Date(), n, k, w, u, hk.join(','), AUTO_APPROVE ? 'ok' : 'pending', b]);
     return out_({ ok: true, approved: AUTO_APPROVE });
   } catch (err) {
     return out_({ ok: false, err: 'server' });
@@ -1072,11 +1098,11 @@ function othBody(){othInit();const o=PS.o,B="padding:8px 12px;font-size:13px;",o
  const chips=Object.keys(OSP).map(id=>`<button class="btn" style="${B}${o.p==id?"":off}" onclick="othSet('${id}');psTab('oth')">${OSP[id].n}</button>`).join("");
  const f=(l,k,ph,h)=>`<div class="hint" style="margin:12px 0 4px">${l}</div><input type="text" style="${inpS}" maxlength="120" value="${esc(o[k]||"")}" placeholder="${ph}" oninput="PS.o.${k}=this.value">${h?`<div class="hint" style="margin:4px 0 0">${h}</div>`:""}`;
  const sw=o.p=="custom"?`<div class="hint" style="margin:12px 0 6px">মূল রং বেছে নিন</div><div style="display:flex;gap:10px;flex-wrap:wrap">${COL.map(c=>`<button onclick="PS.c='${c}';psTab('oth')" aria-label="${c}" style="width:38px;height:38px;border-radius:50%;background:${c};border:${PS.c==c?"4px solid var(--t)":"2px solid var(--line)"}"></button>`).join("")}</div>`:"";
- return `<div class="hint" style="margin:12px 0 6px">কীসের পোস্টার? (রং ও ডিজাইন নিজে থেকে মিলে যাবে)</div><div style="display:flex;gap:8px;flex-wrap:wrap">${chips}</div>${sw}
+ return `<div class="hint" style="margin:12px 0 6px">কীসের পোস্টার? (রং ও ডিজাইন নিজে থেকে মিলে যাবে)</div><div style="display:flex;gap:8px;flex-wrap:wrap">${chips}</div>${sw}${vdRow(o)}${fontRow()}
 ${f("ছোট ট্যাগ (উপরে ক্যাপসুলে)","t","যেমন COMING SOON")}${f("মূল শিরোনাম","h","যেমন WINTER|IS COMING","| চিহ্ন দিয়ে লাইন ভাগ করুন, চিহ্নের পরের অংশ রঙিন হবে")}${f("উপশিরোনাম / বার্তা","s","ছোট বার্তা")}${f("নিচের লাইন (তারিখ, শুভেচ্ছা ইত্যাদি)","f","যেমন ১৬ ডিসেম্বর ২০২৬")}
 <div class="hint" style="margin:14px 0 6px">সাইজ</div><div style="display:flex;gap:8px"><button class="btn" style="flex:1;${o.sz=="p"?"":off}" onclick="PS.o.sz='p';psTab('oth')">📱 পোর্ট্রেট ৪:৫</button><button class="btn" style="flex:1;${o.sz=="s"?"":off}" onclick="PS.o.sz='s';psTab('oth')">⬛ স্কোয়ার ১:১</button></div>
 <div class="hint" style="margin:10px 0 0">লোগো ও ক্লাবের নাম নিজে থেকেই বসবে।</div><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="osMake()">🎨 পোস্টার বানান</button>`}
-async function osMake(){othInit();const o=PS.o,P=OSP[o.p],sq=o.sz=="s",W=1080,H=sq?1080:1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"};
+async function osMake(){othInit();await psFontLoad();const o=PS.o,P=othP(o),sq=o.sz=="s",W=1080,H=sq?1080:1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"};
  const custom=o.p=="custom",acc=custom?(PS.c||"#a6ff2e"):P.acc,acc2=P.acc2||"#ffffff",bg=P.bg,mot=P.m;
  const sh=(h,q)=>{const n=parseInt(h.slice(1),16),t=q<0?0:255,a=Math.abs(q);return "#"+[n>>16,n>>8&255,n&255].map(v=>Math.round((t-v)*a+v).toString(16).padStart(2,"0")).join("")},hA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
  let sd=20261210;const R=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -1105,6 +1131,16 @@ async function osMake(){othInit();const o=PS.o,P=OSP[o.p],sq=o.sz=="s",W=1080,H=
   x.strokeStyle=hA(acc,.22);x.lineWidth=3;for(let i=1;i<=3;i++){x.beginPath();x.arc(W/2,H*.46,170*i,0,7);x.stroke()}}
  else if(mot=="flag"){x.fillStyle=hA(acc,.2);x.beginPath();x.arc(W/2,H*.47,Math.min(W,H)*.36,0,7);x.fill();x.strokeStyle=hA(acc2,.3);x.lineWidth=4;x.beginPath();x.arc(W/2,H*.47,Math.min(W,H)*.42,0,7);x.stroke();
   for(let i=0;i<40;i++)spark(R()*W,R()*H,3+R()*8,.2+R()*.4,i%3?"#fff":acc2)}
+ else if(mot=="vflag"){const fw=W*.86,fh=fw*.6,fx=(W-fw)/2,fy=H*.47-fh/2,cx=fw*.45,N=Math.ceil(fw/6);x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=60;x.shadowOffsetY=26;x.fillStyle="#006a4e";x.fillRect(fx+14,fy+14,fw-28,fh-28);x.restore();
+  for(let i=0;i<N;i++){const dy=Math.sin(i*.16)*13,sx=fx+i*6;x.save();x.beginPath();x.rect(sx,fy-40,6.6,fh+80);x.clip();x.translate(0,dy);x.fillStyle="#006a4e";x.fillRect(fx,fy,fw,fh);x.fillStyle="#f42a41";x.beginPath();x.arc(fx+cx,fy+fh/2,fh*.3,0,7);x.fill();x.restore();x.fillStyle="rgba(0,0,0,"+.16*Math.max(0,Math.sin(i*.16+1.2))+")";x.fillRect(sx,fy+dy,6.6,fh)}
+  for(let i=0;i<30;i++)spark(R()*W,R()*H,3+R()*8,.2+R()*.4,"#fff")}
+ else if(mot=="vsun"){const cx=W/2,cy=H*.78,Rr=W*.27;x.save();x.translate(cx,cy);for(let i=0;i<18;i++){const a=-Math.PI+(i+.5)*Math.PI/18;x.fillStyle=hA(acc,i%2?.05:.13);x.beginPath();x.moveTo(0,0);x.arc(0,0,H,a-.045,a+.045);x.closePath();x.fill()}
+  let sg=x.createRadialGradient(0,0,Rr*.3,0,0,Rr*2.1);sg.addColorStop(0,hA("#ff3b4a",.55));sg.addColorStop(1,hA("#ff3b4a",0));x.fillStyle=sg;x.beginPath();x.arc(0,0,Rr*2.1,Math.PI,0);x.fill();
+  sg=x.createLinearGradient(0,-Rr,0,0);sg.addColorStop(0,"#ff6b6b");sg.addColorStop(1,"#d7192f");x.fillStyle=sg;x.beginPath();x.arc(0,0,Rr,Math.PI,0);x.fill();x.restore();
+  x.fillStyle="rgba(8,3,5,.92)";x.fillRect(0,cy,W,H-cy);x.strokeStyle=hA(acc2,.35);x.lineWidth=2;x.beginPath();x.moveTo(0,cy);x.lineTo(W,cy);x.stroke();
+  for(let i=0;i<50;i++)spark(R()*W,R()*H*.6,3+R()*9,.2+R()*.5,i%3?"#fff":acc2)}
+ else if(mot=="v16"){x.save();x.font="900 "+Math.round(H*.6)+"px "+F;x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=5;x.strokeStyle=hA(acc,.32);x.fillStyle=hA(acc,.06);x.strokeText("১৬",W/2,H*.47);x.fillText("১৬",W/2,H*.47);x.restore();
+  for(let i=0;i<16;i++)star5(W*(.1+.8*i/15),H-66,8,acc,.85);for(let i=0;i<40;i++)spark(R()*W,R()*H,3+R()*8,.2+R()*.4,i%3?"#fff":acc)}
  else if(mot=="grid"){x.strokeStyle=hA(acc,.07);x.lineWidth=2;for(let i=-H;i<W+H;i+=70){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let j=0;j<H;j+=70){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke()}
   for(let i=0;i<30;i++)spark(R()*W,R()*H,4+R()*9,.2+R()*.4,acc)}
  // ফ্রেম
@@ -1132,7 +1168,7 @@ async function osMake(){othInit();const o=PS.o,P=OSP[o.p],sq=o.sz=="s",W=1080,H=
  // নিচের লাইন
  const ft=String(o.f||"").trim();if(ft){x.font="800 "+(sq?32:36)+"px "+F;const fw=Math.min(W-160,x.measureText(ft).width+110),fh=sq?74:84,fy=H-(sq?150:176);x.fillStyle=hA("#000000",.35);rr((W-fw)/2,fy,fw,fh,fh/2);x.fill();x.strokeStyle=gf;x.lineWidth=3;x.stroke();x.fillStyle=acc;x.fillText(ft,W/2,fy+fh*.66,fw-40)}
  _pcc=c;_pcn="poster-"+o.p+".png";_pcRe=null;_pcFinal=false;$("pcImg").src=c.toDataURL("image/png");$("pc").style.display="block";pcDs()}
-function psOpen(){psTab(PS.k)}
+function psOpen(){gfLoad();psTab(PS.k)}
 function psGrp(i){const a=S.admin;S.admin=true;card(i).then(()=>{S.admin=a})}
 function psTab(k){PS.k=k;const st=$("ps").scrollTop,tm=key=>`<select style="${inpS}" onchange="PS.${key}=+this.value">${S.t.slice(0,S.n).map((t,i)=>`<option value="${i}"${i==PS[key]?" selected":""}>${esc(t.n)}</option>`).join("")}</select>`,
  f=(l,h)=>`<div style="margin:8px 0"><div class="hint" style="margin:0 0 3px">${l}</div>${h}</div>`,
@@ -1143,9 +1179,9 @@ function psTab(k){PS.k=k;const st=$("ps").scrollTop,tm=key=>`<select style="${in
  if(k=="fix")b=f("প্রথম দল",tm("a"))+f("দ্বিতীয় দল",tm("b"))+f("ম্যাচ আইডি নম্বর",tx("id","text","M-01"))+f("তারিখ",tx("date","date"))+f("সময়",tx("time","time"))+f("পর্ব",sg);
  else if(k=="res")b=f("প্রথম দল",tm("a"))+f("দ্বিতীয় দল",tm("b"))+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${f("প্রথম দলের গোল",tx("ga","number","0"))}${f("দ্বিতীয় দলের গোল",tx("gb","number","0"))}</div>`+f("পর্ব",sg)+f("ম্যাচ আইডি নম্বর",tx("id","text","M-01"))+f("নোট (যেমন Penalties 4-3)",tx("note","text",""));
  else if(k=="sch")b=schBody();else if(k=="oth")b=othBody();else b=`<div class="hint" style="margin:12px 0 6px">গ্রুপ বেছে নিন</div><div style="display:flex;flex-wrap:wrap;gap:8px">${G.map((g,i)=>`<button class="btn" onclick="psGrp(${i})">${g}</button>`).join("")}</div>`;
- if(k!="oth")b+=dsRow();if(k!="grp"&&k!="oth")b+=`<div class="hint" style="margin:14px 0 6px">কার্ডের রং বেছে নিন</div><div style="display:flex;gap:10px;flex-wrap:wrap">${COL.map(c=>`<button onclick="PS.c='${c}';psTab(PS.k)" aria-label="${c}" style="width:38px;height:38px;border-radius:50%;background:${c};border:${PS.c==c?"4px solid var(--t)":"2px solid var(--line)"}"></button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1;${PS.bg=="d"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='d';psTab(PS.k)">🌙 ডার্ক</button><button class="btn" style="flex:1;${PS.bg=="l"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='l';psTab(PS.k)">☀️ হোয়াইট</button></div><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="psMake()">📸 কার্ড বানান</button>`;
+ if(k!="oth")b+=dsRow()+fontRow();if(k!="grp"&&k!="oth")b+=`<div class="hint" style="margin:14px 0 6px">কার্ডের রং বেছে নিন</div><div style="display:flex;gap:10px;flex-wrap:wrap">${COL.map(c=>`<button onclick="PS.c='${c}';psTab(PS.k)" aria-label="${c}" style="width:38px;height:38px;border-radius:50%;background:${c};border:${PS.c==c?"4px solid var(--t)":"2px solid var(--line)"}"></button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1;${PS.bg=="d"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='d';psTab(PS.k)">🌙 ডার্ক</button><button class="btn" style="flex:1;${PS.bg=="l"?"":"background:var(--card);color:var(--t);border:1px solid var(--line)"}" onclick="PS.bg='l';psTab(PS.k)">☀️ হোয়াইট</button></div><button class="btn" style="width:100%;margin-top:16px;padding:14px" onclick="psMake()">📸 কার্ড বানান</button>`;
  $("ps").innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:18px">📸 ফটোকার্ড স্টুডিও</b><button class="btn" onclick="$('ps').style.display='none'">✕</button></div><div style="display:flex;gap:6px;flex-wrap:wrap">${tabs}</div>${b}<div style="height:30px"></div>`;$("ps").style.display="block";$("ps").scrollTop=st}
-async function psMake(){_pcRe=psMake;_pcFinal=false;if(PS.k=="sch")return psSched();if(PS.a==PS.b){toast("দুইটি আলাদা দল বেছে নিন");return}if(PS.st=="FINAL"&&(PS.k=="fix"||PS.k=="res")){return finalMatch()}
+async function psMake(){_pcRe=psMake;_pcFinal=false;await psFontLoad();if(PS.k=="sch")return psSched();if(PS.a==PS.b){toast("দুইটি আলাদা দল বেছে নিন");return}if(PS.st=="FINAL"&&(PS.k=="fix"||PS.k=="res")){return finalMatch()}
  const dk=PS.bg=="d",C=PS.c,W=1080,H=1350,res=PS.k=="res",c=document.createElement("canvas");c.width=W;c.height=H;const x=dsCtx(c.getContext("2d")),F="system-ui,'Noto Sans Bengali',sans-serif",cf=S.cfg||{n1:"E TOURNAMENT",n2:"COUNCIL"};
  const sh=(h,p)=>{const n=parseInt(h.slice(1),16),t=p<0?0:255,q=Math.abs(p);return "#"+[n>>16,n>>8&255,n&255].map(v=>Math.round((t-v)*q+v).toString(16).padStart(2,"0")).join("")},hA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
  const gd=(x0,y0,x1,y1)=>{const q=x.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,sh(C,.55));q.addColorStop(.5,C);q.addColorStop(1,sh(C,-.35));return q};
@@ -1204,7 +1240,7 @@ function tgMenu(k){const el=$("mNav"),was=el.style.display=="block";closeMenu();
  const lt=isLt(),I=p=>`<svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:12px;vertical-align:-4px">${p}</svg>`;
  const P={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',gal:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/>',ev:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M12 14h2M8 17h2"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',ad:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',add:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M19 7v6M16 10h6"/>',us:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.7c2.6.2 4.2 1.9 4.5 4.8"/>',cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 8-4 4 4 4M6 12h10"/>',vol:'<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'};
  const B=(f,i,t)=>`<button onclick="${f}">${I(P[i])}${t}</button>`;
- el.innerHTML=B("mJoin()","add","সদস্য হোন")+B("aboutOpen()","info","পরিচিতি")+(loggedIn?B("mTheme()","sun","থিম বদলান"):"")+B("mAdmin()","ad","এডমিন")+B("mStudio()","cam","ফটোকার্ড বানান")+(loggedIn?B("mLogin()","out","লগআউট"):"");
+ el.innerHTML=(JN().on?B("mJoin()","add",esc(JN().t)):"")+B("aboutOpen()","info","পরিচিতি")+(loggedIn?B("mTheme()","sun","থিম বদলান"):"")+B("mAdmin()","ad","এডমিন")+B("mStudio()","cam","ফটোকার্ড বানান")+(loggedIn?B("mLogin()","out","লগআউট"):"");
  el.style.display="block"}
 function grpOpen(gi){const g=G[gi],T=tms(gi),old=$("grpOv");if(old)old.remove();
  const d=document.createElement("div");d.id="grpOv";d.style.cssText="position:fixed;inset:0;background:#000b;z-index:60;display:flex;align-items:center;justify-content:center;padding:14px";
@@ -1362,7 +1398,7 @@ let mbQ="",pkCb=null,pkSel=new Set(),pkMulti=false,pkQ="";
 function mbMatch(m,q){q=String(q||"").trim().toLowerCase();return !q||[m.n,m.k,m.w].some(v=>String(v||"").toLowerCase().includes(q))}
 function mMembers(){closeMenu();mbOpen()}
 function mbOpen(){if(!loggedIn){pinWant="members";openAdm();return}openAdm2();admTab("m")}
-function mbRender(){$("mbHost").innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:19px">👥 সদস্য (${PICK().length})</b></div><input id="mbQ" type="text" placeholder="🔍 নাম / Konami ID / WhatsApp দিয়ে খুঁজুন" value="${esc(mbQ)}" style="${inpS}" oninput="mbQ=this.value;mbList()"><button class="btn" style="width:100%;margin:10px 0" onclick="mbAdd()">+ সদস্য যোগ করুন</button><div id="mbl"></div><div id="mba"></div><div style="height:30px"></div>`;mbList();Promise.resolve(memLoad(true)).then(()=>{try{$("mbHost").querySelector("b").innerHTML="👥 সদস্য ("+PICK().length+")"}catch(e){}try{mbAuto()}catch(e){}if(akGet())admLoad()})}
+function mbRender(){$("mbHost").innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="flex:1;font-size:19px">👥 সদস্য (${PICK().length})</b></div>${jnAdmHTML()}<input id="mbQ" type="text" placeholder="🔍 নাম / Konami ID / WhatsApp দিয়ে খুঁজুন" value="${esc(mbQ)}" style="${inpS}" oninput="mbQ=this.value;mbList()"><button class="btn" style="width:100%;margin:10px 0" onclick="mbAdd()">+ সদস্য যোগ করুন</button><div id="mbl"></div><div id="mba"></div><div style="height:30px"></div>`;mbList();Promise.resolve(memLoad(true)).then(()=>{try{$("mbHost").querySelector("b").innerHTML="👥 সদস্য ("+PICK().length+")"}catch(e){}try{mbAuto()}catch(e){}if(akGet())admLoad()})}
 function mbList(){try{mbAuto()}catch(e){}const a=(S.mb||[]).map((m,i)=>[m,i]).filter(x=>mbMatch(x[0],mbQ));
  $("mbl").innerHTML=a.length?a.map(x=>{const m=x[0],i=x[1];return `<div class="card" style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start"><label class="up" style="width:64px;height:64px;flex:none;border-radius:50%">${m.u?`<img src="${m.u}" alt="">`:"📷"}<input type="file" accept="image/*" onchange="mbPhoto(${i},this)"></label><div style="flex:1;min-width:0;display:grid;gap:6px"><input type="text" placeholder="ব্যক্তির নাম" value="${esc(m.n)}" onchange="S.mb[${i}].n=this.value;save()"><input type="text" placeholder="Konami ID name" value="${esc(m.k)}" onchange="S.mb[${i}].k=this.value;save()"><input type="text" inputmode="tel" placeholder="WhatsApp নম্বর" value="${esc(m.w)}" onchange="mbW(${i},this.value)"></div><button class="btn" style="background:#ff6b6b;padding:8px 10px" onclick="mbDel(${i})">✕</button></div>`}).join(""):'<div class="card hint" style="margin:0">কোনো সদস্য পাওয়া যায়নি।</div>'}
 function mbAdd(){S.mb=S.mb||[];S.mb.unshift({id:"m"+Date.now().toString(36)+Math.floor(Math.random()*1e3),n:"",k:"",w:"",u:"",j:Date.now()});save();mbQ="";mbRender()}
@@ -1416,7 +1452,18 @@ function dsShape(x,px,py,w,h,k,d){if(d===undefined)d=PS.d;x.beginPath();
  else if(d==2){const s=Math.min(k,h*.4);x.moveTo(px+s,py);x.lineTo(px+w,py);x.lineTo(px+w-s,py+h);x.lineTo(px,py+h);x.closePath()}
  else if(d==3){x.rect(px,py,w,h)}
  else{x.moveTo(px+k,py);x.lineTo(px+w,py);x.lineTo(px+w,py+h-k);x.lineTo(px+w-k,py+h);x.lineTo(px,py+h);x.lineTo(px,py+k);x.closePath()}}
-function dsCtx(x){return new Proxy(x,{get:(t,k)=>{const v=t[k];return typeof v=="function"?v.bind(t):v},set:(t,k,v)=>{if(k=="font"&&typeof v=="string")v=v.replace("italic ","");t[k]=v;return true}})}
+// ---- ফটোকার্ড: বাংলা ফন্ট ও বিজয় দিবসের ডিজাইন ----
+const PSF0="system-ui,'Noto Sans Bengali',sans-serif";
+const FONTS=[{n:"Hind Siliguri · পরিচ্ছন্ন",f:"Hind Siliguri",w:700},{n:"Anek Bangla · মডার্ন",f:"Anek Bangla",w:800},{n:"Baloo Da 2 · মোটা গোল",f:"Baloo Da 2",w:800},{n:"Atma · খেলাধুলা",f:"Atma",w:700},{n:"Galada · স্টাইলিশ",f:"Galada",w:400},{n:"Tiro Bangla · ক্লাসিক",f:"Tiro Bangla",w:400},{n:"Noto Serif Bengali · ভারী",f:"Noto Serif Bengali",w:900},{n:"Mina · ক্যালিগ্রাফি",f:"Mina",w:700}];
+const VDS=[{n:"লাল সূর্য",bg:["#04170c","#0b4a22"],acc:"#ff4d4d",acc2:"#7dffb0",m:"flag"},{n:"জাতীয় পতাকা",bg:["#03130c","#06301f"],acc:"#ffd166",acc2:"#ffffff",m:"vflag"},{n:"রক্তিম সূর্যোদয়",bg:["#12060a","#3b0b14"],acc:"#ff5a5f",acc2:"#ffd166",m:"vsun"},{n:"সোনালি ১৬",bg:["#04170c","#0a3d22"],acc:"#ffd166",acc2:"#ffffff",m:"v16"}];
+function othP(o){const p=OSP[o.p];return o.p=="victory"?Object.assign({},p,VDS[o.vd||0]):p}
+function psStack(){return PS.ff?"'"+FONTS[PS.ff-1].f+"',"+PSF0:PSF0}
+function gfLoad(){if(document.getElementById("gf"))return;const l=document.createElement("link");l.id="gf";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;800&family=Atma:wght@500;700&family=Baloo+Da+2:wght@500;800&family=Galada&family=Hind+Siliguri:wght@500;700&family=Mina:wght@400;700&family=Noto+Serif+Bengali:wght@500;900&family=Tiro+Bangla&display=swap";document.head.appendChild(l)}
+async function psFontLoad(){gfLoad();if(!PS.ff)return;const f=FONTS[PS.ff-1];try{await Promise.race([Promise.all([f.w,400,900].map(w=>document.fonts.load(w+" 48px '"+f.f+"'","অআকখ১৬বিজয় দিবস ABC"))),new Promise(r=>setTimeout(r,4000))])}catch(e){}}
+async function setFont(i){PS.ff=i;psTab(PS.k);await psFontLoad()}
+function fontRow(){const cur=PS.ff||0;return `<div class="hint" style="margin:14px 0 6px">বাংলা ফন্ট বাছুন</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[{n:"ডিফল্ট",f:"",w:700}].concat(FONTS).map((f,i)=>`<button onclick="setFont(${i})" style="border:${cur==i?"3px solid var(--g)":"2px solid var(--line)"};border-radius:12px;background:var(--card);color:var(--t);padding:6px 4px"><div style="font:${f.w} 22px ${f.f?"'"+f.f+"',":""}system-ui,sans-serif;line-height:1.4">বিজয় দিবস</div><div style="font-size:11px;color:var(--m)">${f.n}</div></button>`).join("")}</div>`}
+function vdRow(o){return o.p!="victory"?"":`<div class="hint" style="margin:14px 0 6px">বিজয় দিবসের ডিজাইন বাছুন</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${VDS.map((d,i)=>`<button onclick="PS.o.vd=${i};psTab('oth')" style="border:${(o.vd||0)==i?"3px solid var(--g)":"2px solid var(--line)"};border-radius:12px;padding:0;overflow:hidden;background:var(--card)"><div style="height:46px;background:linear-gradient(135deg,${d.bg[0]},${d.bg[1]});display:flex;align-items:center;justify-content:center"><span style="width:22px;height:22px;border-radius:50%;background:${d.acc}"></span></div><div style="font-size:12px;padding:5px;color:var(--t)">${d.n}</div></button>`).join("")}</div>`}
+function dsCtx(x){return new Proxy(x,{get:(t,k)=>{const v=t[k];return typeof v=="function"?v.bind(t):v},set:(t,k,v)=>{if(k=="font"&&typeof v=="string")v=v.replace("italic ","");if(PS.ff)v=v.split(PSF0).join(psStack());t[k]=v;return true}})}
 function dsSkin(x,W,H,C,dk,d){if(d===undefined)d=PS.d;if(!d)return;const q=hx(C),A=a=>`rgba(${q[0]},${q[1]},${q[2]},${a})`;
  if(d==1){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,dk?"#10162a":"#ffffff");g.addColorStop(1,dk?"#05070d":"#e8ecf4");x.fillStyle=g;x.fillRect(0,0,W,H);
   let r=x.createRadialGradient(150,200,0,150,200,640);r.addColorStop(0,A(dk?.5:.35));r.addColorStop(1,A(0));x.fillStyle=r;x.fillRect(0,0,W,H);
@@ -1507,7 +1554,7 @@ function recRender(){const el=$("rec");if(!el)return;const ok=s=>s&&s[0]!==""&&s
  for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const k=r+"-"+i,s=S.ks&&S.ks[k];if(ok(s)){const a=slot(r,i,0),b=slot(r,i,1);if(!a.ph&&!b.ph){const li=L.findIndex(x=>x.t=="k"&&x.k==k);items.push({a,b,sa:+s[0],sb:+s[1],lb:RN[r],o:li<0?-1:L[li].at+1e-3*r})}}}
  items.sort((x,y)=>x.o-y.o);const last=items.slice(-5).reverse();
  if(!last.length){el.style.display="none";el.innerHTML="";return}
- const side=(t,w)=>`<div class="tm1"><div class="lg2">${t.l?`<img src="${t.l}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((t.n||"?")[0])}${waBadge(waNum(t.w))}</div><b${w?' class="w"':""}>${esc(t.n)}</b></div>`;
+ const side=(t,w)=>`<div class="tm1"><div class="lg2${w?" win":""}">${t.l?`<img src="${t.l}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((t.n||"?")[0])}${waBadge(waNum(t.w))}</div><b${w?' class="w"':""}>${esc(t.n)}</b></div>`;
  el.style.display="block";el.innerHTML=`<div class="rec-t">সর্বশেষ ফলাফল</div><div class="rec-s">${last.map(m=>`<div class="rc"><small>${esc(m.lb)}</small><div class="rr">${side(m.a,m.sa>m.sb)}<div class="sc2"><span${m.sa>m.sb?' class="w"':""}>${m.sa}</span> - <span${m.sb>m.sa?' class="w"':""}>${m.sb}</span></div>${side(m.b,m.sb>m.sa)}</div></div>`).join("")}</div>`}
 var _mpU="",_mpT="";
 function mbAdd(){mbAddPop()}
@@ -1522,7 +1569,7 @@ function mbAuto(){const E=$("mba");if(!E)return;
  if(!AUTO.adm){mbAuto0();const er={nokey:"",auth:"❌ কী মেলেনি। স্ক্রিপ্টের ADMIN_KEY-র সাথে হুবহু মিলিয়ে লিখুন।",net:"ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।",fail:"সংযোগ হয়নি। Google Script-এ নতুন স্ক্রিপ্ট (ADMIN_KEY সহ) বসিয়ে New deployment করা হয়েছে কিনা দেখুন।"}[AUTO.admErr||""]||"";
   E.insertAdjacentHTML("afterbegin",`<div class="card" style="margin:18px 0 10px"><b>🔑 সব তথ্য বদলানো ও মোছার সুবিধা চালু করুন</b><div class="hint" style="margin:6px 0">Google Script-এর <b>ADMIN_KEY</b>-এ যে গোপন কী লিখেছেন সেটা দিন। এতে Konami ID, নম্বর, নাম, ছবি বদলানো ও সদস্য সত্যিই মুছে ফেলা যাবে।</div><div class="row"><input id="akI" type="password" autocomplete="off" placeholder="অ্যাডমিন কী" value="${esc(akGet())}"><button class="btn" onclick="akSave()">🔓 চালু</button></div>${er?`<div style="color:#ff6b6b;font-size:13px;margin-top:6px">${er}</div>`:""}</div>`);return}
  const all=AUTO.adm,a=all.filter(m=>mbMatch(m,mbQ));
- E.innerHTML=`<div style="margin:18px 0 8px;display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">📋 অনলাইনে নিবন্ধিত (${all.length})</b><button class="btn" style="padding:6px 10px" onclick="admLoad()">🔄</button><button class="btn" style="padding:6px 10px;background:#ddd" onclick="akOut()">🔒</button></div><div class="hint" style="margin:0 0 10px">নাম, Konami ID, নম্বর ও ছবি বদলালেই Sheet-এ সংরক্ষণ হয়ে যায়। "লুকান" চাপলে ওয়েবসাইটে দেখা যাবে না, "🗑 মুছুন" চাপলে Sheet থেকেও মুছে যাবে।</div>`+(a.length?a.map(m=>{const hid=m.st!="ok",id=esc(m.id);return `<div class="card" style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start${hid?";opacity:.6":""}"><label class="up" style="width:64px;height:64px;flex:none;border-radius:50%">${m.u?`<img src="${m.u}" alt="">`:"📷"}<input type="file" accept="image/*" onchange="mbxPhoto('${id}',this)"></label><div style="flex:1;min-width:0;display:grid;gap:6px"><input type="text" placeholder="নাম" value="${esc(m.n)}" onchange="mbxSet('${id}','n',this.value)"><input type="text" placeholder="Konami ID" value="${esc(m.k)}" onchange="mbxSet('${id}','k',this.value)"><input type="text" inputmode="tel" placeholder="মোবাইল / WhatsApp" value="${esc(m.w)}" onchange="mbxSet('${id}','w',this.value)"><div style="display:flex;gap:6px;align-items:center"><span class="hint" style="flex:1;margin:0">${hid?"🚫 ওয়েবসাইটে লুকানো":"✅ ওয়েবসাইটে দেখা যাচ্ছে"}</span><button class="btn" style="padding:6px 10px;background:var(--card);color:var(--t);border:1px solid var(--line)" onclick="mbxSt('${id}')">${hid?"↩ দেখান":"🚫 লুকান"}</button><button class="btn" style="padding:6px 10px;background:#ff6b6b" onclick="mbxDel('${id}')">🗑 মুছুন</button></div></div></div>`}).join(""):`<div class="card hint" style="margin:0">${all.length?"কোনো সদস্য পাওয়া যায়নি।":"এখনো কেউ অনলাইনে নিবন্ধন করেননি।"}</div>`)}
+ E.innerHTML=`<div style="margin:18px 0 8px;display:flex;align-items:center;gap:8px"><b style="flex:1;font-size:16px">📋 অনলাইনে নিবন্ধিত (${all.length})</b><button class="btn" style="padding:6px 10px" onclick="admLoad()">🔄</button><button class="btn" style="padding:6px 10px;background:#ddd" onclick="akOut()">🔒</button></div><div class="hint" style="margin:0 0 10px">নাম, Konami ID, নম্বর ও ছবি বদলালেই Sheet-এ সংরক্ষণ হয়ে যায়। "লুকান" চাপলে ওয়েবসাইটে দেখা যাবে না, "🗑 মুছুন" চাপলে Sheet থেকেও মুছে যাবে।</div>`+(a.length?a.map(m=>{const hid=m.st!="ok",id=esc(m.id);return `<div class="card" style="margin-bottom:10px;display:flex;gap:10px;align-items:flex-start${hid?";opacity:.6":""}"><label class="up" style="width:64px;height:64px;flex:none;border-radius:50%">${m.u?`<img src="${m.u}" alt="">`:"📷"}<input type="file" accept="image/*" onchange="mbxPhoto('${id}',this)"></label><div style="flex:1;min-width:0;display:grid;gap:6px"><input type="text" placeholder="নাম" value="${esc(m.n)}" onchange="mbxSet('${id}','n',this.value)"><input type="text" placeholder="Konami ID" value="${esc(m.k)}" onchange="mbxSet('${id}','k',this.value)"><input type="text" inputmode="tel" placeholder="মোবাইল / WhatsApp" value="${esc(m.w)}" onchange="mbxSet('${id}','w',this.value)">${(JN().f.b.on||m.b)?`<select style="${inpS}" onchange="mbxSet('${id}','b',this.value)">${divOpts(m.b)}</select>`:""}<div style="display:flex;gap:6px;align-items:center"><span class="hint" style="flex:1;margin:0">${hid?"🚫 ওয়েবসাইটে লুকানো":"✅ ওয়েবসাইটে দেখা যাচ্ছে"}</span><button class="btn" style="padding:6px 10px;background:var(--card);color:var(--t);border:1px solid var(--line)" onclick="mbxSt('${id}')">${hid?"↩ দেখান":"🚫 লুকান"}</button><button class="btn" style="padding:6px 10px;background:#ff6b6b" onclick="mbxDel('${id}')">🗑 মুছুন</button></div></div></div>`}).join(""):`<div class="card hint" style="margin:0">${all.length?"কোনো সদস্য পাওয়া যায়নি।":"এখনো কেউ অনলাইনে নিবন্ধন করেননি।"}</div>`)}
 async function mbxApply(id,x,msg){try{await admCall("update",Object.assign({id},x));toast(msg||"✓ সংরক্ষিত");await memLoad(true)}catch(e){toast("সংরক্ষণ হয়নি");admLoad();return}mbAuto();try{memRender()}catch(e){}}
 function mbxSet(id,f,v){const m=(AUTO.adm||[]).find(x=>x.id==id);if(!m)return;v=String(v||"").trim();if(f=="n"&&v.length<2){toast("নাম লিখুন");return mbAuto()}m[f]=v;const x={};x[f]=v;if(f=="k"||f=="w")x.hk=keysOf({k:m.k,w:m.w});mbxApply(id,x)}
 function mbxPhoto(id,el){cropOpen(el,r=>{const m=(AUTO.adm||[]).find(x=>x.id==id);if(!m)return;m.u=r;mbAuto();mbxApply(id,{u:r})})}
@@ -1711,7 +1758,7 @@ function botLive(){const f=S.ft||{},L=[],B=(lb,q,a,p)=>L.push({k:"live",lb:lb,q:
  B("চলমান টুর্নামেন্ট কোনটা?","চলমান টুর্নামেন্ট কোনটা নাম কী চলছে এখন কোন টুর্নামেন্ট",run);
  B("কতটি দল অংশ নিচ্ছে?","কতটি দল কত দল অংশ নিচ্ছে দল সংখ্যা কয়টি গ্রুপ",run);
  B("মোট কতজন সদস্য?","মোট কতজন সদস্য সদস্য সংখ্যা কত",()=>"👥 এখন মোট "+bn(MEMS().length)+" জন সদস্য আছেন।");
- B("কীভাবে সদস্য হবো?","কীভাবে সদস্য হবো সদস্য হোন নিবন্ধন রেজিস্ট্রেশন যোগ দিতে চাই নাম দিবো আবেদন",()=>"নতুন সদস্য হতে উপরের ⋮ মেনু থেকে \"সদস্য হোন\" চাপুন। নাম, Konami ID ও WhatsApp নম্বর দিয়ে আবেদন করলেই হবে।");
+ B("কীভাবে সদস্য হবো?","কীভাবে সদস্য হবো সদস্য হোন নিবন্ধন রেজিস্ট্রেশন যোগ দিতে চাই নাম দিবো আবেদন",()=>{const J=JN();return J.on?"নতুন সদস্য হতে উপরের ⋮ মেনু থেকে \""+J.t+"\" চাপুন। "+Object.keys(J.f).filter(k=>J.f[k].on&&k!="b").map(k=>J.f[k].l).join(", ")+" দিয়ে আবেদন করলেই হবে।":"এই মুহূর্তে নতুন সদস্য নেওয়া বন্ধ আছে।"});
  B("WhatsApp গ্রুপের লিংক কী?","হোয়াটসঅ্যাপ whatsapp গ্রুপ group link লিংক গ্রুপে ঢুকবো জয়েন join",()=>f.wg?"👥 আমাদের WhatsApp গ্রুপ:\n"+(/^https?:/i.test(f.wg)?f.wg:"https://"+f.wg):"WhatsApp গ্রুপের লিংক এখনো যোগ করা হয়নি।");
  B("যোগাযোগ নম্বর কী?","যোগাযোগ নম্বর ফোন কল ইমেইল ইমেল কীভাবে যোগাযোগ করবো",()=>{const a=[];if(f.ph)a.push("📞 "+f.ph);if(f.wa)a.push("💬 WhatsApp: "+f.wa);if(f.em)a.push("✉️ "+f.em);return a.length?a.join("\n"):"যোগাযোগের তথ্য শীঘ্রই যোগ হবে।"});
  B("অ্যাডমিন কারা?","অ্যাডমিন কারা কর্তৃপক্ষ পরিচালক প্রতিষ্ঠাতা চেয়ারম্যান আয়োজক কে চালায়",()=>{const a=(S.ad||[]).filter(x=>x&&x.n);return a.length?"🛡️ আমাদের অ্যাডমিন:\n"+a.map(x=>"• "+x.n+(x.r?" — "+x.r:"")+(x.p?" ("+x.p+")":"")).join("\n"):"অ্যাডমিনদের তথ্য শীঘ্রই যোগ হবে।"});
