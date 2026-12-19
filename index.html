@@ -282,14 +282,8 @@ body[data-v="h"] .ad{margin-top:20px;margin-bottom:20px}
 body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-top:8px}
 </style>
 <style>
-/* জয়ী দলের ছবি: ঘুরন্ত রঙিন রিং ও দপদপে আভা */
-.lg2.win{isolation:isolate}
-@media (prefers-reduced-motion:no-preference){
-.lg2.win{animation:winGlow 1.8s ease-out infinite}
-.lg2.win::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(var(--g),transparent 28%,var(--g) 55%,transparent 82%,var(--g));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:winSpin 2.2s linear infinite}
-@keyframes winSpin{to{transform:rotate(360deg)}}
-@keyframes winGlow{0%{box-shadow:0 0 0 0 var(--g)}70%,100%{box-shadow:0 0 0 12px transparent}}
-}
+/* জয়ী দলের ছবি: স্পন্সরের কল বাটনের মতো আভা ছড়িয়ে পড়ে (কিছু ঘোরে না) */
+@media (prefers-reduced-motion:no-preference){.lg2.win{animation:pu 2.2s infinite}}
 </style>
 </head><body data-v="h">
 <!-- অ্যাপ খোলার সময় ঘুরন্ত E (শুধু অ্যাপে) -->
@@ -310,6 +304,31 @@ body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-to
 <div class="poster" id="hero" data-v="h"></div>
 <div id="tick" class="tick" data-v="h"></div>
 <div id="rec" class="rec" style="display:none" data-v="h"></div>
+<div class="ad" id="ad0" data-v="h" data-n="বিজ্ঞাপন ০ · Banner 320×50 (চলমান টুর্নামেন্টের আগে)"></div>
+<template id="ad0Code" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
+<template id="adGCode" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
 <h2 id="runH" data-v="h">চলমান টুর্নামেন্ট</h2>
 <div class="tabs" id="tabs" data-v="h"></div>
 <div class="slider" id="slider" data-v="h"></div><p class="hint" id="ptRule" data-v="h"></p>
@@ -328,6 +347,19 @@ body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-to
 </template>
 <h2 id="chH" data-v="h">চার্ট — গ্রুপ থেকে চ্যাম্পিয়ন</h2>
 <p class="hint" id="hint" data-v="h">গ্রুপ শেষ হলে সেরা ২ দল অটো নকআউটে যাবে।</p>
+<div class="ad" id="ad8" data-v="h" data-n="বিজ্ঞাপন ৮ · Banner 320×50 (রাউন্ড ১৬-এর আগে)"></div>
+<template id="ad8Code" data-w="320" data-h="50">
+<script>
+  atOptions = {
+    'key' : 'd200c5f0f76d02a25409d7012922da04',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://czernik.org/22/d200c5f0f76d02a25409d7012922da04"></script>
+</template>
 <div class="br" id="br" data-v="h"></div>
 <div class="ad" id="ad2" data-v="h" data-n="বিজ্ঞাপন ২ · Banner 300×250 (চার্টের নিচে)"></div>
 <template id="ad2Code" data-w="300" data-h="250">
@@ -1253,7 +1285,7 @@ function grpOpen(gi){const g=G[gi],T=tms(gi),old=$("grpOv");if(old)old.remove();
  PAIRS.forEach((p,m)=>{if(m%2==0)h+=`<div style="color:var(--m);font-size:12px;margin:12px 0 2px">ম্যাচডে ${bn(m/2+1)}</div>`;
   const s=S.sc[g+m],pl=!!s&&s[0]!==""&&s[1]!=="",x=pl?+s[0]:"",y=pl?+s[1]:"";
   h+=`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)">${nm(T[p[0]],0)}<div style="display:flex;align-items:center;gap:4px">${bx(x,pl&&x>y)}<span style="color:var(--m)">-</span>${bx(y,pl&&y>x)}</div>${nm(T[p[1]],1)}</div>`});
- d.innerHTML=h+"</div>";d.onclick=e=>{if(e.target===d||e.target.id=="grpX")d.remove()};document.body.appendChild(d)}
+ d.innerHTML=h+'<div class="ad" id="adG" data-n="বিজ্ঞাপন · গ্রুপের ম্যাচের নিচে" style="margin:12px auto 0"></div></div>';d.onclick=e=>{if(e.target===d||e.target.id=="grpX")d.remove()};document.body.appendChild(d);try{mountAd("adG")}catch(e){}}
 function go(i){const s=$("slider");s.scrollTo({left:i*s.clientWidth,behavior:"smooth"})}
 function pick(r,i,s){const k=r+"-"+i;S.w[k]=S.w[k]===s?undefined:s;if(S.w[k]===undefined)delete S.w[k];
  // clear downstream if changed
@@ -1555,9 +1587,9 @@ function recLog(t,k){S.rl=(S.rl||[]).filter(x=>!(x.t==t&&x.k==k));S.rl.push({t,k
 function recRender(){const el=$("rec");if(!el)return;const ok=s=>s&&s[0]!==""&&s[1]!==""&&!isNaN(+s[0])&&!isNaN(+s[1]),L=S.rl||[],items=[];
  G.forEach((g,gi)=>PAIRS.forEach((p,m)=>{const k=g+m,s=S.sc[k];if(ok(s)){const T=tms(gi),li=L.findIndex(x=>x.t=="g"&&x.k==k);items.push({a:T[p[0]],b:T[p[1]],sa:+s[0],sb:+s[1],lb:"গ্রুপ "+g,o:li<0?-1:L[li].at})}}));
  for(let r=0;r<R;r++)for(let i=0;i<(M0>>r);i++){const k=r+"-"+i,s=S.ks&&S.ks[k];if(ok(s)){const a=slot(r,i,0),b=slot(r,i,1);if(!a.ph&&!b.ph){const li=L.findIndex(x=>x.t=="k"&&x.k==k);items.push({a,b,sa:+s[0],sb:+s[1],lb:RN[r],o:li<0?-1:L[li].at+1e-3*r})}}}
- items.sort((x,y)=>x.o-y.o);const last=items.slice(-5).reverse();
+ items.sort((x,y)=>x.o-y.o);const last=items.slice(-7).reverse();
  if(!last.length){el.style.display="none";el.innerHTML="";return}
- const side=(t,w)=>`<div class="tm1"><div class="lg2${w?" win":""}">${t.l?`<img src="${t.l}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((t.n||"?")[0])}${waBadge(waNum(t.w))}</div><b${w?' class="w"':""}>${esc(t.n)}</b></div>`;
+ const side=(t,w)=>`<div class="tm1"><div class="lg2${w?" win":""}">${t.l?`<img src="${t.l}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`:esc((t.n||"?")[0])}</div><b${w?' class="w"':""}>${esc(t.n)}</b></div>`;
  el.style.display="block";el.innerHTML=`<div class="rec-t">সর্বশেষ ফলাফল</div><div class="rec-s">${last.map(m=>`<div class="rc"><small>${esc(m.lb)}</small><div class="rr">${side(m.a,m.sa>m.sb)}<div class="sc2"><span${m.sa>m.sb?' class="w"':""}>${m.sa}</span> - <span${m.sb>m.sa?' class="w"':""}>${m.sb}</span></div>${side(m.b,m.sb>m.sa)}</div></div>`).join("")}</div>`}
 var _mpU="",_mpT="";
 function mbAdd(){mbAddPop()}
@@ -1674,19 +1706,21 @@ function mountAd(n){const T=$(n+"Code"),E=$(n);if(!T||!E||E._m)return;const code
 // ---- নিচের ৪ আইকনের স্থির বার: হোম / টুর্নামেন্ট / সদস্য / পরিচিতি ----
 const VW={home:"h",tournament:"t",members:"m",about:"a"},VH={h:"home",t:"tournament",m:"members",a:"about"};
 const vFromHash=()=>VW[(location.hash||"").slice(1)]||"h";
-function mountAds(){const v=document.body.dataset.v;["ad0","ad1","ad2","ad3","ad4","ad5","ad6","ad7"].forEach(n=>{const e=$(n);if(!e)return;const dv=(e.dataset.v||"").split(" ").filter(Boolean);if(!dv.length||dv.indexOf(v)>=0)mountAd(n)})}
+function mountAds(){const v=document.body.dataset.v;["ad0","ad1","ad2","ad3","ad4","ad5","ad6","ad7","ad8"].forEach(n=>{const e=$(n);if(!e)return;const dv=(e.dataset.v||"").split(" ").filter(Boolean);if(!dv.length||dv.indexOf(v)>=0)mountAd(n)})}
 function navTo(v,keep){if(!VH[v])v="h";document.body.dataset.v=v;document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.go==v));if(v=="t")tourRender();if(v=="m"){memLoad();memRender()}if(v=="a"){BOT._fly=1;aboutRender()}mountAds();if(v=="h"){const s=$("slider");if(s&&s.onscroll)s.onscroll()}if(!keep)scrollTo({top:0})}
 function viewInit(){document.querySelectorAll("#bnav button").forEach(b=>b.onclick=()=>{const h=VH[b.dataset.go];if(location.hash=="#"+h)navTo(b.dataset.go);else location.hash=h});addEventListener("hashchange",()=>navTo(vFromHash()));navTo(vFromHash(),true)}
 try{viewInit()}catch(e){}try{entryInit()}catch(e){}try{memLoad()}catch(e){}try{fillThumbs()}catch(e){}
 // ---- উপর থেকে নামা পপ-আপ বিজ্ঞাপন: ✕ দিয়ে বন্ধ, পেজ রিফ্রেশ করলে আবার আসে (কোড না থাকলে কিছুই দেখায় না; ?ads=1 দিলে প্রিভিউ) ----
-function popAd(){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;if(!popOk())return;
+function popAd(again){const T=$("popCode"),P=$("pop");if(!T||!P||P._d)return;if(again){if(popBusy()||document.body.dataset.v=="a")return}else if(!popOk())return;
  const pv=/[?&]ads=1(&|$)/.test(location.search),code=T.innerHTML.trim();if(!code&&!pv)return;
   P._d=1;const box=$("popBox");
  if(code){const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+(+T.dataset.w||320)+"px;height:"+(+T.dataset.h||50)+"px";f.setAttribute("scrolling","no");
   f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';box.appendChild(f)}
  else box.innerHTML='<div style="color:var(--m);font-size:12px;border:1.5px dashed var(--line);border-radius:10px;padding:14px;width:100%;text-align:center">📢 পপ-আপ বিজ্ঞাপন · Banner 320×50</div>';
- P.style.display="block";POPN++;void P.offsetWidth;P.classList.add("on");
- $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600)}}
+ P.style.display="block";if(!again)POPN++;void P.offsetWidth;P.classList.add("on");
+ $("popX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";box.innerHTML=""},600);
+  // ক্রস দিলে ১৫ সেকেন্ড পর আবার আসে (অন্য পপ-আপ বা বট পেজ থাকলে অপেক্ষা করে)
+  setTimeout(function w(){if(popBusy()||document.body.dataset.v=="a"){setTimeout(w,1000);return}P._d=0;popAd(true)},15000)}}
 function bwaGo(e){if(e){e.stopPropagation();e.preventDefault()}let u=String(((S.ft||{}).wg)||"").trim();if(!u){toast("WhatsApp গ্রুপের লিংক এখনো যোগ করা হয়নি");return}if(!/^https?:/i.test(u))u="https://"+u;window.open(u,"_blank","noopener")}
 try{$("bwa").innerHTML=WAI}catch(e){}
 // ---- অ্যাপ (PWA): হোম স্ক্রিনে ইনস্টল ----
@@ -1934,14 +1968,15 @@ body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none
  const g=id=>document.getElementById(id),T=g("bpopCode"),P=g("bpop"),B=g("bpopBox"),code=T.innerHTML.trim();if(!code)return;
  const OTHER="dad ent pop adm mod mb pk pin pc ps dr crp thOv grpOv mp askc inst".split(" ");
  const busy=()=>document.body.dataset.v=="a"||OTHER.some(id=>{const e=g(id);return !!e&&getComputedStyle(e).display!="none"});
- g("bpopX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";B.innerHTML=""},500)};
+ g("bpopX").onclick=()=>{P.classList.remove("on");setTimeout(()=>{P.style.display="none";B.innerHTML=""},500);setTimeout(show,15000)};
  // অন্য পপ-আপ খোলা থাকলে সেটা বন্ধ হওয়া পর্যন্ত অপেক্ষা করে
- setTimeout(function show(){
+ function show(){
   if(busy()){setTimeout(show,1000);return}
   const f=document.createElement("iframe");f.style.cssText="border:0;max-width:100%;width:"+T.dataset.w+"px;height:"+T.dataset.h+"px";f.setAttribute("scrolling","no");
   f.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;display:flex;justify-content:center">'+code+'</body></html>';
   B.appendChild(f);P.style.display="block";void P.offsetWidth;P.classList.add("on");
- },15000);
+ }
+ setTimeout(show,15000);
 })();
 </script>
 <!-- হোম পেজের সোশ্যাল বার: সোশ্যাল বারের কোড বদলাতে হলে নিচের template-এ বসান -->
@@ -1950,12 +1985,12 @@ body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none
 </template>
 <style>.sb-off [data-sb]{display:none!important}</style>
 <script>
-// ---- সোশ্যাল বার: শুধু হোম পেজে; কোনো পপ-আপ খোলা থাকলে আসে না, পরে খুললে লুকিয়ে যায় ----
+// ---- সোশ্যাল বার: সব পেজে (এআই বট পেজ বাদে); কোনো পপ-আপ খোলা থাকলে আসে না, পরে খুললে লুকিয়ে যায় ----
 (function(){
  const T=document.getElementById("sbCode"),code=T?[...T.content.querySelectorAll("script")]:[];if(!code.length)return;
  const POPS="dad ent pop bpop adm mod mb pk pin pc ps dr crp thOv grpOv mp askc inst".split(" ");
  const OWN=/^(crp|thOv|toast|grpOv|mp|inst|askc)$/;
- const busy=()=>document.body.dataset.v!="h"||POPS.some(id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!="none"});
+ const busy=()=>document.body.dataset.v=="a"||POPS.some(id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!="none"});
  // কোড লোডের পর পেজে নতুন যা যোগ হয় (সাইটের নিজের বক্স বাদে) সেটাই সোশ্যাল বার
  const tag=n=>{if(n.nodeType==1&&!/^(SCRIPT|STYLE|LINK|BODY|HEAD)$/.test(n.tagName)&&!OWN.test(n.id))n.setAttribute("data-sb","")};
  let loaded=false,free=0;
@@ -1966,6 +2001,18 @@ body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none
   code.forEach(o=>{const x=document.createElement("script");[...o.attributes].forEach(a=>x.setAttribute(a.name,a.value));x.text=o.text;document.body.appendChild(x)})}
  // উপরের পপ-আপ (৪ সেকেন্ডে) আগে আসার সুযোগ পায়, তারপর প্রায় ২ সেকেন্ড ফাঁকা থাকলে বার লোড হয়
  setTimeout(()=>setInterval(check,300),4500);
+})();
+</script>
+<script>
+// ---- সর্বশেষ ফলাফল: ভিজিটর নিচে নামলে ডান→বামে, উপরে উঠলে বাম→ডানে স্লাইড করে ----
+(function(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const gy=()=>window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+ let last=gy(),pend=0,raf=0,tm=0;
+ function run(){raf=0;const d=pend;pend=0;const rs=document.querySelector("#rec .rec-s"),rc=document.getElementById("rec");if(!rs||!rc||!d)return;
+  const r=rc.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;
+  rs.style.scrollSnapType="none";rs.scrollLeft+=d*.8;clearTimeout(tm);tm=setTimeout(()=>{rs.style.scrollSnapType=""},180)}
+ addEventListener("scroll",()=>{const y=gy();pend+=y-last;last=y;if(!raf)raf=requestAnimationFrame(run)},{passive:true});
 })();
 </script>
 </body></html>
