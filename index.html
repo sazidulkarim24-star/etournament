@@ -285,6 +285,13 @@ body[data-v="h"] #ft{border-top:1px solid var(--line);margin-top:28px;padding-to
 /* জয়ী দলের ছবি: স্পন্সরের কল বাটনের মতো আভা ছড়িয়ে পড়ে (কিছু ঘোরে না) */
 @media (prefers-reduced-motion:no-preference){.lg2.win{animation:pu 2.2s infinite}}
 </style>
+<style>
+.brx{flex:0 0 auto;display:flex;flex-direction:column;align-self:stretch}
+.brxb{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--g);border-radius:14px;background:var(--card);color:var(--t);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.brxb i{font-style:normal;color:var(--g)}
+.brxb small{color:var(--m);font-weight:400}
+.brxc{flex-direction:column;gap:12px;margin-top:10px}
+</style>
 </head><body data-v="h">
 <!-- অ্যাপ খোলার সময় ঘুরন্ত E (শুধু অ্যাপে) -->
 <style>#boot{display:none;position:fixed;inset:0;z-index:2147483647;background:#000;align-items:center;justify-content:center;transition:opacity .35s}html.boot #boot{display:flex}#boot img{width:88px;height:88px;animation:bootSpin 1.1s linear infinite}@keyframes bootSpin{to{transform:rotate(360deg)}}</style>
@@ -890,7 +897,8 @@ function curTheme(){let id=S.cfg&&S.cfg.th;if(!id){try{id=localStorage.getItem("
 function isLt(){return document.documentElement.hasAttribute("data-lt")}
 function applyTheme(){const id=curTheme(),H=document.documentElement,lt=!!TH(id).lt;if(H.dataset.theme===id&&H.hasAttribute("data-lt")===lt)return false;H.dataset.theme=id;H.toggleAttribute("data-lt",lt);try{localStorage.setItem("ett",id)}catch(e){}return true}
 const gl=i=>(i>=26?gl(Math.floor(i/26)-1):"")+String.fromCharCode(65+i%26),bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),PAIRS=[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]],RNA=["রাউন্ড ২৫৬","রাউন্ড ১২৮","রাউন্ড ৬৪","রাউন্ড ৩২","রাউন্ড ১৬","কোয়ার্টার","সেমি","ফাইনাল"],RNE=["ROUND OF 256","ROUND OF 128","ROUND OF 64","ROUND OF 32","ROUND OF 16","QUARTER FINAL","SEMI FINAL","FINAL"];
-let G=[],NG=8,M0=8,R=4,RN=[],FM="A",P0=[],_m={};
+let G=[],NG=8,M0=8,R=4,RN=[],FM="A",P0=[],_m={},_brO={};
+function brTog(r){_brO[r]=!_brO[r];const c=document.getElementById("brx"+r),i=c&&c.parentNode.querySelector(".brxb i");if(c)c.style.display=_brO[r]?"flex":"none";if(i)i.textContent=_brO[r]?"▼":"▶"}
 // ১৬ দল: কোয়ার্টার = [গ্রুপ নং, পজিশন(0=চ্যাম্পিয়ন,1=রানার্স-আপ)] — চ্যাম্পিয়ন বনাম চ্যাম্পিয়ন, রানার্স-আপ বনাম রানার্স-আপ
 const Q16=[[[0,0],[1,0]],[[2,1],[3,1]],[[2,0],[3,0]],[[0,1],[1,1]]];
 function setup(){_m={};NG=S.n/4;G=Array.from({length:NG},(_,i)=>gl(i));
@@ -952,9 +960,11 @@ function render(){setup();applyTheme();if(document.body.dataset.v=="t")try{tourR
  $("tabs").innerHTML=G.map((g,i)=>`<button class="tab" onclick="go(${i})" id="tb${i}">${g}</button>`).join("");
  $("slider").innerHTML=G.map((g,gi)=>{const T=table(g);return`<div class="slide"><div class="card" onclick="grpOpen(${gi})" style="cursor:pointer"><b>গ্রুপ ${g}</b><table><tr><th>#</th><th>দল</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
  T.r.map((x,k)=>`<tr class="${T.done&&k<2?"q":""}"><td>${k+1}</td><td><span class="tm">${lg(S.t[gi*4+x.i])}${S.t[gi*4+x.i].n}</span></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td><b>${x.pt}</b></td></tr>`).join("")+`</table><div style="text-align:center;color:var(--m);font-size:12px;margin-top:6px">ম্যাচ দেখতে ট্যাপ করুন</div></div></div>`}).join("");
- const B=[];for(let r=0;r<R;r++){const n=M0>>r;let h=`<div class="col"><h4>${RN[r]}</h4>`;
+ const B=[];for(let r=0;r<R;r++){const n=M0>>r;let h=`<div class="col">`;
   for(let i=0;i<n;i++){const w=winOf(r,i);h+=`<div class="m">`+[0,1].map(s=>{const t=slot(r,i,s);return`<button class="s ${w===s?"w":w!==null?"l":""}" onclick="tcOpen(${r},${i},${s})">${t.ph?'<span class="lg">?</span>':lg(t)}${t.n}<span style="margin-left:auto">${t.ph?"":((S.ks&&S.ks[r+"-"+i])||[])[s]??""}</span></button>`}).join("")+`</div>`}
-  B.push(h+`</div>`)}
+  // প্রতিটা রাউন্ড (রাউন্ড ৩২, ১৬, কোয়ার্টার, সেমি, ফাইনাল) আলাদা আলাদা বাক্সে লুকানো থাকে, চাপলে খোলে
+  const o=!!_brO[r];B.push(`<div class="brx"><button class="brxb" onclick="brTog(${r})"><i>${o?"▼":"▶"}</i> ${RN[r]} <small>${bn(n)} ম্যাচ</small></button><div class="brxc" id="brx${r}" style="display:${o?"flex":"none"}">${h}</div></div></div>`)}
+ 
  const fw=winOf(R-1,0),ch=fw===null?null:slot(R-1,0,fw);
  B.push(`<div class="col"><h4>চ্যাম্পিয়ন</h4><div class="champ">🏆${ch?lg(ch)+ch.n:'<div class="lg">?</div>অপেক্ষায়'}</div></div>`);
  $("br").innerHTML=B.join("");
@@ -1693,7 +1703,7 @@ function dadArm(){const T=$("dadCode");if(!T)return;const pv=/[?&]ads=1(&|$)/.te
  const D=new Date(),key=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate();let st=null;try{st=localStorage.getItem("etdad")}catch(e){return}
  if(!pv&&st===key)return;
  const OURS="header,#bnav,#mDot,#mNav,#hero,#tick,#rec,#tabs,#slider,#br,#vT,#vM,#vA,#mod,#adl,#sp,.card,.tbar";
- const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#bpop,#dad,.wa,.wab,[data-go=a]")||!el.closest(OURS))return;if(window.__slDone===false&&!(typeof loggedIn!="undefined"&&loggedIn))return;if(!popOk())return;
+ const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#bpop,#dad,.wa,.wab,[data-go=a]")||!el.closest(OURS))return;if(window.__slWill&&window.__slWill(el))return;if(!popOk())return;
   const hr=el.getAttribute("href")||"",oc=el.getAttribute("onclick")||"";
   if(/waGo/.test(oc)||(el.tagName=="A"&&(el.target=="_blank"||/^(tel|mailto):/i.test(hr))))return;
   document.removeEventListener("click",h,true);dailyAd()};
@@ -2016,23 +2026,25 @@ body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none
 })();
 </script>
 <script>
-// ---- Smart link: ভিজিটরের প্রথম ক্লিকে নতুন ট্যাবে একবার খোলে। এরপর (একই ভিজিটে) আর খোলে না ----
+// ---- Smart link: প্রতিটি ফাংশন/বাটনে প্রথমবার ক্লিক করলে নতুন ট্যাবে খোলে। একই জায়গায় আবার ক্লিকে খোলে না ----
 (function(){
  const LINK="https://asiafilm.org/4/d52c45a2b7b62d036d826a34da99bf19",KEY="etsl";
- window.__slDone=false;
- try{if(sessionStorage.getItem(KEY)){window.__slDone=true;return}}catch(e){}
+ const SEL="button,[onclick],a[href],label,select,summary";
  // এগুলোতে ক্লিক গোনা হয় না: অ্যাডমিন, ফর্ম, WhatsApp আইকন, বিজ্ঞাপন ও পপ-আপ
  const SKIP="#adm,#pin,#ent,#pop,#bpop,#dad,.ad,.wa,.wab,input,textarea,select";
- function h(e){
-  if(typeof loggedIn!="undefined"&&loggedIn)return;
-  if(document.body.dataset.v=="a")return;
-  const t=e.target;if(t&&t.closest&&t.closest(SKIP))return;
-  document.removeEventListener("click",h,true);
-  try{sessionStorage.setItem(KEY,"1")}catch(x){}
-  window.__slDone=true;
+ let fired=[];try{fired=JSON.parse(sessionStorage.getItem(KEY)||"[]")}catch(e){}
+ const keyOf=el=>(el.id?"#"+el.id:"")+"|"+(el.getAttribute("onclick")||"")+"|"+(el.getAttribute("href")||"")+"|"+(el.getAttribute("aria-label")||"")+"|"+(el.textContent||"").trim().slice(0,30);
+ window.__slWill=function(el){
+  if(!el||(typeof loggedIn!="undefined"&&loggedIn)||document.body.dataset.v=="a")return false;
+  if(el.closest(SKIP))return false;
+  return fired.indexOf(keyOf(el))<0};
+ document.addEventListener("click",function(e){
+  const el=e.target&&e.target.closest?e.target.closest(SEL):null;
+  if(!window.__slWill(el))return;
+  fired.push(keyOf(el));if(fired.length>300)fired.shift();
+  try{sessionStorage.setItem(KEY,JSON.stringify(fired))}catch(x){}
   window.open(LINK,"_blank","noopener");
- }
- document.addEventListener("click",h,true);
+ },true);
 })();
 </script>
 </body></html>
