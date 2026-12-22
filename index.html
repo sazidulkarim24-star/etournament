@@ -1693,7 +1693,7 @@ function dadArm(){const T=$("dadCode");if(!T)return;const pv=/[?&]ads=1(&|$)/.te
  const D=new Date(),key=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate();let st=null;try{st=localStorage.getItem("etdad")}catch(e){return}
  if(!pv&&st===key)return;
  const OURS="header,#bnav,#mDot,#mNav,#hero,#tick,#rec,#tabs,#slider,#br,#vT,#vM,#vA,#mod,#adl,#sp,.card,.tbar";
- const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#bpop,#dad,.wa,.wab,[data-go=a]")||!el.closest(OURS))return;if(!popOk())return;
+ const h=e=>{const el=e.target&&e.target.closest?e.target.closest("button,[onclick],a[href],label,select,summary"):null;if(!el||el.closest("#pop,#bpop,#dad,.wa,.wab,[data-go=a]")||!el.closest(OURS))return;if(window.__slDone===false&&!(typeof loggedIn!="undefined"&&loggedIn))return;if(!popOk())return;
   const hr=el.getAttribute("href")||"",oc=el.getAttribute("onclick")||"";
   if(/waGo/.test(oc)||(el.tagName=="A"&&(el.target=="_blank"||/^(tel|mailto):/i.test(hr))))return;
   document.removeEventListener("click",h,true);dailyAd()};
@@ -2013,6 +2013,26 @@ body[data-v="a"] #pop,body[data-v="a"] #bpop,body[data-v="a"] #inst{display:none
   const r=rc.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;
   rs.style.scrollSnapType="none";rs.scrollLeft+=d*.8;clearTimeout(tm);tm=setTimeout(()=>{rs.style.scrollSnapType=""},180)}
  addEventListener("scroll",()=>{const y=gy();pend+=y-last;last=y;if(!raf)raf=requestAnimationFrame(run)},{passive:true});
+})();
+</script>
+<script>
+// ---- Smart link: ভিজিটরের প্রথম ক্লিকে নতুন ট্যাবে একবার খোলে। এরপর (একই ভিজিটে) আর খোলে না ----
+(function(){
+ const LINK="https://asiafilm.org/4/d52c45a2b7b62d036d826a34da99bf19",KEY="etsl";
+ window.__slDone=false;
+ try{if(sessionStorage.getItem(KEY)){window.__slDone=true;return}}catch(e){}
+ // এগুলোতে ক্লিক গোনা হয় না: অ্যাডমিন, ফর্ম, WhatsApp আইকন, বিজ্ঞাপন ও পপ-আপ
+ const SKIP="#adm,#pin,#ent,#pop,#bpop,#dad,.ad,.wa,.wab,input,textarea,select";
+ function h(e){
+  if(typeof loggedIn!="undefined"&&loggedIn)return;
+  if(document.body.dataset.v=="a")return;
+  const t=e.target;if(t&&t.closest&&t.closest(SKIP))return;
+  document.removeEventListener("click",h,true);
+  try{sessionStorage.setItem(KEY,"1")}catch(x){}
+  window.__slDone=true;
+  window.open(LINK,"_blank","noopener");
+ }
+ document.addEventListener("click",h,true);
 })();
 </script>
 </body></html>
